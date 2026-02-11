@@ -4,14 +4,14 @@
             Neurosoft Solutions
         </header>
         <div class="h-[92%] mt-auto flex">
-            <aside class="w-[20%] h-full text-mirage shadow-lg shadow-mirage/20 px-8 pt-24">
+            <aside class="w-[20%] h-full text-mirage shadow-lg shadow-mirage/20 px-4 pt-24">
                 <div class="flex flex-col gap-4">
                     <Link href="/patients" class="bg-mirage/10 py-2 pl-2 rounded-md">Patients</Link>
                     <Link href="/appointments" class="py-2 pl-2">Appointments</Link>
                 </div>
 
             </aside>
-            <div class="w-full border px-12 py-8 overflow-auto">
+            <div class="w-full border px-12 pt-16 overflow-auto">
                 <slot />
             </div>
         </div>
