@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('nic')->nullable()->unique();
             $table->integer('age', unsigned: true)
                 ->nullable()->range(1, 99);
-            $table->enum('gender', ['male', 'female'])->default('female');
+            $table->enum('gender', ['Male', 'Female'])->default('Female');
             $table->string('phone', 8);
             $table->string('email')->nullable()->unique();
             $table->string('address', 200)->nullable();

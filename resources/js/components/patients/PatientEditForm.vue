@@ -24,19 +24,11 @@
 
                         <div>
                             <label>Gender</label>
-                            <div class="flex *:gap-2">
-                                <div class="w-1/2 flex items-center">
-                                    <label for="gender-male">Male</label>
-                                    <input type="radio" name="gender-male" v-model="localPatient.gender" value="male" />
-                                </div>
-
-                                <div class="w-1/2 flex items-center">
-                                    <label for="gender-female  w-20">Female</label>
-                                    <input type="radio" name="gender-female" v-model="localPatient.gender"
-                                        value="female" />
-                                </div>
-                            </div>
-
+                            <select v-model="localPatient.gender" class="h-8 border border-gray-400 pl-2">
+                                <option v-for="gender in genders" :value="gender">
+                                    {{ gender }}
+                                </option>
+                            </select>
                         </div>
 
                         <div>
@@ -66,8 +58,12 @@
 
                         <div>
                             <label for="nationality">Nationality</label>
-                            <input name="nationality" placeholder="Nationality" type="text"
+                            <select name="nationality" id="nationality" class="h-8 border border-gray-400 pl-2"
                                 v-model="localPatient.nationality">
+                                <option v-for="country in countries" :value="country">
+                                    {{ country }}
+                                </option>
+                            </select>
                         </div>
 
                         <div>
@@ -101,6 +97,7 @@ import Overlay from '@/shared/Overlay.vue';
 import axios from 'axios';
 import { inject, ref, Ref, watch } from 'vue';
 import Button from '../ui/button/Button.vue';
+import { countries, genders } from '@/data/dropdowns';
 
 const props = defineProps<{
     patient: Patient

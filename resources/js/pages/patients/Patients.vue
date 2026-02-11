@@ -26,10 +26,10 @@ provide('ModalState', open_creation_form);
 </script>
 
 <template>
-    <div class="size-full">
-        <header class="flex justify-between my-8">
+    <div class="size-full space-y-8 overflow-scroll">
+        <header class="flex justify-between">
             <h1 class="text-xl font-semibold">Patients</h1>
-            <Button size="sm" @click="open_creation_form = 'add-patient'">Add New Patient</Button>
+            <Button size="sm" @click="open_creation_form = 'add-patient'">New Patient</Button>
         </header>
 
         <PatientTable :patients="patients" />
