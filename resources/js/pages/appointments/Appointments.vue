@@ -13,10 +13,6 @@ const form = useForm({
     'end_time': ''
 })
 
-const handlesubmit = () => {
-    form.post('/appointments/store');
-}
-
 defineOptions({
     layout: MeditrackLayout
 })
@@ -24,17 +20,10 @@ defineOptions({
 </script>
 
 <template>
-    <!-- <h1>Appointments</h1> -->
-    <Button>New Appointment</Button>
-    {{ appointments }}
-    <form method='post' @submit.prevent="handlesubmit" class="*:border *:border-white">
-        <input type="text" v-model="form.date">
-        <input type="text" v-model="form.start_time">
-        <input type="text" v-model="form.end_time">
-
-        <Button type="submit">
-            Create
-        </Button>
-    </form>
-
+    <div class="size-full">
+        <header class="flex justify-between">
+            <h1 class="text-xl font-semibold">Appointments</h1>
+            <Button size="sm">New Appointment</Button>
+        </header>
+    </div>
 </template>
