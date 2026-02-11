@@ -20,9 +20,9 @@ defineProps<{
 </script>
 
 <template>
-    <div class="w-screen h-screen flex items-center justify-center">
+    <div class="w-screen h-screen flex items-center justify-center bg-aliceblue">
         <div
-            class="aspect-5/3 h-[70%] flex *:w-1/2 *:h-full shadow-lg rounded-2xl overflow-hidden border border-black/10 divide-x divide-black/10">
+            class="aspect-5/3 h-[70%] bg-white [&_input]:bg-white flex *:w-1/2 *:h-full shadow-lg rounded-2xl overflow-hidden border border-black/20 divide-x divide-black/10">
             <div class="*:w-full flex flex-col">
                 <div class="h-[95%] bg-[url('@/assets/images/login_image.jpeg')] bg-cover bg-center">
                 </div>
@@ -63,7 +63,7 @@ defineProps<{
                             </Label>
                         </div>
 
-                        <Button type="submit" class="mt-4 w-full" :tabindex="4" :disabled="processing"
+                        <Button type="submit" class="mt-4 w-full bg-deep-sea" :tabindex="4" :disabled="processing"
                             data-test="login-button">
                             <Spinner v-if="processing" />
                             Log in
