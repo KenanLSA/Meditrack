@@ -6,13 +6,30 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePatientRequest;
 use App\Http\Requests\UpdatePatientRequest;
 use App\Models\Patient;
+use Illuminate\Http\Request;
 
 class PatientController extends Controller
 {
-    public function index() {
-        $customers = Patient::latest()->orderByDesc('id')->orderByDesc('created_at')->get();
+    public function index(Request $request) {
 
-        return response()->json($customers);
+        $search = $request->input('search');
+
+        $customers_query = Patient::query()->latest();
+
+        if ($search && strlen($search) > 0) {
+            foreach (explode(" ", $search) as $s) {
+                $s = strval($s);
+                $s = trim($s);
+                if ($s === "") continue;
+                $customers_query->orWhereLike('first_name', '%'.$s.'%')
+                    ->orWhereLike('last_name', '%'.$s.'%')
+                    ->orWhereLike('phone', '%'.$s.'%');
+            }
+        }
+
+        $customers = $customers_query->paginate(10);
+
+        return $customers;
     }
 
     public function store(StorePatientRequest $request) {

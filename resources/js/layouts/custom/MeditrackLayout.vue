@@ -11,7 +11,7 @@
                 </div>
 
             </aside>
-            <div class="w-full border px-12 pt-16 overflow-auto">
+            <div class="w-full border px-12 pt-8 overflow-auto">
                 <slot />
             </div>
         </div>

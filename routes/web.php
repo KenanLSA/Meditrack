@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\AppointmentPageController;
-use App\Http\Controllers\CustomerPageController;
+use App\Http\Controllers\MasterDataPageController;
 use App\Http\Controllers\PatientPageController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -20,6 +20,14 @@ Route::get('dashboard', function () {
 Route::middleware(['auth', 'verified'])
     ->prefix('/patients')
     ->controller(PatientPageController::class)
+    ->group(function () {
+        Route::get('/', 'index');
+    }
+);
+
+Route::middleware(['auth', 'verified'])
+    ->prefix('/master-data')
+    ->controller(MasterDataPageController::class)
     ->group(function () {
         Route::get('/', 'index');
     }

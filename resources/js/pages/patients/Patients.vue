@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import axios from 'axios';
-import { onMounted, provide, ref } from 'vue';
+import { provide, ref, watch } from 'vue';
 
 import PatientCreationForm from '@/components/patients/PatientCreationForm.vue';
 import PatientTable from '@/components/patients/PatientTable.vue';
@@ -11,16 +10,21 @@ defineOptions({
     layout: MeditrackLayout
 })
 
-const patients = ref();
-const open_creation_form = ref<string>('');
+const patientTable = ref<any | null>(null);
+const searchString = ref<string>('');
 
-const refresh = async () => {
-    patients.value = (await axios.get('/api/v1/patients')).data;
+provide('PatientSearchString', searchString)
+
+const refresh = () => {
+    if (patientTable.value) {
+        patientTable.value.refresh()
+    }
 }
 
-onMounted(refresh)
-
 provide('RefreshPatientTable', refresh);
+
+const open_creation_form = ref<string>('');
+
 provide('ModalState', open_creation_form);
 
 </script>
@@ -29,10 +33,11 @@ provide('ModalState', open_creation_form);
     <div class="size-full space-y-8 overflow-scroll">
         <header class="flex justify-between">
             <h1 class="text-xl font-semibold">Patients</h1>
+            <input type="text" name="search-bar" v-model="searchString" class="ml-auto border border-gray-400" />
             <Button size="sm" @click="open_creation_form = 'add-patient'">New Patient</Button>
         </header>
 
-        <PatientTable :patients="patients" />
+        <PatientTable ref="patientTable" />
 
         <PatientCreationForm />
     </div>

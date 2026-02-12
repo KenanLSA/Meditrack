@@ -31,7 +31,7 @@ class UpdatePatientRequest extends FormRequest
             'phone' => 'required|min:8',
             'email' => 'nullable|email',
             'address' => 'nullable|max:200',
-            'nationality' => 'alpha:ascii|nullable',
+            'nationality' => 'nullable',
             'remarks' => 'max:1000|nullable'
         ];
     }

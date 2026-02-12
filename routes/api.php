@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\MasterDataController;
 use App\Http\Controllers\Api\PatientController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -15,5 +16,22 @@ Route::prefix('/v1/patients')
         Route::post('/store', 'store');
         Route::delete('/{patient}/delete', 'destroy');
         Route::patch('/{patient}/update', 'update');
+    }
+);
+
+Route::prefix('/v1/master-data')
+    ->controller(MasterDataController::class)
+    ->group(function () {
+
+        Route::prefix('/medical-tests')->group(function () {
+            Route::get('/', 'medical_tests_index');
+            Route::post('/store', 'medical_tests_store');
+        });
+
+        Route::prefix('/locations')->group(function () {
+            Route::get('/', 'location_index');
+            Route::post('/store', 'location_store');
+        });
+        
     }
 );

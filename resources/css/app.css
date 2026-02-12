@@ -81,7 +81,18 @@
     ::before,
     ::backdrop,
     ::file-selector-button {
+        padding-left: 0;
+        margin: 0;
+        box-sizing: border-box;
         border-color: var(--color-gray-200, currentColor);
+    }
+
+    input, select {
+        @apply h-8 pl-2 rounded-md border border-gray-400;
+    }
+
+    .form-group {
+        @apply flex flex-col
     }
 }
 

@@ -1,16 +1,36 @@
 <script setup lang="ts">
 import { Patient } from '@/pages/patients/types';
 import axios from 'axios';
-import { inject, Ref, ref } from 'vue';
+import { inject, onMounted, provide, reactive, Ref, ref, watch, watchEffect } from 'vue';
 import { Button } from '../ui/button';
 import PatientDetailView from './PatientDetailView.vue';
 import PatientEditForm from './PatientEditForm.vue';
 
-defineProps<{
-    patients: Patient[]
-}>()
+const search = inject<Ref<string>>('PatientSearchString')
 
-const refresh = inject<() => void>('RefreshPatientTable');
+const patients = ref<any[]>([]);
+
+const page_meta = reactive({
+    current_page: 1,
+    last_page: null
+});
+
+const refresh = async () => {
+    const url = `/api/v1/patients?page=${page_meta.current_page}&search=${encodeURIComponent(search!.value.trim())}`
+    const { data } = await axios.get(url);
+    patients.value = data.data
+    page_meta.current_page = data.current_page
+    page_meta.last_page = data.last_page
+}
+
+defineExpose({
+    refresh
+});
+
+onMounted(refresh)
+
+// handling opening of appropriate modal
+
 const modalState = inject<Ref<string>>('ModalState');
 
 const modalPatient = ref<Patient>();
@@ -25,16 +45,29 @@ const showEdit = (payload: Patient) => {
     modalState!.value = 'edit';
 }
 
+// ------------------------------------
+
 const handleDelete = async (id: number) => {
     axios.delete(`/api/v1/patients/${id}/delete`);
-    if (refresh) refresh()
+    refresh()
 }
 
-const rowNumber = ref<number>(0);
-const getRowNumber = () => {
-    rowNumber.value = ++rowNumber.value;
-    return rowNumber.value
-};
+// handling navigation
+const goToNextPage = () => {
+    if (page_meta.current_page !== page_meta.last_page)
+        page_meta.current_page += 1
+}
+
+const goToPrevPage = () => {
+    if (page_meta.current_page !== 1)
+        page_meta.current_page -= 1
+}
+
+watch(() => page_meta.current_page, refresh)
+
+watch(() => search!.value.length, () => {
+    refresh();
+})
 
 </script>
 
@@ -69,6 +102,14 @@ const getRowNumber = () => {
                 </td>
             </tr>
         </tbody>
+        <tfoot>
+            <Button :disabled="page_meta.current_page === 1" @click="goToPrevPage">
+                Prev
+            </Button>
+            <Button :disabled="page_meta.current_page === page_meta.last_page" @click="goToNextPage">
+                Next
+            </Button>
+        </tfoot>
     </table>
     <PatientDetailView :patient="modalPatient!" />
     <PatientEditForm v-if="modalPatient" :patient="modalPatient" />
