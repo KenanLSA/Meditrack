@@ -39,6 +39,10 @@ class Patient extends Model
     public function get_full_name(Patient $patient) {
         return $patient->last_name.' '.$patient->first_name;
     }
+
+    public function attachments() : HasMany {
+        return $this->hasMany(Attachment::class);
+    }
     
     public function appointments(): HasMany
     {

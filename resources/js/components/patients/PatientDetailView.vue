@@ -51,7 +51,7 @@ const tabs: string[] = ['Patient Details', 'Appointments', 'Prescriptions', 'Tes
                             <TestsTab v-if="currentTab === 3" />
                             <MedicalCertificatesTab v-if="currentTab === 4" />
                             <InvestigationFormsTab v-if="currentTab === 5" />
-                            <AttachmentsTab v-if="currentTab === 6" />
+                            <AttachmentsTab v-if="currentTab === 6" :patientId="patient?.['id']" />
                         </TransitionGroup>
                     </div>
                 </div>

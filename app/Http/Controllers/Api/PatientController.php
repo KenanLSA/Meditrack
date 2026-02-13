@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePatientRequest;
 use App\Http\Requests\UpdatePatientRequest;
+use App\Models\Attachment;
 use App\Models\Patient;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PatientController extends Controller
 {
@@ -53,5 +55,34 @@ class PatientController extends Controller
         $patient->delete();
         
         return response()->noContent(204);
+    }
+
+    public function get_attachments(int $id) {
+        $attachments = Attachment::where('patient_id', $id)->orderBy('title')->get();
+
+        return response()->json($attachments);
+    } 
+
+    public function add_attachment(Request $request, Patient $patient) {
+        $data = $request->validate([
+            'title' => 'required|string|max:255',
+            'file' => 'required|file|max:2048',
+        ]);
+
+        $path = $request->file('file')->store('attachments/'.$patient->reference);
+
+        $appointment = Attachment::create([
+            'title' => $data['title'],
+            'path' => $path,
+            'patient_id' => $patient->id
+        ]);
+
+        return response()->json([
+            'appointment' => $appointment
+        ], 201);
+    }
+
+    public function download_attachment(Patient $patient, Attachment $attachment) {
+        return Storage::download($attachment->path);
     }
 }
