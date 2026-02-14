@@ -8,9 +8,16 @@ use Illuminate\Http\Request;
 
 class UserManagementController extends Controller
 {
-    public function index() {
-        $users = User::select(['id', 'name', 'email', 'role'])
-            ->orderBy('email')->get();
+    public function index(Request $request) {
+        $user_query = User::query()->select(['id', 'name', 'email', 'role'])->orderBy('email');
+
+        $role = $request->input('role');
+
+        if ($role && $role === 'Doctor') {
+            $user_query->where('role', $role);
+        }
+            
+        $users = $user_query->get();
 
         return response()->json($users);
     }

@@ -16,7 +16,7 @@
                 <td>{{ user.name }}</td>
                 <td>{{ user.email }}</td>
                 <td>{{ user.role }}</td>
-                <td>
+                <td v-if="page.props.auth.user.role === 'Admin'">
                     <Button variant="destructive" @click="handleDelete(user.id)">Delete</Button>
                 </td>
             </tr>
@@ -41,12 +41,15 @@
 import Button from '@/components/ui/button/Button.vue';
 import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
 import { User, UserForm, UserRoles } from '@/types/usermanagement';
+import { usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
 defineOptions({
     layout: MeditrackLayout
 })
+
+const page = usePage()
 
 const initialUserForm = () => ({
     name: '',
