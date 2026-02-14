@@ -7,14 +7,18 @@
                 <th>Username</th>
                 <th>Email</th>
                 <th>Role</th>
+                <th></th>
             </tr>
             <tr class="h-2"></tr>
         </thead>
         <tbody>
-            <tr v-for="user in users">
+            <tr v-for="user in users" :key="user.id">
                 <td>{{ user.name }}</td>
                 <td>{{ user.email }}</td>
                 <td>{{ user.role }}</td>
+                <td>
+                    <Button variant="destructive" @click="handleDelete(user.id)">Delete</Button>
+                </td>
             </tr>
         </tbody>
     </table>
@@ -36,7 +40,7 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button/Button.vue';
 import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
-import password from '@/routes/password';
+import { User, UserForm, UserRoles } from '@/types/usermanagement';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
@@ -44,16 +48,7 @@ defineOptions({
     layout: MeditrackLayout
 })
 
-export type UserRoles = 'Admin' | 'Doctor' | 'Secretary'
-
-export interface User {
-    name: string
-    email: string
-    password: string
-    role: UserRoles
-}
-
-const initialUser = () => ({
+const initialUserForm = () => ({
     name: '',
     email: '',
     password: '',
@@ -61,7 +56,7 @@ const initialUser = () => ({
 })
 
 const users = ref<User[]>([])
-const userForm = ref<User>(initialUser())
+const userForm = ref<UserForm>(initialUserForm())
 
 const refresh = async () => {
     users.value = (await axios.get('/api/v1/users')).data;
@@ -71,8 +66,13 @@ onMounted(refresh);
 
 const handleSubmit = async () => {
     await axios.post('/api/v1/users/register', userForm.value);
-    userForm.value = initialUser()
+    userForm.value = initialUserForm()
     refresh()
+}
+
+const handleDelete = async (id: number) => {
+    await axios.delete(`/api/v1/users/${id}/delete`);
+    refresh();
 }
 
 </script>

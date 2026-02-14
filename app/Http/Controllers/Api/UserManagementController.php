@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class UserManagementController extends Controller
 {
     public function index() {
-        $users = User::select(['name', 'email', 'role'])
+        $users = User::select(['id', 'name', 'email', 'role'])
             ->orderBy('email')->get();
 
         return response()->json($users);
@@ -26,5 +26,11 @@ class UserManagementController extends Controller
         User::create($data);
 
         return response()->json([], 201);
+    }
+
+    public function destroy(User $user) {
+        $user->delete();
+
+        return response()->noContent();
     }
 }

@@ -46,5 +46,6 @@ Route::prefix('/v1/users')
     ->group(function () {
         Route::get('/', 'index');
         Route::post('/register', 'store');
+        Route::delete('/{user}/delete', 'destroy');
     }
 );
