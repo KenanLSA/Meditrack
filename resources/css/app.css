@@ -79,12 +79,19 @@
     *,
     ::after,
     ::before,
-    ::backdrop,
-    ::file-selector-button {
+    ::backdrop {
         padding-left: 0;
         margin: 0;
         box-sizing: border-box;
         border-color: var(--color-gray-200, currentColor);
+    }
+
+    input[type='file'] {
+        @apply flex justify-center items-center px-0;
+    }
+
+    ::file-selector-button {
+        @apply px-4 h-full text-white bg-mirage;
     }
 
     input, select {

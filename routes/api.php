@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\MasterDataController;
 use App\Http\Controllers\Api\PatientController;
+use App\Http\Controllers\Api\UserManagementController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -37,5 +38,13 @@ Route::prefix('/v1/master-data')
             Route::post('/store', 'location_store');
         });
         
+    }
+);
+
+Route::prefix('/v1/users')
+    ->controller(UserManagementController::class)
+    ->group(function () {
+        Route::get('/', 'index');
+        Route::post('/register', 'store');
     }
 );

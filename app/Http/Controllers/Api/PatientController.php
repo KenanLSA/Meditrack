@@ -69,7 +69,8 @@ class PatientController extends Controller
             'file' => 'required|file|max:2048',
         ]);
 
-        $path = $request->file('file')->store('attachments/'.$patient->reference);
+        $filename = $request->file('file')->getClientOriginalName();
+        $path = $request->file('file')->storeAs('attachments/'.$patient->reference, $filename);
 
         $appointment = Attachment::create([
             'title' => $data['title'],

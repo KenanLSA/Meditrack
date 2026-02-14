@@ -9,7 +9,7 @@
             <ul v-else>
                 <li v-for="att in attachments" :key="att['id']">
                     <a :href="`/api/v1/patients/${props.patientId}/attachments/${att['id']}/download`" download>
-                        {{ att['title'] }}
+                        {{ att['title'] }} -- {{ String(att['path']).split('/')[2] }}
                     </a>
                 </li>
             </ul>
@@ -19,7 +19,7 @@
             <label for="file_title">Title</label>
             <input type="text" id="file_title" v-model="title">
             <input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlx" name="attachment" id="attachment"
-                @change="onFileChange">
+                @change="onFileChange" class="bg-aliceblue">
             <Button @click="create = false">Cancel</Button>
             <Button type="submit" variant="outline">Save</Button>
         </form>

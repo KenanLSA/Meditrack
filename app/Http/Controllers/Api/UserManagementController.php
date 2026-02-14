@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+
+class UserManagementController extends Controller
+{
+    public function index() {
+        $users = User::select(['name', 'email', 'role'])
+            ->orderBy('email')->get();
+
+        return response()->json($users);
+    }
+
+    public function store(Request $request) {
+        $data = $request->validate([
+            'name' => 'required|min:1',
+            'email' => 'unique:users|required',
+            'password' => 'required',
+            'role' => 'required'
+        ]);
+
+        User::create($data);
+
+        return response()->json([], 201);
+    }
+}

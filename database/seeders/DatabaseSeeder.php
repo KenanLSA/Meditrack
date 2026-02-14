@@ -20,5 +20,12 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@meditrack.com',
             'password' => 'banana12'
         ]);
+
+        User::factory()->create([
+            'name' => 'Dr. Purahoo',
+            'email' => 'drpurahoo@meditrack.com',
+            'password' => 'secret123',
+            'role' => 'Doctor'
+        ]);
     }
 }
