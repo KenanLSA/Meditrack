@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AppointmentController;
 use App\Http\Controllers\Api\MasterDataController;
 use App\Http\Controllers\Api\PatientController;
 use App\Http\Controllers\Api\UserManagementController;
@@ -47,5 +48,14 @@ Route::prefix('/v1/users')
         Route::get('/', 'index');
         Route::post('/register', 'store');
         Route::delete('/{user}/delete', 'destroy');
+    }
+);
+
+Route::prefix('/v1/appointments')
+    ->controller(AppointmentController::class)
+    ->name('appointments.')
+    ->group(function () {
+        Route::get('/', 'index');
+        Route::post('/store', 'store');
     }
 );

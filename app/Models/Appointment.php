@@ -7,7 +7,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Appointment extends Model
 {
-    protected $fillable = ['date', 'start_time'];
+    protected $fillable = [
+        'reference',
+        'patient_id',
+        'date',
+        'start_time',
+        'end_time',
+        'location_id',
+        'consultation_type',
+        'assigned_to',
+        'remarks'
+    ];
 
     public static function generate_reference() {
         $prefix = 'AP-';

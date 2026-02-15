@@ -15,6 +15,13 @@ class PatientController extends Controller
     public function index(Request $request) {
 
         $search = $request->input('search');
+        $dropdown = $request->input('dropdown');
+
+        if ($dropdown) {
+            $patients = Patient::select(['id', 'reference', 'last_name', 'first_name'])->get();
+
+            return response()->json($patients);
+        }
 
         $customers_query = Patient::query()->latest();
 
