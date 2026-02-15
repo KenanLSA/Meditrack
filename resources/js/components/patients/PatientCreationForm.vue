@@ -9,21 +9,29 @@ import { countries, genders } from '@/data/dropdowns';
 const refresh = inject<() => void>('RefreshPatientTable');
 const modalState = inject<Ref<string>>('ModalState');
 
+if (!refresh) {
+    throw new Error('Refresh not provided');
+}
+
+if (!modalState) {
+    throw new Error('modalState not provided');
+}
+
 const form = ref(initialPatientForm());
 
 const handleSubmit = async () => {
     await axios.post('/api/v1/patients/store', form.value);
-    refresh!();
+    refresh();
     form.value = initialPatientForm();
-    modalState!.value = '';
+    modalState.value = '';
 }
 
 const isOpen = () => {
-    return modalState!.value === 'add-patient'
+    return modalState.value === 'add-patient'
 }
 
 const close = () => {
-    modalState!.value = ''
+    modalState.value = ''
 }
 
 </script>
