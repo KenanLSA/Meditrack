@@ -18,6 +18,10 @@ const handleSubmit = async () => {
     modalState!.value = '';
 }
 
+const isOpen = () => {
+    return modalState!.value === 'add-patient'
+}
+
 const close = () => {
     modalState!.value = ''
 }
@@ -25,7 +29,7 @@ const close = () => {
 </script>
 
 <template>
-    <Overlay :open="modalState === 'add-patient'" @close="close">
+    <Overlay :open="isOpen()" @close="close">
         <div class="size-full flex justify-center items-center">
             <form method="post" class="min-h-100 h-[80%] aspect-5/3 bg-white text-mirage flex flex-col px-8 py-12"
                 @click.stop @submit.prevent>
@@ -104,7 +108,7 @@ const close = () => {
                 </div>
 
                 <div class="flex justify-end gap-2 border-none">
-                    <Button @click="modalState = ''" variant="secondary">Cancel</Button>
+                    <Button @click="close" variant="secondary">Cancel</Button>
                     <Button @click="handleSubmit">Create</Button>
                 </div>
 
