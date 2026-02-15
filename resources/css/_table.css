@@ -1,6 +1,6 @@
 @layer components {
-    table {
-    border: 1px solid red;
-}
+    th {
+        text-align: left;
+    }
 }
 

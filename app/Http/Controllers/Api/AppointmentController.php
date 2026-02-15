@@ -37,6 +37,7 @@ class AppointmentController extends Controller
         $appointments = $appointments->map(function ($a) {
             return [
                 'id' => $a->id,
+                'reference' => $a->reference,
                 'patient_name' => $a->first_name.' '.$a->last_name,
                 'date' => $a->date,
                 'time_slot' => $a->start_time.' - '.$a->end_time,                
