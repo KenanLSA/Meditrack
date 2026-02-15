@@ -81,7 +81,7 @@
                 </div>
 
                 <div class="flex justify-end gap-2 border-none">
-                    <Button @click="modalState! = ''" variant="secondary">Cancel</Button>
+                    <Button @click="modalState = ''" variant="secondary">Cancel</Button>
                     <Button @click="handleSubmit">Update</Button>
                 </div>
 
@@ -114,13 +114,21 @@ watch(() => props.patient, () => {
 const modalState = inject<Ref<string>>('ModalState');
 const refresh = inject<() => void>('RefreshPatientTable');
 
+if (!refresh) {
+    throw new Error('Refresh not provided');
+}
+
+if (!modalState) {
+    throw new Error('modalState not provided');
+}
+
 const handleSubmit = async () => {
     await axios.patch(`/api/v1/patients/${localPatient.value.id}/update`, localPatient.value);
-    refresh!();
-    modalState!.value = '';
+    refresh();
+    modalState.value = '';
 }
 
 const close = () => {
-    modalState!.value = ''
+    modalState.value = ''
 }
 </script>
