@@ -1,6 +1,7 @@
 <template>
-    <nav class="w-full flex flex-col gap-2 *:rounded-md *:py-2 *:pl-2">
-        <Link v-for="link in links" :key="link.url" :href="link.url" :class="isCurrentUrl(link.url) ? activeClass : ''">
+    <nav class="w-full flex flex-col gap-4 *:rounded-md *:py-1 *:pl-4">
+        <Link v-for="link in links" :key="link.url" :href="link.url" class="transition-all duration-300"
+            :class="isCurrentUrl(link.url) ? activeClass : 'text-gray-600/40 hover:text-gray-700 hover:bg-aliceblue/50'">
             {{ link.title }}
         </Link>
     </nav>
@@ -12,7 +13,7 @@ import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
-const activeClass = ref<string>('bg-mirage/10 ')
+const activeClass = ref<string>('bg-aliceblue')
 const { isCurrentUrl } = useCurrentUrl();
 
 interface Link {

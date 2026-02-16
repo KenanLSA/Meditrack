@@ -4,11 +4,15 @@
             Neurosoft Solutions
         </header>
         <div class="h-[92%] mt-auto flex">
-            <aside class="w-[20%] h-full text-mirage shadow-lg shadow-mirage/20 px-4 pt-24">
-                <div class="flex flex-col gap-4">
+            <aside
+                class="w-[20%] h-full text-gray-600 shadow-lg shadow-mirage/20 px-4 pt-24 pb-8 text-sm flex flex-col">
+                <div class="h-full flex flex-col gap-4 justify-between">
                     <MeditrackNavList />
-                    <Link :href="logout()" @click="handleLogout">
-                        Log Out
+                    <Link :href="logout()" @click="handleLogout"
+                        class="flex items-center *:text-red-500 cursor-pointer p-1 rounded-sm group *:group-hover:text-red-700">
+                        <LogOutIcon class="h-4" />
+                        <span>Log Out</span>
+
                     </Link>
                 </div>
 
@@ -22,8 +26,9 @@
 
 <script setup lang="ts">
 import { logout } from '@/routes';
+import { LogOutIcon } from 'lucide-vue-next';
 import { usePage, Link, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+
 import MeditrackNavList from './MeditrackNavList.vue';
 
 const page = usePage()
