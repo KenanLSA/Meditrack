@@ -1,5 +1,5 @@
 <template>
-    <div class="size-full space-y-6 pb-8">
+    <div class="size-full space-y-12 pb-16">
         <div class="flex justify-between">
             <h2>Tests</h2>
             <div v-if="!create" class="ml-auto flex gap-2 items-center">
@@ -16,14 +16,14 @@
         </div>
 
         <ul v-if="!create" class="w-full h-full overflow-auto space-y-4 text-sm">
-            <li v-for="test in tests" :key="test['id']" class="w-full border-b border-gray-300">
+            <p v-if="tests.length === 0"> No Test For The Moment</p>
+            <li v-else v-for="test in tests" :key="test['id']" class="w-full border-b border-gray-300">
                 <span class="w-[70%] inline-block font-semibold">
                     {{ test['name'] }}
                 </span>
                 <span class="w-[20%]">
                     {{ test['applicable_to'] }}
                 </span>
-
             </li>
         </ul>
 

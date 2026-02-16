@@ -6,13 +6,7 @@
         <div
             class="size-full flex *:w-1/2 *:h-full *:border gap-16 *:rounded-2xl *:p-12 *:shadow-2xl [&_h2]:font-semibold [&_h2]:text-lg">
             <div>
-                <h2>Locations</h2>
-                <ul>
-                    <li v-for="location in locations" :key="location['id']">
-                        {{ location['name'] }}
-                    </li>
-                </ul>
-                <LocationCreationForm />
+                <LocationList />
             </div>
 
             <div>
@@ -23,7 +17,8 @@
 </template>
 
 <script setup lang="ts">
-import LocationCreationForm from '@/components/master_data/LocationCreationForm.vue';
+
+import LocationList from '@/components/master_data/LocationList.vue';
 import MedicalTestList from '@/components/master_data/MedicalTestList.vue';
 import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
 import axios from 'axios';

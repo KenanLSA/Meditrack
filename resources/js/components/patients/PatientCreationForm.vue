@@ -39,7 +39,7 @@ const close = () => {
 <template>
     <Overlay :open="isOpen()" @close="close">
         <div class="size-full flex justify-center items-center">
-            <form method="post" class="min-h-100 h-[80%] aspect-5/3 bg-white text-mirage flex flex-col px-8 py-12"
+            <form method="post" class="min-h-100 h-[80%] aspect-4/3 bg-white text-mirage flex flex-col px-12 py-12"
                 @click.stop @submit.prevent>
 
                 <h1 class="border-none mb-6 text-xl font-semibold">Add New Patient</h1>
@@ -47,7 +47,7 @@ const close = () => {
                 <div
                     class="h-[80%] flex justify-between [&_input]:h-8 [&_input]:px-2 [&_input]:border [&_input]:border-gray-400">
 
-                    <div class="w-[45%] h-full space-y-4 [&>div]:flex [&>div]:flex-col">
+                    <div class="w-[48%] h-full space-y-4 [&>div]:flex [&>div]:flex-col">
                         <div>
                             <label for="first_name">First Name</label>
                             <input name="first_name" placeholder="First Name" type="text" v-model="form.first_name">
@@ -85,7 +85,7 @@ const close = () => {
 
                     </div>
 
-                    <div class="w-[45%] h-full [&_div]:flex [&_div]:flex-col flex flex-col gap-4">
+                    <div class="w-[48%] h-full [&_div]:flex [&_div]:flex-col flex flex-col gap-4">
                         <div>
                             <label for="address">Address(optional)</label>
                             <input name="address" placeholder="Address" type="text" v-model="form.address">
