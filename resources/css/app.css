@@ -189,10 +189,35 @@
 }
 
 @layer base {
+    *::after, *::before, * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box
+    }
     * {
         @apply border-border outline-ring/50;
     }
+    html, body {
+        position: relative;
+        height: 100vh;
+        width: 100vw;
+        min-height: 700px;
+    }
     body {
         @apply bg-background text-foreground;
+    }
+    table {
+        @apply w-full border-collapse table-fixed [&_tr]:border-b [&_tr]:border-black/10 [&_td,&_th]:pt-2 [&_td,&_th]:pl-2 [&_td,&_th]:pb-1;
+    }
+    thead tr {
+        @apply w-full *:text-left h-10 bg-aliceblue text-sm;
+    }
+
+    thead tr:last-child {
+        @apply border-none;
+    }
+
+    tbody tr {
+        @apply *:h-10 hover:bg-gray-200/35 text-sm cursor-pointer;
     }
 }

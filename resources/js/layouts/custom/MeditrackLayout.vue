@@ -9,7 +9,7 @@
                 <div class="h-full flex flex-col gap-4 justify-between">
                     <MeditrackNavList />
                     <Link :href="logout()" @click="handleLogout"
-                        class="flex items-center *:text-red-500 cursor-pointer p-1 rounded-sm group *:group-hover:text-red-700">
+                        class="flex items-center *:text-red-500 cursor-pointer p-1 rounded-sm group *:group-hover:text-red-800">
                         <LogOutIcon class="h-4" />
                         <span>Log Out</span>
 

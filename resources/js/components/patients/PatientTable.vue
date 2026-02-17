@@ -5,6 +5,7 @@ import { inject, onMounted, provide, reactive, Ref, ref, watch, watchEffect } fr
 import { Button } from '../ui/button';
 import PatientDetailView from './PatientDetailView.vue';
 import PatientEditForm from './PatientEditForm.vue';
+import { DeleteIcon, Trash2 } from 'lucide-vue-next';
 
 const search = inject<Ref<string>>('PatientSearchString')
 
@@ -72,45 +73,51 @@ watch(() => search!.value.length, () => {
 </script>
 
 <template>
-    <table
-        class="w-full border-collapse [&_tr]:border-b [&_tr]:border-black/10 [&_td]:pt-4 [&_td,&_th]:pl-2 [&_td,&_th]:pb-1">
+    <table>
         <thead>
-            <tr class="*:text-left h-12">
-                <th>Reference</th>
+            <tr>
+                <th class="w-6"></th>
+                <th class="w-25">Reference</th>
                 <th>Full Name</th>
-                <th>Gender</th>
+                <th class="w-[8%]">Gender</th>
                 <th>Phone</th>
                 <th>Nationality</th>
-                <th></th>
-                <th></th>
+                <th class="w-20"></th>
+                <th class="w-20"></th>
+                <th class="w-6"></th>
             </tr>
-            <tr class="w-auto h-8 border-none"></tr>
         </thead>
         <tbody>
-            <tr v-for="patient in patients" :key="patient.id" class="*:h-8 hover:bg-gray-200/35"
-                @click="showDetail(patient)">
+            <tr v-for="patient in patients" :key="patient.id" @click="showDetail(patient)">
+                <td></td>
                 <td>{{ patient.reference }}</td>
                 <td>{{ `${patient.first_name} ${patient.last_name}` }}</td>
                 <td>{{ patient.gender }}</td>
                 <td>{{ patient.phone }}</td>
                 <td>{{ patient.nationality }}</td>
+
                 <td>
-                    <Button size="sm" variant="destructive" @click.stop="handleDelete(patient.id)">Delete</Button>
+                    <a size="sm" variant="default" @click.stop="showEdit(patient)"
+                        class="cursor-pointer underline">Edit</a>
                 </td>
                 <td>
-                    <Button size="sm" variant="default" @click.stop="showEdit(patient)">Edit</Button>
+                    <a size="icon-sm" variant="destructive" @click.stop="handleDelete(patient.id)"
+                        class="text-red-500 underline">
+                        Delete
+                    </a>
                 </td>
+                <td></td>
             </tr>
         </tbody>
-        <tfoot>
-            <Button :disabled="page_meta.current_page === 1" @click="goToPrevPage">
-                Prev
-            </Button>
-            <Button :disabled="page_meta.current_page === page_meta.last_page" @click="goToNextPage">
-                Next
-            </Button>
-        </tfoot>
     </table>
+    <div class="w-full h-12 flex items-center px-8 gap-2">
+        <Button :disabled="page_meta.current_page === 1" @click="goToPrevPage" class="ml-auto">
+            Prev
+        </Button>
+        <Button :disabled="page_meta.current_page === page_meta.last_page" @click="goToNextPage">
+            Next
+        </Button>
+    </div>
     <PatientDetailView :patient="modalPatient!" />
     <PatientEditForm v-if="modalPatient" :patient="modalPatient" />
 </template>

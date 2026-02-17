@@ -2,7 +2,7 @@
     <Teleport to="body">
         <Transition name="fade">
             <div @click="$emit('close')" v-if="open"
-                class="size-full absolute z-99 top-0 left-0 backdrop-brightness-70 backdrop-blur-xs ">
+                class="size-full h-max-screen absolute z-99 top-0 left-0 backdrop-brightness-70 backdrop-blur-xs ">
                 <slot />
             </div>
         </Transition>

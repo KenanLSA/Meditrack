@@ -1,40 +1,47 @@
 <template>
-    <h1>User Management</h1>
+    <div class="size-full space-y-8">
+        <header class="flex justify-between">
+            <h1 class="text-xl font-semibold">User Management</h1>
+            <Button v-if="!create" size="sm" @click="create = true">Add New User</Button>
+        </header>
 
-    <table class="table-fixed w-full [&_th]:text-left">
-        <thead>
-            <tr>
-                <th>Username</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th></th>
-            </tr>
-            <tr class="h-2"></tr>
-        </thead>
-        <tbody>
-            <tr v-for="user in users" :key="user.id">
-                <td>{{ user.name }}</td>
-                <td>{{ user.email }}</td>
-                <td>{{ user.role }}</td>
-                <td v-if="page.props.auth.user.role === 'Admin'">
-                    <Button variant="destructive" @click="handleDelete(user.id)">Delete</Button>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <form @submit.prevent="handleSubmit">
-        <input type="text" v-model="userForm.name">
-        <input type="email" v-model="userForm.email">
-        <input type="password" v-model="userForm.password">
-        <select name="" v-model="userForm.role">
-            <option value="Admin">Admin</option>
-            <option value="Doctor">Doctor</option>
-            <option value="Secretary">Secretary</option>
-        </select>
+        <form v-if="create" @submit.prevent="handleSubmit">
+            <input type="text" v-model="userForm.name">
+            <input type="email" v-model="userForm.email">
+            <input type="password" v-model="userForm.password">
+            <select name="" v-model="userForm.role">
+                <option value="Admin">Admin</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Secretary">Secretary</option>
+            </select>
 
-        <Button variant="outline">Cancel</Button>
-        <Button type="submit">Register</Button>
-    </form>
+            <Button variant="outline" @click="create = false">Cancel</Button>
+            <Button type="submit">Register</Button>
+        </form>
+
+        <table v-else class="table-fixed w-full [&_th]:text-left">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th></th>
+                </tr>
+                <tr class="h-2"></tr>
+            </thead>
+            <tbody>
+                <tr v-for="user in users" :key="user.id">
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
+                    <td v-if="page.props.auth.user.role === 'Admin'">
+                        <Button variant="destructive" @click="handleDelete(user.id)">Delete</Button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
 </template>
 
 <script setup lang="ts">
@@ -60,6 +67,8 @@ const initialUserForm = () => ({
 
 const users = ref<User[]>([])
 const userForm = ref<UserForm>(initialUserForm())
+
+const create = ref<boolean>(false)
 
 const refresh = async () => {
     users.value = (await axios.get('/api/v1/users')).data;

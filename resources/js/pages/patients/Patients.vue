@@ -31,13 +31,17 @@ provide('ModalState', open_creation_form);
 
 <template>
     <div class="size-full space-y-8 overflow-scroll">
-        <header class="flex justify-between">
-            <h1 class="text-xl font-semibold">Patients</h1>
-            <input type="text" name="search-bar" v-model="searchString" class="ml-auto border border-gray-400" />
-            <Button size="sm" @click="open_creation_form = 'add-patient'">New Patient</Button>
-        </header>
+        <div class="border border-gray-200 rounded-2xl">
+            <header class="h-15 px-8 border-b border-gray-200 flex items-center justify-between">
+                <h1 class="text-lg font-semibold">Patients</h1>
+                <input type="text" name="search-bar" v-model="searchString"
+                    class="w-60 ml-auto border border-gray-400 mr-2 placeholder:text-sm" placeholder="Search" />
+                <Button size="sm" @click="open_creation_form = 'add-patient'">New Patient</Button>
+            </header>
 
-        <PatientTable ref="patientTable" />
+            <PatientTable ref="patientTable" />
+        </div>
+
 
         <PatientCreationForm />
     </div>

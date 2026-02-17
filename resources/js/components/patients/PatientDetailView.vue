@@ -31,7 +31,7 @@ const tabs: string[] = ['Patient Details', 'Appointments', 'Prescriptions', 'Tes
 <template>
     <Overlay :open="modalState === 'detail'" @close="close">
         <div class="size-full flex justify-center items-center">
-            <div @click.stop class="bg-white text-gray-500 aspect-13/8 h-3/4 flex flex-col py-12 px-8 gap-6">
+            <div @click.stop class="bg-white text-gray-500 aspect-13/8 w-[75%] flex flex-col py-12 px-8 gap-6">
                 <h1 class="text-mirage">
                     <span class="font-semibold text-lg">Patient {{ patient?.reference }}</span>
                 </h1>

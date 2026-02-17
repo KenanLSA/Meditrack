@@ -1,6 +1,18 @@
 @layer components {
+    table {
+        table-layout: fixed;
+    }
     th {
         text-align: left;
+    }
+
+    th, tr {
+        height: 2rem;
+        @apply text-xs;
+    }
+
+    tr:not(thead tr:nth-child(2)) {
+        border-bottom: 1px solid #eeeeeeee;
     }
 }
 
