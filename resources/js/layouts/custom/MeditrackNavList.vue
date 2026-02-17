@@ -1,7 +1,7 @@
 <template>
     <nav class="w-full flex flex-col gap-4 *:rounded-md *:py-1 *:pl-4">
         <Link v-for="link in links" :key="link.url" :href="link.url" class="transition-all duration-300"
-            :class="isCurrentUrl(link.url) ? activeClass : 'text-gray-600/40 hover:text-gray-700 hover:bg-aliceblue/50'">
+            :class="isCurrentUrl(link.url) ? active : inactive">
             {{ link.title }}
         </Link>
     </nav>
@@ -10,10 +10,12 @@
 
 <script setup lang="ts">
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
-import { Link, router } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
-const activeClass = ref<string>('bg-aliceblue')
+const active = ref<string>('bg-aliceblue text-black')
+const inactive = ref<string>('text-white/40 hover:text-white hover:bg-aliceblue/20')
+
 const { isCurrentUrl } = useCurrentUrl();
 
 interface Link {
