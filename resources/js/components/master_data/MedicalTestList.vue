@@ -4,14 +4,14 @@
             <h2>Tests</h2>
             <div v-if="!create" class="ml-auto flex gap-2 items-center">
                 <label for="testFilter" class="mr-2">Filter</label>
-                <select id="testFilter" v-model="filterTestBy" class="bg-black text-white h-8 pl-2 rounded-md">
+                <select id="testFilter" v-model="filterTestBy" class="bg-deep-sea text-white h-8 pl-2 rounded-md">
                     <option value="All">All</option>
                     <option value="Obstetrics">Obstetrics</option>
                     <option value="Gynaecology">Gynaecology</option>
                 </select>
-                <button @click="create = true" class="h-8 bg-black text-white px-4 rounded-md">
+                <Button size="sm" @click="create = true">
                     Add
-                </button>
+                </Button>
             </div>
         </div>
 
@@ -36,6 +36,7 @@
 import axios from 'axios';
 import { onMounted, provide, ref, watch } from 'vue';
 import MedicalTestCreationForm from './MedicalTestCreationForm.vue';
+import { Button } from '../ui/button';
 
 const filterTestBy = ref<string>('All')
 

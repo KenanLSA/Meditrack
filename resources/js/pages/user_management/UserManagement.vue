@@ -35,7 +35,7 @@
                     <td>{{ user.email }}</td>
                     <td>{{ user.role }}</td>
                     <td v-if="page.props.auth.user.role === 'Admin'">
-                        <a class="text-red-500 underline" @click="handleDelete(user.id)">Delete</a>
+                        <Button variant="destructive" size="sm" @click="handleDelete(user.id)">Delete</Button>
                     </td>
                 </tr>
             </tbody>

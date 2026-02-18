@@ -3,9 +3,9 @@
         <div class="flex justify-between">
             <h2>Locations</h2>
 
-            <button v-if="!create" @click="create = true" class="h-8 bg-black text-white px-4 rounded-md">
+            <Button v-if="!create" @click="create = true" size="sm">
                 Add
-            </button>
+            </Button>
         </div>
         <p v-if="locations.length === 0"> No Location For The Moment</p>
         <LocationCreationForm v-if="create" @cancel="create = false" />
@@ -23,6 +23,7 @@
 import axios from 'axios';
 import { onMounted, provide, ref } from 'vue';
 import LocationCreationForm from './LocationCreationForm.vue';
+import { Button } from '../ui/button';
 
 const locations = ref([])
 

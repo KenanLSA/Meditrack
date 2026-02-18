@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { Patient } from '@/pages/patients/types';
 import axios from 'axios';
-import { inject, onMounted, provide, reactive, Ref, ref, watch, watchEffect } from 'vue';
+import { inject, onMounted, provide, reactive, Ref, ref, watch } from 'vue';
 import { Button } from '../ui/button';
 import PatientDetailView from './PatientDetailView.vue';
 import PatientEditForm from './PatientEditForm.vue';
-import { DeleteIcon, Trash2 } from 'lucide-vue-next';
 
 const search = inject<Ref<string>>('PatientSearchString')
 
@@ -88,33 +87,37 @@ watch(() => search!.value.length, () => {
             </tr>
         </thead>
         <tbody>
-            <tr v-for="patient in patients" :key="patient.id" @click="showDetail(patient)">
+            <tr v-for="patient in patients" :key="patient.id">
                 <td></td>
                 <td>{{ patient.reference }}</td>
                 <td>{{ `${patient.first_name} ${patient.last_name}` }}</td>
                 <td>{{ patient.gender }}</td>
                 <td>{{ patient.phone }}</td>
                 <td>{{ patient.nationality }}</td>
-
                 <td>
-                    <a size="sm" variant="default" @click.stop="showEdit(patient)"
-                        class="cursor-pointer underline">Edit</a>
+                    <Button size="sm" @click="showDetail(patient)" class="bg-amber-500 hover:bg-amber-500/50">
+                        View
+                    </Button>
                 </td>
                 <td>
-                    <a size="icon-sm" variant="destructive" @click.stop="handleDelete(patient.id)"
-                        class="text-red-500 underline">
+                    <Button size="sm" variant="default" @click.stop="showEdit(patient)"
+                        class="cursor-pointer">Edit</Button>
+                </td>
+                <td>
+                    <Button size="sm" variant="destructive" @click.stop="handleDelete(patient.id)"
+                        class="cursor-pointer">
                         Delete
-                    </a>
+                    </Button>
                 </td>
                 <td></td>
             </tr>
         </tbody>
     </table>
     <div class="w-full h-12 flex items-center px-8 gap-2">
-        <Button :disabled="page_meta.current_page === 1" @click="goToPrevPage" class="ml-auto">
+        <Button size="sm" :disabled="page_meta.current_page === 1" @click="goToPrevPage" class="ml-auto">
             Prev
         </Button>
-        <Button :disabled="page_meta.current_page === page_meta.last_page" @click="goToNextPage">
+        <Button size="sm" :disabled="page_meta.current_page === page_meta.last_page" @click="goToNextPage">
             Next
         </Button>
     </div>

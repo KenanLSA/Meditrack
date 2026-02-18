@@ -5,15 +5,13 @@ use App\Http\Controllers\MasterDataPageController;
 use App\Http\Controllers\PatientPageController;
 use App\Http\Controllers\UserManagementPageController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-use Laravel\Fortify\Features;
 
 Route::get('/', function () {
     return redirect('/patients');
 })->name('home');
 
 Route::get('dashboard', function () {
-    return Inertia::render('Dashboard');
+    return redirect('/patients');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])

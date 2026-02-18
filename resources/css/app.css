@@ -1,4 +1,4 @@
-@import url('./_table.css');
+/* @import url('./_table.css'); */
 
 @import 'tailwindcss';
 
@@ -207,10 +207,22 @@
         @apply bg-background text-foreground;
     }
     table {
-        @apply w-full border-collapse table-fixed [&_tr]:border-b [&_tr]:border-black/10 [&_td,&_th]:pt-2 [&_td,&_th]:pl-2 [&_td,&_th]:pb-1;
+        @apply w-full border-collapse table-fixed;
     }
     thead tr {
-        @apply w-full *:text-left h-10 bg-aliceblue text-sm;
+        @apply w-full *:text-left bg-aliceblue text-sm;
+    }
+
+    tr {
+        @apply border-b border-black/10;
+    }
+
+    th {
+        @apply h-10;
+    }
+
+    th, td {
+        @apply pt-2 pl-2 pb-1;
     }
 
     thead tr:last-child {
@@ -218,6 +230,6 @@
     }
 
     tbody tr {
-        @apply *:h-10 hover:bg-gray-200/35 text-sm cursor-pointer;
+        @apply text-sm;
     }
 }

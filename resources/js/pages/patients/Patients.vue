@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
 
 defineOptions({
-    layout: MeditrackLayout
+    layout: MeditrackLayout,
 })
 
 const patientTable = ref<any | null>(null);
