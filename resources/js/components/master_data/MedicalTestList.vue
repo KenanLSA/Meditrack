@@ -9,15 +9,16 @@
                     <option value="Obstetrics">Obstetrics</option>
                     <option value="Gynaecology">Gynaecology</option>
                 </select>
-                <Button size="sm" @click="create = true">
-                    Add
+                <Button size="icon-sm" @click="create = true">
+                    <Plus />
                 </Button>
             </div>
         </div>
 
+        <p v-if="tests.length === 0"> No Test For The Moment</p>
+
         <ul v-if="!create" class="w-full h-full overflow-auto space-y-4 text-sm">
-            <p v-if="tests.length === 0"> No Test For The Moment</p>
-            <li v-else v-for="test in tests" :key="test['id']" class="w-full border-b border-gray-300">
+            <li v-for="test in tests" :key="test['id']" class="w-full h-6 border-b border-gray-300">
                 <span class="w-[70%] inline-block font-semibold">
                     {{ test['name'] }}
                 </span>
@@ -37,6 +38,7 @@ import axios from 'axios';
 import { onMounted, provide, ref, watch } from 'vue';
 import MedicalTestCreationForm from './MedicalTestCreationForm.vue';
 import { Button } from '../ui/button';
+import { Plus } from 'lucide-vue-next';
 
 const filterTestBy = ref<string>('All')
 

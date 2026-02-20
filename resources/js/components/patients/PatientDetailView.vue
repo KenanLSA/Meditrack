@@ -9,6 +9,9 @@ import TestsTab from './tabs/TestsTab.vue';
 import MedicalCertificatesTab from './tabs/MedicalCertificatesTab.vue';
 import InvestigationFormsTab from './tabs/InvestigationFormsTab.vue';
 import AttachmentsTab from './tabs/AttachmentsTab.vue';
+import { X } from 'lucide-vue-next';
+import Button from '../ui/button/Button.vue';
+import Icon, { IconName } from '../ui/Icon.vue';
 
 defineProps<{
     patient?: Patient
@@ -17,33 +20,48 @@ defineProps<{
 const modalState = inject<Ref<string>>('ModalState');
 
 const currentTab = ref<number>(0)
-const openTabHighlight = ref<string>('bg-mirage text-white');
+const openTabHighlight = ref<string>('bg-deep-sea text-white');
 
 const close = () => {
     currentTab.value = 0; // re-initialize tab
     modalState!.value = '';
 }
 
-const tabs: string[] = ['Patient Details', 'Appointments', 'Prescriptions', 'Tests', 'Medical Certificates', 'Investigation Forms', 'Attachments'];
+const tabs: { title: string, icon: IconName }[] = [
+    { title: 'Patient Details', icon: 'User' },
+    { title: 'Appointments', icon: 'CalendarClock' },
+    { title: 'Prescriptions', icon: 'Bandage' },
+    { title: 'Tests', icon: 'FlaskConical' },
+    { title: 'Medical Certificates', icon: 'FileText' },
+    { title: 'Investigation Forms', icon: 'NotepadText' },
+    { title: 'Attachments', icon: 'Paperclip' },
+];
 
 </script>
 
 <template>
     <Overlay :open="modalState === 'detail'" @close="close">
         <div class="size-full flex justify-center items-center">
-            <div @click.stop class="bg-white text-gray-500 aspect-13/8 w-[75%] flex flex-col py-12 px-8 gap-6">
-                <h1 class="text-mirage">
-                    <span class="font-semibold text-lg">Patient {{ patient?.reference }}</span>
-                </h1>
+            <div @click.stop class="bg-white text-gray-500 aspect-video w-[75%] flex flex-col py-12 px-8 rounded-2xl">
+                <header class="flex justify-between items-center border-b">
+                    <h1 class="text-deep-sea">
+                        <span class="font-semibold text-lg">Patient {{ patient?.reference }}</span>
+                    </h1>
+                    <Button variant="destructive" @click="close">
+                        <X />
+                    </Button>
+                </header>
+
                 <div class="h-full flex">
                     <nav
-                        class="border-r h-full w-[25%] flex flex-col *:cursor-pointer *:not-last:border-b *:h-10 *:pl-2 *:flex *:items-center *:duration-300">
-                        <div v-for="(tab, index) in tabs" @click="currentTab = index"
+                        class="border-r h-full w-[25%] flex flex-col *:cursor-pointer *:h-10 *:pl-2 *:flex *:items-center *:duration-300 gap-2 pr-2 pt-4 text-sm">
+                        <div v-for="(tab, index) in tabs" @click="currentTab = index" class="rounded-md pr-2 space-x-2"
                             :class="[currentTab === index ? openTabHighlight : 'hover:text-mirage hover:bg-mirage/20 ']">
-                            {{ tab }}
+                            <Icon :name="tab.icon" />
+                            <span>{{ tab.title }}</span>
                         </div>
                     </nav>
-                    <div class="size-full py-2 px-8 relative">
+                    <div class="size-full py-8 px-8 relative">
                         <TransitionGroup name="fade">
                             <PatientDetailTab v-if="currentTab === 0" :patient="patient!" />
                             <AppointmentsTab v-if="currentTab === 1" />

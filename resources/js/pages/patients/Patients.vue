@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { provide, ref, watch } from 'vue';
+import { provide, ref } from 'vue';
 
 import PatientCreationForm from '@/components/patients/PatientCreationForm.vue';
 import PatientTable from '@/components/patients/PatientTable.vue';
 import { Button } from '@/components/ui/button';
 import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
+
+import { Plus } from 'lucide-vue-next';
 
 defineOptions({
     layout: MeditrackLayout,
@@ -36,7 +38,9 @@ provide('ModalState', open_creation_form);
                 <h1 class="text-lg font-semibold">Patients</h1>
                 <input type="text" name="search-bar" v-model="searchString"
                     class="w-60 ml-auto border border-gray-400 mr-2 placeholder:text-sm" placeholder="Search" />
-                <Button size="sm" @click="open_creation_form = 'add-patient'">New Patient</Button>
+                <Button size="icon-sm" @click="open_creation_form = 'add-patient'">
+                    <Plus />
+                </Button>
             </header>
 
             <PatientTable ref="patientTable" />

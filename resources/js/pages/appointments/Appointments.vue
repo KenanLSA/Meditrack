@@ -8,6 +8,8 @@ import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
 import AppointmentCreationForm from '@/components/appointments/AppointmentCreationForm.vue';
 import { Appointment } from '@/types/appointments';
 
+import { Plus } from 'lucide-vue-next';
+
 const appointments = ref<Appointment[]>([])
 
 defineOptions({
@@ -30,7 +32,9 @@ onMounted(async () => {
     <div class="size-full">
         <header class="flex justify-between">
             <h1 class="text-xl font-semibold">Appointments</h1>
-            <Button size="sm">New Appointment</Button>
+            <Button size="icon-sm">
+                <Plus />
+            </Button>
         </header>
         <table class="w-full mt-12">
             <thead>

@@ -210,7 +210,7 @@
         @apply w-full border-collapse table-fixed;
     }
     thead tr {
-        @apply w-full *:text-left bg-aliceblue text-sm;
+        @apply w-full *:text-left text-sm;
     }
 
     tr {
@@ -218,7 +218,7 @@
     }
 
     th {
-        @apply h-10;
+        @apply h-10 bg-[#b5dae0];
     }
 
     th, td {

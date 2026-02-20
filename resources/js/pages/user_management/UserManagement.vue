@@ -2,7 +2,9 @@
     <div class="size-full space-y-8">
         <header class="flex justify-between">
             <h1 class="text-xl font-semibold">User Management</h1>
-            <Button v-if="!create" size="sm" @click="create = true">Add New User</Button>
+            <Button v-if="!create" size="sm" @click="create = true">
+                <Plus />
+            </Button>
         </header>
 
         <form v-if="create" @submit.prevent="handleSubmit">
@@ -50,6 +52,7 @@ import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
 import { User, UserForm, UserRoles } from '@/types/usermanagement';
 import { usePage } from '@inertiajs/vue3';
 import axios from 'axios';
+import { Plus } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 
 defineOptions({

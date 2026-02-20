@@ -2,7 +2,9 @@
     <div class="size-full max-w-full [&_h5]:text-mirage [&_h5]:text-sm [&_h5]:font-semibold flex flex-col gap-6">
         <header class="flex justify-between items-center">
             <h4 class="font-semibold text-lg">Attachments</h4>
-            <Button v-if="!create" @click="create = true">New Attachment</Button>
+            <Button v-if="!create" @click="create = true">
+                <Plus />
+            </Button>
         </header>
         <div v-if="!create" class="size-full">
             <h4 v-if="attachments.length === 0">No Attachment for the moment</h4>
@@ -14,14 +16,23 @@
                 </li>
             </ul>
         </div>
-        <form v-else @submit.prevent="handleSubmit" method="post">
-            <h5>Add New Attachment</h5>
-            <label for="file_title">Title</label>
-            <input type="text" id="file_title" v-model="title">
-            <input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlx" name="attachment" id="attachment"
-                @change="onFileChange" class="bg-aliceblue">
-            <Button @click="create = false">Cancel</Button>
-            <Button type="submit" variant="outline">Save</Button>
+        <form v-else @submit.prevent="handleSubmit" method="post" class="h-full w-[50%] flex flex-col gap-6">
+            <h1 class="border-none text-md font-semibold">Add New Attachment</h1>
+            <div class="form-group">
+                <label for="file_title">Title</label>
+                <input type="text" id="file_title" v-model="title">
+            </div>
+
+            <div class="form-group">
+                <label for="attachment">Attachment</label>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlx" name="attachment" id="attachment"
+                    @change="onFileChange" class="bg-aliceblue">
+            </div>
+
+            <div class="mt-auto flex gap-2">
+                <Button @click="create = false" class="ml-auto" variant="outline">Cancel</Button>
+                <Button type="submit">Save</Button>
+            </div>
         </form>
     </div>
 </template>
@@ -29,6 +40,7 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
 import axios from 'axios';
+import { Plus } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 
 const props = defineProps<{

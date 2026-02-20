@@ -4,14 +4,17 @@
             <h2>Locations</h2>
 
             <Button v-if="!create" @click="create = true" size="sm">
-                Add
+                <Plus />
             </Button>
         </div>
         <p v-if="locations.length === 0"> No Location For The Moment</p>
         <LocationCreationForm v-if="create" @cancel="create = false" />
-        <ul v-else>
-            <li v-for="location in locations" :key="location['id']">
-                {{ location['name'] }}
+
+        <ul v-else class="space-y-4">
+            <li v-for="location in locations" :key="location['id']" class="w-full h-6 border-b border-gray-300">
+                <span class="font-semibold">
+                    {{ location['name'] }}
+                </span>
             </li>
         </ul>
 
@@ -24,6 +27,7 @@ import axios from 'axios';
 import { onMounted, provide, ref } from 'vue';
 import LocationCreationForm from './LocationCreationForm.vue';
 import { Button } from '../ui/button';
+import { Plus } from 'lucide-vue-next';
 
 const locations = ref([])
 

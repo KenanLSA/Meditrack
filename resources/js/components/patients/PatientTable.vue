@@ -6,6 +6,8 @@ import { Button } from '../ui/button';
 import PatientDetailView from './PatientDetailView.vue';
 import PatientEditForm from './PatientEditForm.vue';
 
+import { Eye, Pencil, Trash2 } from 'lucide-vue-next';
+
 const search = inject<Ref<string>>('PatientSearchString')
 
 const patients = ref<any[]>([]);
@@ -77,12 +79,11 @@ watch(() => search!.value.length, () => {
             <tr>
                 <th class="w-6"></th>
                 <th class="w-25">Reference</th>
-                <th>Full Name</th>
+                <th class="w-auto">Full Name</th>
                 <th class="w-[8%]">Gender</th>
                 <th>Phone</th>
-                <th>Nationality</th>
-                <th class="w-20"></th>
-                <th class="w-20"></th>
+                <th class="w-60">Nationality</th>
+                <th class="w-35"></th>
                 <th class="w-6"></th>
             </tr>
         </thead>
@@ -95,19 +96,19 @@ watch(() => search!.value.length, () => {
                 <td>{{ patient.phone }}</td>
                 <td>{{ patient.nationality }}</td>
                 <td>
-                    <Button size="sm" @click="showDetail(patient)" class="bg-amber-500 hover:bg-amber-500/50">
-                        View
-                    </Button>
-                </td>
-                <td>
-                    <Button size="sm" variant="default" @click.stop="showEdit(patient)"
-                        class="cursor-pointer">Edit</Button>
-                </td>
-                <td>
-                    <Button size="sm" variant="destructive" @click.stop="handleDelete(patient.id)"
-                        class="cursor-pointer">
-                        Delete
-                    </Button>
+                    <div class="flex *:text-xs! gap-1 justify-end">
+                        <Button size="icon-sm" @click="showDetail(patient)" class="bg-amber-500" title="View">
+                            <Eye />
+                        </Button>
+                        <Button size="icon-sm" variant="default" @click.stop="showEdit(patient)" title="Edit">
+                            <Pencil />
+                        </Button>
+                        <Button size="icon-sm" variant="destructive" @click.stop="handleDelete(patient.id)"
+                            title="Delete">
+                            <Trash2 />
+                        </Button>
+                    </div>
+
                 </td>
                 <td></td>
             </tr>

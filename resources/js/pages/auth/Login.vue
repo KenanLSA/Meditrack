@@ -16,22 +16,26 @@ defineProps<{
 </script>
 
 <template>
-    <div class="w-screen h-screen flex items-center justify-center bg-[#8396b6]">
+    <div class="w-screen h-screen flex items-center justify-center bg-deep-sea">
         <div
             class="aspect-5/3 w-[70%] bg-white [&_input]:bg-white flex *:w-1/2 *:h-full shadow-lg rounded-2xl overflow-hidden border divide-x divide-black/10">
             <div class="*:w-full flex flex-col">
                 <div class="h-[95%] bg-[url('@/assets/images/login_image.jpeg')] bg-cover bg-center">
                 </div>
                 <div class="h-[5%] text-xs flex items-center pr-4">
-                    <p class="mx-auto">® 2026 Neurosoft Solutions Ltd - All Rights Reserved</p>
+                    <p class="mx-auto flex items-center">
+                        <span class="">® 2026 Neurosoft Solutions Ltd </span>
+                        <img src="@/assets/images/logo.jpeg" alt="" class="w-6 h-auto mx-2">
+                        <span></span>All Rights Reserved
+                    </p>
                 </div>
 
             </div>
             <div class="px-12 flex items-center">
                 <Form v-bind="store.form()" :reset-on-success="['password']" v-slot="{ errors, processing }"
                     class="w-full flex flex-col gap-6">
-                    <img src="@/assets/images/logo.jpeg" alt="" class="w-12 h-auto mx-auto">
-                    <h1 class="font-bold text-xl text-center mb-6">Log In to your account</h1>
+                    <img src="@/assets/images/client-logo.jpeg" alt="" class="w-60 h-auto mx-auto">
+                    <h1 class="font-bold text-xl text-center mb-4">Log In to your account</h1>
                     <div class="grid gap-6">
                         <div class="grid gap-2">
                             <Label for="email">Email address</Label>
