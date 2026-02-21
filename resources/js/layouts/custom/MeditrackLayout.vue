@@ -1,8 +1,8 @@
 <template>
-    <div class="size-full h-screen grid grid-rows-[8%_auto_5%] grid-cols-[20%_auto]">
+    <div class="size-full h-screen grid grid-rows-[8%_auto_5%] grid-cols-[18%_auto]">
         <header
             class=" bg-deep-sea text-white border-b border-white/20 flex justify-between pr-4 items-center col-span-2 row-span-1">
-            <div class="h-full w-1/5 bg-white flex items-center px-4">
+            <div class="h-full w-[18.1%] bg-white flex items-center px-4">
                 <img src="@/assets/images/client-logo.jpeg" class="h-4/5" />
             </div>
             <Link :href="logout()" @click="handleLogout"

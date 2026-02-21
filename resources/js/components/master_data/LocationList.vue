@@ -1,7 +1,6 @@
 <template>
-    <div class="size-full space-y-12 pb-16">
+    <div class="w-full h-auto space-y-12 border border-red-500">
         <div class="flex justify-between">
-            <h2>Locations</h2>
 
             <Button v-if="!create" @click="create = true" size="sm">
                 <Plus />

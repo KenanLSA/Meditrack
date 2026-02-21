@@ -1,7 +1,8 @@
 <?php
 
 use App\Http\Controllers\AppointmentPageController;
-use App\Http\Controllers\MasterDataPageController;
+use App\Http\Controllers\LocationPageController;
+use App\Http\Controllers\MedicalTestsPageController;
 use App\Http\Controllers\PatientPageController;
 use App\Http\Controllers\UserManagementPageController;
 use Illuminate\Support\Facades\Route;
@@ -24,9 +25,9 @@ Route::middleware(['auth', 'verified'])
 
 Route::middleware(['auth', 'verified'])
     ->prefix('/master_data')
-    ->controller(MasterDataPageController::class)
     ->group(function () {
-        Route::get('/', 'index');
+        Route::get('/medical_tests', MedicalTestsPageController::class);
+        Route::get('/locations', LocationPageController::class);
     }
 );
 

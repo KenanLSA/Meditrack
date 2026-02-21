@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\AppointmentController;
+use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\MasterDataController;
+use App\Http\Controllers\Api\MedicalTestsController;
 use App\Http\Controllers\Api\PatientController;
 use App\Http\Controllers\Api\UserManagementController;
 use Illuminate\Http\Request;
@@ -26,17 +28,22 @@ Route::prefix('/v1/patients')
 );
 
 Route::prefix('/v1/master-data')
-    ->controller(MasterDataController::class)
     ->group(function () {
 
-        Route::prefix('/medical-tests')->group(function () {
-            Route::get('/', 'medical_tests_index');
-            Route::post('/store', 'medical_tests_store');
+        Route::prefix('/medical-tests')
+            ->controller(MedicalTestsController::class)
+            ->group(function () {
+                Route::get('/', 'index');
+                Route::post('/store', 'store');
         });
 
-        Route::prefix('/locations')->group(function () {
-            Route::get('/', 'location_index');
-            Route::post('/store', 'location_store');
+        Route::prefix('/locations')
+            ->controller(LocationController::class)
+            ->group(function () {
+                Route::get('/', 'index');
+                Route::post('/store', 'store');
+                Route::put('/{location}/update', 'update');
+                Route::delete('/{location}/deactivate', 'deactivate');
         });
         
     }

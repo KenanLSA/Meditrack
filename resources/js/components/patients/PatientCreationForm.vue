@@ -39,7 +39,7 @@ const close = () => {
 <template>
     <Overlay :open="isOpen()" @close="close">
         <div class="size-full flex justify-center items-center gap-x-2">
-            <form @click.stop
+            <form @submit.prevent @click.stop
                 class="bg-white w-[50%] aspect-5/4 rounded-3xl grid grid-cols-1 grid-rows-[15%_auto_15%] gap-2 px-8">
                 <h1 class="h-full text-xl font-semibold flex items-center border-b border-gray-300">Add
                     New Patient
