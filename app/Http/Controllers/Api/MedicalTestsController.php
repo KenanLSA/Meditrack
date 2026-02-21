@@ -29,4 +29,17 @@ class MedicalTestsController extends Controller
 
         return response()->json($data, 201);
     }
+
+    public function update(MedicalTestRequest $request, MedicalTest $test) {
+        $data = $request->validated();
+        $test->update($data);
+
+        return response()->noContent();
+    }
+
+    public function deactivate(MedicalTest $test) {
+        $test->delete();
+
+        return response()->noContent();
+    }
 }

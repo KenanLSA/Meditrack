@@ -3,7 +3,7 @@
         <div class="size-full flex justify-center items-center">
             <form @click.stop method="post" @submit.prevent="handleUpdateLocation"
                 class="w-[25%] bg-white p-6 flex flex-col space-y-6 rounded-2xl">
-                <h2>Update Location</h2>
+                <h2 class="font-semibold">Update Location</h2>
 
                 <div class="form-group">
                     <label for="locationName">Name</label>

@@ -35,6 +35,8 @@ Route::prefix('/v1/master-data')
             ->group(function () {
                 Route::get('/', 'index');
                 Route::post('/store', 'store');
+                Route::put('/{test}/update', 'update');
+                Route::delete('/{test}/deactivate', 'deactivate');
         });
 
         Route::prefix('/locations')
