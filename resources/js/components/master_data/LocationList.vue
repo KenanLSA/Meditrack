@@ -7,7 +7,6 @@
             </Button>
         </div>
         <p v-if="locations.length === 0"> No Location For The Moment</p>
-        <LocationCreationForm v-if="create" @cancel="create = false" />
 
         <ul v-else class="space-y-4">
             <li v-for="location in locations" :key="location['id']" class="w-full h-6 border-b border-gray-300">
@@ -24,7 +23,6 @@
 <script setup lang="ts">
 import axios from 'axios';
 import { onMounted, provide, ref } from 'vue';
-import LocationCreationForm from './LocationCreationForm.vue';
 import { Button } from '../ui/button';
 import { Plus } from 'lucide-vue-next';
 

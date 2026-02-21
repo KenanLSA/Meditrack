@@ -45,8 +45,6 @@ provide('ModalState', open_creation_form);
 
             <PatientTable ref="patientTable" />
         </div>
-
-
         <PatientCreationForm />
     </div>
 </template>
