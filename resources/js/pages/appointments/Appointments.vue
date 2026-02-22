@@ -11,6 +11,7 @@ import { Appointment } from '@/types/appointments';
 import { Plus } from 'lucide-vue-next';
 
 const appointments = ref<Appointment[]>([])
+const create = ref<boolean>(false)
 
 defineOptions({
     layout: MeditrackLayout
@@ -29,14 +30,17 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="size-full">
+    <div class="size-full space-y-6">
         <header class="flex justify-between">
             <h1 class="text-xl font-semibold">Appointments</h1>
-            <Button size="icon-sm">
+            <Button size="icon-sm" @click="create = true">
                 <Plus />
             </Button>
         </header>
-        <table class="w-full mt-12">
+        <p v-if="appointments.length === 0">
+            No Appointment for the moment
+        </p>
+        <table v-else class="w-full mt-12">
             <thead>
                 <tr>
                     <th>Reference</th>
@@ -62,5 +66,5 @@ onMounted(async () => {
             </tbody>
         </table>
     </div>
-    <AppointmentCreationForm />
+    <AppointmentCreationForm :create="create" @cancel="create = false" />
 </template>

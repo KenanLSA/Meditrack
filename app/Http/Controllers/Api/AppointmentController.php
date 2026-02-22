@@ -3,13 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AppointmentRequest;
 use App\Models\Appointment;
-use App\Models\Patient;
 use DateInterval;
 use DateTime;
-use Illuminate\Http\Request;
-
-use function PHPSTORM_META\map;
 
 class AppointmentController extends Controller
 {
@@ -51,18 +48,30 @@ class AppointmentController extends Controller
         return response()->json($appointments);
     }
 
-    public function store(Request $request) {
-        $data = $request->validate([
-            'patient_id' => 'required',
-            'date' => ['required'],
-            'start_time' => ['required'],
-            'location_id' => ['required'],
-            'consultation_type' => ['required'],
-            'assigned_to' => ['required'],
-            'remarks' => ['nullable'],
-        ]);
+    public function store(AppointmentRequest $request) {
+        $data = $request->validated();
+
+        $apt_exists = Appointment::where('date', $data['date'])
+            ->where('start_time', $data['start_time'])
+            ->where('assigned_to', $data['assigned_to']) 
+            ->exists();
+
+        if ($apt_exists) {
+            return response()->json([
+                'message' => 'appointment for this date, time, and doctor already taken'
+            ], 400);
+        }
 
         $et = new DateTime($data['start_time']);
+
+        $et_hour = (int) $et->format('H');
+
+        if (($et_hour < 8 ) || (($et_hour >= 18 ) && $et->format('H:i') !== '18:00')) {
+            return response()->json([
+                'message' => 'appointment time must be from 08:00 to 18:00'
+            ], 400);
+        }
+
         $et->add(new DateInterval('PT30M'));
 
         Appointment::create([
