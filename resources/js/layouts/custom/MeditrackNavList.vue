@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import Icon from '@/components/ui/Icon.vue';
-import IconVue, { IconName } from '@/components/ui/Icon.vue';
+import { IconName } from '@/components/ui/Icon.vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { Link } from '@inertiajs/vue3';
 import { ref } from 'vue';
