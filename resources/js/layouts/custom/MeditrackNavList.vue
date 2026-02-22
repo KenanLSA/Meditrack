@@ -1,11 +1,28 @@
 <template>
     <nav class="w-full flex flex-col gap-4 *:rounded-md *:py-2 *:pl-4">
-        <Link v-for="link in links" :key="link.url" :href="link.url"
-            class="transition-all duration-300 flex items-center gap-2"
-            :class="isCurrentUrl(link.url) ? active : inactive">
-            <Icon :name="link.icon" />
-            <span>{{ link.title }}</span>
-        </Link>
+        <template v-for="link in links">
+            <Link v-if="link.url" :key="link.url" :href="link.url"
+                class="transition-all duration-300 flex items-center gap-2"
+                :class="isCurrentUrl(link.url) ? active : inactive">
+                <Icon :name="link.icon" />
+                <span>{{ link.title }}</span>
+            </Link>
+
+            <template v-else-if="link.sublinks">
+                <p class="flex items-center gap-2 text-white/40">
+                    <Icon :name="link.icon" />
+                    {{ link.title }}
+                </p>
+                <Link v-for="sublink in link.sublinks" :key="sublink.url" :href="sublink.url"
+                    class="transition-all duration-300 flex items-center gap-2 ml-8"
+                    :class="isCurrentUrl(sublink.url) ? active : inactive">
+                    <span>{{ sublink.title }}</span>
+                </Link>
+            </template>
+
+
+
+        </template>
     </nav>
 
 </template>
@@ -24,14 +41,23 @@ const { isCurrentUrl } = useCurrentUrl();
 
 interface Link {
     title: string
-    url: string
+    url?: string
     icon: IconName
+    sublinks?: {
+        title: string,
+        url: string
+    }[]
 }
 
 const links: Link[] = [
     { title: 'Patients', url: '/patients', icon: 'User' },
     { title: 'Appointments', url: '/appointments', icon: 'CalendarClock' },
-    { title: 'Master Data', url: '/master_data', icon: 'Database' },
+    {
+        title: 'Master Data', icon: 'Database', sublinks: [
+            { title: 'Locations', url: '/master_data/locations' },
+            { title: 'Medical Tests', url: '/master_data/medical_tests' }
+        ]
+    },
     { title: 'User Management', url: '/user_management', icon: 'UserCog' },
 ]
 
