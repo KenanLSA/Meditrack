@@ -18,7 +18,7 @@
 
                         <div>
                             <label for="start_time">Time</label>
-                            <input type="time" v-model="form.start_time" id="start_time">
+                            <input type="time" v-model="form.start_time" id="start_time" min="08:30" max="18:30">
                         </div>
 
                         <div>

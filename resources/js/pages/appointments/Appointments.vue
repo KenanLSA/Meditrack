@@ -9,9 +9,12 @@ import AppointmentCreationForm from '@/components/appointments/AppointmentCreati
 import { Appointment } from '@/types/appointments';
 
 import { Plus } from 'lucide-vue-next';
+import AppointmentDetailView from '@/components/appointments/AppointmentDetailView.vue';
+import AppointmentUpdateForm from '@/components/appointments/AppointmentUpdateForm.vue';
 
 const appointments = ref<Appointment[]>([])
 const create = ref<boolean>(false)
+const update = ref<boolean>(false)
 
 defineOptions({
     layout: MeditrackLayout
@@ -19,6 +22,12 @@ defineOptions({
 
 const refresh: () => Promise<void> = async (): Promise<void> => {
     appointments.value = (await axios.get(`/api/v1/appointments`)).data;
+}
+
+const toBeUpdated = ref<number>(-1)
+const handleUpdate = (id: number) => {
+    toBeUpdated.value = id;
+    update.value = true
 }
 
 provide('RefreshAppointmentTable', refresh);
@@ -50,6 +59,7 @@ onMounted(async () => {
                     <th>Doctor</th>
                     <th>Consultation Type</th>
                     <th>Remarks</th>
+                    <th></th>
                 </tr>
                 <tr class="h-4"></tr>
             </thead>
@@ -62,9 +72,15 @@ onMounted(async () => {
                     <td>{{ apt.doctor }}</td>
                     <td>{{ apt.consultation_type }}</td>
                     <td>{{ apt.remarks ?? '-' }}</td>
+                    <td class="flex gap-2">
+                        <Button size="sm">Details</Button>
+                        <Button size="sm" type="button" @click.prevent="handleUpdate(apt.id)">Update</Button>
+                    </td>
                 </tr>
             </tbody>
         </table>
     </div>
     <AppointmentCreationForm :create="create" @cancel="create = false" />
+    <AppointmentDetailView />
+    <AppointmentUpdateForm v-if="update" :id="toBeUpdated" :update="update" @cancel="update = false" />
 </template>

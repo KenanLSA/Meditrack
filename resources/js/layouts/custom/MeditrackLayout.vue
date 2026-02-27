@@ -18,7 +18,7 @@
             </div>
 
         </aside>
-        <div class="border px-12 pt-12 overflow-auto col-span-1">
+        <div class="border px-12 pt-12 overflow-auto col-span-1" id="layoutBody">
             <slot />
 
         </div>
