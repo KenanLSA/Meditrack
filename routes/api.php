@@ -66,5 +66,7 @@ Route::prefix('/v1/appointments')
     ->group(function () {
         Route::get('/', 'index');
         Route::post('/store', 'store');
+        Route::get('/{appointment}', 'detail');
+        Route::put('/{appointment}/update', 'update');
     }
 );

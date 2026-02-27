@@ -16,7 +16,8 @@ class Appointment extends Model
         'location_id',
         'consultation_type',
         'assigned_to',
-        'remarks'
+        'remarks',
+        'status'
     ];
 
     public static function generate_reference() {

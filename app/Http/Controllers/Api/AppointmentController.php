@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AppointmentRequest;
+use App\Http\Requests\AppointmentUpdateRequest;
 use App\Models\Appointment;
 use DateInterval;
 use DateTime;
@@ -26,7 +27,8 @@ class AppointmentController extends Controller
                 'appointments.end_time',
                 'locations.name as location',
                 'appointments.consultation_type',
-                'appointments.remarks'
+                'appointments.remarks',
+                'appointments.status'
             ]);
 
         $appointments = $appointments_query->orderByDesc('appointments.created_at')->get();
@@ -41,7 +43,8 @@ class AppointmentController extends Controller
                 'doctor' => $a->doctor,
                 'location' => $a->location,
                 'consultation_type' => $a->consultation_type,
-                'remarks' => $a->remarks
+                'remarks' => $a->remarks,
+                'status' => $a->status
             ];
         });
 
@@ -85,6 +88,17 @@ class AppointmentController extends Controller
             'assigned_to' => $data['assigned_to'],
             'remarks' => $data['remarks']
         ]);
+
+        return response()->noContent();
+    }
+
+    public function detail(Appointment $appointment) {
+        return response()->json($appointment);
+    }
+
+    public function update(Appointment $appointment, AppointmentUpdateRequest $request) {
+        $data = $request->validated();
+        $appointment->update($data);
 
         return response()->noContent();
     }

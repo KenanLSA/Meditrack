@@ -44,6 +44,7 @@ Route::middleware(['auth', 'verified'])
     ->controller(AppointmentPageController::class)
     ->group(function () {
         Route::get('/', 'index');
+        Route::get('/planner', 'planner');
     }
 );
 
