@@ -68,6 +68,7 @@ Route::prefix('/v1/appointments')
         Route::post('/store', 'store');
         Route::get('/{appointment}', 'detail');
         Route::put('/{appointment}/update', 'update');
+        Route::patch('/{appointment}/set_status', 'set_status');
         Route::delete('/{appointment}/destroy', 'destroy');
     }
 );

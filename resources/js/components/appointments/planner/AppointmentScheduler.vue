@@ -22,15 +22,28 @@
         </template>
     </div>
 
+    <AppointmentDetailView :open="detail" :appointment="aptToDetail" @close="detail = false" />
     <AppointmentCreationForm :create="create" @cancel="handleCloseCreate" :form="creationForm" />
 
     <ul v-if="visible"
-        class="absolute w-40 bg-white z-100 border border-white *:bg-gray-100 p-1 space-y-1 *:rounded-sm rounded-sm"
+        class="absolute w-50 bg-white z-100 shadow-xl shadow-gray-200  p-2 space-y-2 [&_li]:rounded-sm rounded-sm [&_li]:hover:bg-gray-100 *:p-2 *:cursor-pointer *:text-sm "
         ref="contextMenuRef""
             :style="{ top: y + 'px', left: x + 'px' }">
-        <li class=" h-12">Set Status</li>
-        <li class="h-12">Detail View</li>
-        <li class="h-12">Generate Invoice</li>
+        <li class="flex items-center justify-between" @click="showStatusDropdown = true">
+            <span>Set Status</span>
+            <ChevronRight class="h-4" />
+        </li>
+        <ul v-if="showStatusDropdown"
+            class="w-50 absolute top-0 left-51 bg-white shadow-xl shadow-gray-200 *:py-2 *:pl-2 rounded-sm">
+            <li @click="updateStatus('Scheduled')">Scheduled</li>
+            <li @click="updateStatus('Checked-in')">Checked-in</li>
+            <li @click="updateStatus('Progress')">Progress</li>
+            <li @click="updateStatus('Completed')">Completed</li>
+            <li @click="updateStatus('Cancelled')">Cancelled</li>
+            <li @click="updateStatus('No-Show')">No-Show</li>
+        </ul>
+        <li @click="handleOpenDetail">Detail View</li>
+        <li>Generate Invoice</li>
     </ul>
 </template>
 
@@ -39,9 +52,10 @@ import { Location } from '@/pages/master_data/locations/Locations.vue';
 import { onClickOutside } from '@vueuse/core';
 import axios from 'axios';
 import { onMounted, provide, ref, watch } from 'vue';
-
+import { ChevronRight } from 'lucide-vue-next';
 import { Appointment, AppointmentForm, initialAppointmentCreationForm } from '@/types/appointments';
 import AppointmentCreationForm from '../AppointmentCreationForm.vue';
+import AppointmentDetailView from '../AppointmentDetailView.vue';
 
 const locations = ref<Location[]>([]) // ---
 const appointments = ref<Appointment[]>([])
@@ -49,7 +63,24 @@ const baseCellClass = ref<string>('col-span-1 row-span-1')
 const visible = ref(false)
 const contextMenuRef = ref<HTMLElement | null>(null)
 
-const create = ref<boolean>(false)
+const create = ref<boolean>(false);
+const detail = ref<boolean>(false);
+const aptToDetail = ref<Appointment>();
+
+const showStatusDropdown = ref(false)
+
+const updateStatus = (status: string) => {
+    axios.patch(`/api/v1/appointments/${aptToDetail.value?.id}/set_status`, {
+        status: status
+    })
+    refresh()
+    close()
+}
+
+const handleOpenDetail = () => {
+    close()
+    detail.value = true
+}
 
 const cells = ref<Cell[]>()
 const creationForm = ref<AppointmentForm>();
@@ -109,6 +140,7 @@ const times = generateTimes()
 const handle_right_click = (e: MouseEvent, time: string, location: number, appointment?: Appointment) => {
     if (appointment) {
         visible.value = true
+        aptToDetail.value = appointment
         y.value = e.clientY
         x.value = e.clientX
 
@@ -130,6 +162,7 @@ const handleCloseCreate = () => {
 
 const close = () => {
     visible.value = false
+    showStatusDropdown.value = false
 
     document.getElementById('layoutBody')?.removeEventListener(
         'scroll', close
@@ -172,7 +205,7 @@ statusStyle.set('Scheduled', 'bg-blue-200')
 statusStyle.set('Checked-in', 'bg-amber-200')
 statusStyle.set('Progress', 'bg-purple-400')
 statusStyle.set('Completed', 'bg-green-400')
-statusStyle.set('Cancelled', 'bg-red-400')
+statusStyle.set('Cancelled', 'bg-red-200')
 statusStyle.set('No-Show', 'bg-red-400')
 
 </script>

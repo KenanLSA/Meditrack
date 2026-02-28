@@ -8,6 +8,7 @@ use App\Http\Requests\AppointmentUpdateRequest;
 use App\Models\Appointment;
 use DateInterval;
 use DateTime;
+use Illuminate\Http\Request;
 
 class AppointmentController extends Controller
 {
@@ -105,6 +106,16 @@ class AppointmentController extends Controller
 
     public function destroy(Appointment $appointment) {
         $appointment->delete();
+        return response()->noContent();
+    }
+
+    public function set_status(Request $request, Appointment $appointment) {
+        $data = $request->validate([
+            'status' => ['required']
+        ]);
+
+        $appointment->update($data);
+
         return response()->noContent();
     }
 }
