@@ -22,6 +22,7 @@ export interface AppointmentForm {
     reference: string;
     remarks: string;
     start_time: string;
+    status?: string;
 }
 
 export const initialAppointmentCreationForm: AppointmentForm = {

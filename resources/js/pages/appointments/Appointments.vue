@@ -15,6 +15,13 @@ import AppointmentUpdateForm from '@/components/appointments/AppointmentUpdateFo
 const appointments = ref<Appointment[]>([])
 const create = ref<boolean>(false)
 const update = ref<boolean>(false)
+const detail = ref<boolean>(false)
+const aptToDetail = ref<Appointment>();
+
+const handleOpenDetail = (apt: Appointment) => {
+    aptToDetail.value = apt
+    detail.value = true
+}
 
 defineOptions({
     layout: MeditrackLayout
@@ -63,7 +70,8 @@ const handleDelete = async (id: number) => {
                     <th>Time Slot</th>
                     <th>Doctor</th>
                     <th>Consultation Type</th>
-                    <th>Remarks</th>
+                    <th>Location</th>
+                    <th>Status</th>
                     <th></th>
                 </tr>
                 <tr class="h-4"></tr>
@@ -76,9 +84,10 @@ const handleDelete = async (id: number) => {
                     <td>{{ apt.time_slot }}</td>
                     <td>{{ apt.doctor }}</td>
                     <td>{{ apt.consultation_type }}</td>
-                    <td>{{ apt.remarks ?? '-' }}</td>
+                    <td>{{ apt.location }}</td>
+                    <td>{{ apt.status }}</td>
                     <td class="flex gap-2">
-                        <Button size="sm">Details</Button>
+                        <Button size="sm" @click="handleOpenDetail(apt)">Details</Button>
                         <Button size="sm" type="button" @click.prevent="handleUpdate(apt.id)">Update</Button>
                         <Button size="sm" @click.prevent="handleDelete(apt.id)">Delete</Button>
                     </td>
@@ -87,6 +96,6 @@ const handleDelete = async (id: number) => {
         </table>
     </div>
     <AppointmentCreationForm :create="create" @cancel="create = false" />
-    <AppointmentDetailView />
+    <AppointmentDetailView :open="detail" :appointment="aptToDetail" @close="detail = false" />
     <AppointmentUpdateForm v-if="update" :id="toBeUpdated" :update="update" @cancel="update = false" />
 </template>

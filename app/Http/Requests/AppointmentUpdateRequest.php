@@ -33,7 +33,7 @@ class AppointmentUpdateRequest extends FormRequest
             'consultation_type' => ['required'],
             'assigned_to' => ['required'],
             'remarks' => ['nullable'],
-            'status' => ['required']
+            'status' => ['required'],
         ];
     }
 }
