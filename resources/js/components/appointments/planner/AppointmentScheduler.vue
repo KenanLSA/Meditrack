@@ -16,11 +16,13 @@
             <div v-for="(a, cnt) in c.appointments" class="pl-2 py-2 text-xs"
                 :class="[baseCellClass, a.appointment ? statusStyle.get(a.appointment.status) : 'bg-gray-200 hover:bg-gray-200/50']"
                 :style="{ gridColumnStart: idx + 2, gridRowStart: cnt + 2 }"
-                @contextmenu.prevent="handle_right_click($event, a.appointment)">
+                @contextmenu.prevent="handle_right_click($event, times[cnt], locations[idx].id), a.appointment">
                 {{ a.appointment?.patient_name }}
             </div>
         </template>
     </div>
+
+    <AppointmentCreationForm :create="create" @cancel="handleCloseCreate" :form="creationForm" />
 
     <ul v-if="visible"
         class="absolute w-40 bg-white z-100 border border-white *:bg-gray-100 p-1 space-y-1 *:rounded-sm rounded-sm"
@@ -34,16 +36,29 @@
 
 <script setup lang="ts">
 import { Location } from '@/pages/master_data/locations/Locations.vue';
-import { Appointment } from '@/types/appointments';
 import { onClickOutside } from '@vueuse/core';
 import axios from 'axios';
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, provide, ref, watch } from 'vue';
+
+import { Appointment, AppointmentForm, initialAppointmentCreationForm } from '@/types/appointments';
+import AppointmentCreationForm from '../AppointmentCreationForm.vue';
 
 const locations = ref<Location[]>([]) // ---
 const appointments = ref<Appointment[]>([])
 const baseCellClass = ref<string>('col-span-1 row-span-1')
 const visible = ref(false)
 const contextMenuRef = ref<HTMLElement | null>(null)
+
+const create = ref<boolean>(false)
+
+const creationForm = ref<AppointmentForm>();
+
+const refresh = async () => {
+    appointments.value = (await axios.get(`/api/v1/appointments`)).data;
+    appointments.value = appointments.value.filter(a => a.date === props.date)
+    cells.value = initializeCells()
+}
+provide('RefreshAppointmentTable', refresh);
 
 const props = defineProps<{
     date: string
@@ -58,19 +73,12 @@ interface Cell {
 }
 
 watch(() => props.date, async () => {
-    appointments.value = (await axios.get(`/api/v1/appointments`)).data;
-    appointments.value = appointments.value.filter(a => a.date === props.date)
-    cells.value = initializeCells()
+    refresh()
 })
 
 onMounted(async () => {
     locations.value = (await axios.get('/api/v1/master-data/locations')).data
-    appointments.value = (await axios.get(`/api/v1/appointments`)).data;
-
-    appointments.value = appointments.value.filter(a => a.date === props.date)
-
-
-    cells.value = initializeCells()
+    refresh();
 })
 
 const generateTimes = (from: string = "09:00", to: string = "19:00", minutesInterval: number = 30): string[] => {
@@ -97,7 +105,7 @@ const y = ref(0)
 
 const times = generateTimes()
 
-const handle_right_click = (e: MouseEvent, appointment?: Appointment) => {
+const handle_right_click = (e: MouseEvent, time: string, location: number, appointment?: Appointment,) => {
     if (appointment && contextMenuRef) {
         visible.value = true
         y.value = e.clientY
@@ -107,8 +115,17 @@ const handle_right_click = (e: MouseEvent, appointment?: Appointment) => {
             'scroll', close, { once: true }
         )
     } else {
-        alert('No appointment for this cell')
+        creationForm.value = { ...initialAppointmentCreationForm }
+        creationForm.value.date = props.date
+        creationForm.value.location_id = location
+        creationForm.value.start_time = time
+        create.value = true
     }
+}
+
+const handleCloseCreate = () => {
+    create.value = false;
+
 }
 
 const close = () => {
@@ -129,7 +146,6 @@ const initializeCells = () => {
         }
 
         c.location = location.name
-
 
         times: for (const t of times) {
             apt: for (const a of appointments.value) {

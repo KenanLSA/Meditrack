@@ -56,7 +56,7 @@ class AppointmentController extends Controller
 
         $apt_exists = Appointment::where('date', $data['date'])
             ->where('start_time', $data['start_time'])
-            ->where('assigned_to', $data['assigned_to']) 
+            ->where('assigned_to', $data['assigned_to'])
             ->exists();
 
         if ($apt_exists) {
@@ -100,6 +100,11 @@ class AppointmentController extends Controller
         $data = $request->validated();
         $appointment->update($data);
 
+        return response()->noContent();
+    }
+
+    public function destroy(Appointment $appointment) {
+        $appointment->delete();
         return response()->noContent();
     }
 }

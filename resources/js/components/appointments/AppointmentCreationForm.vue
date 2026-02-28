@@ -77,11 +77,14 @@
 <script setup lang="ts">
 import Overlay from '@/shared/Overlay.vue';
 import axios from 'axios';
-import { inject, onMounted, ref } from 'vue';
+import { inject, onMounted, ref, watch } from 'vue';
 import { Button } from '../ui/button';
+import { AppointmentForm, initialAppointmentCreationForm } from '@/types/appointments';
+import { WatchCompilerHostOfFilesAndCompilerOptions } from 'typescript';
 
-defineProps<{
+const props = defineProps<{
     create: boolean
+    form?: AppointmentForm
 }>()
 
 const emit = defineEmits([
@@ -98,23 +101,19 @@ const locations = ref<{ id: number, name: string }[]>([])
 const doctors = ref([])
 const errors = ref();
 
-const initialForm = () => ({
-    'patient_id': 0,
-    'date': '',
-    'start_time': '',
-    'location_id': 1,
-    'consultation_type': '',
-    'assigned_to': 0,
-    'remarks': ''
-})
+const form = ref<AppointmentForm>({ ...initialAppointmentCreationForm })
 
-const form = ref(initialForm())
+watch(() => props.form, (f) => {
+    if (form) {
+        form.value = f!
+    }
+})
 
 const handleCreate: () => Promise<void> = async (): Promise<void> => {
     try {
         await axios.post(`/api/v1/appointments/store`, form.value);
         refresh();
-        form.value = initialForm();
+        form.value = initialAppointmentCreationForm
         emit('cancel')
     } catch (err: any) {
         if (err.response?.status === 422 || err.response?.status === 400) {

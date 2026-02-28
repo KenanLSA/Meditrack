@@ -36,6 +36,11 @@ onMounted(async () => {
     refresh();
 })
 
+const handleDelete = async (id: number) => {
+    await axios.delete(`/api/v1/appointments/${id}/destroy`)
+    refresh()
+}
+
 </script>
 
 <template>
@@ -75,6 +80,7 @@ onMounted(async () => {
                     <td class="flex gap-2">
                         <Button size="sm">Details</Button>
                         <Button size="sm" type="button" @click.prevent="handleUpdate(apt.id)">Update</Button>
+                        <Button size="sm" @click.prevent="handleDelete(apt.id)">Delete</Button>
                     </td>
                 </tr>
             </tbody>
