@@ -16,7 +16,7 @@
             <div v-for="(a, cnt) in c.appointments" class="pl-2 py-2 text-xs"
                 :class="[baseCellClass, a.appointment ? statusStyle.get(a.appointment.status) : 'bg-gray-200 hover:bg-gray-200/50']"
                 :style="{ gridColumnStart: idx + 2, gridRowStart: cnt + 2 }"
-                @contextmenu.prevent="handle_right_click($event, times[cnt], locations[idx].id), a.appointment">
+                @contextmenu.prevent="handle_right_click($event, times[cnt], locations[idx].id, a.appointment)">
                 {{ a.appointment?.patient_name }}
             </div>
         </template>
@@ -51,6 +51,7 @@ const contextMenuRef = ref<HTMLElement | null>(null)
 
 const create = ref<boolean>(false)
 
+const cells = ref<Cell[]>()
 const creationForm = ref<AppointmentForm>();
 
 const refresh = async () => {
@@ -105,8 +106,8 @@ const y = ref(0)
 
 const times = generateTimes()
 
-const handle_right_click = (e: MouseEvent, time: string, location: number, appointment?: Appointment,) => {
-    if (appointment && contextMenuRef) {
+const handle_right_click = (e: MouseEvent, time: string, location: number, appointment?: Appointment) => {
+    if (appointment) {
         visible.value = true
         y.value = e.clientY
         x.value = e.clientX
@@ -125,7 +126,6 @@ const handle_right_click = (e: MouseEvent, time: string, location: number, appoi
 
 const handleCloseCreate = () => {
     create.value = false;
-
 }
 
 const close = () => {
@@ -166,8 +166,6 @@ const initializeCells = () => {
         return c
     })
 }
-
-const cells = ref<Cell[]>(initializeCells())
 
 const statusStyle = new Map<string, string>()
 statusStyle.set('Scheduled', 'bg-blue-200')
