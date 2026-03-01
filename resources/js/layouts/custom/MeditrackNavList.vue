@@ -52,6 +52,7 @@ interface Link {
 const links: Link[] = [
     { title: 'Patients', url: '/patients', icon: 'User' },
     { title: 'Appointments', url: '/appointments', icon: 'CalendarClock' },
+    { title: 'Appointment Planner', url: '/appointments/planner', icon: 'Calendar' },
     {
         title: 'Master Data', icon: 'Database', sublinks: [
             { title: 'Locations', url: '/master_data/locations' },
