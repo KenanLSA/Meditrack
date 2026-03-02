@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AppointmentController;
+use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\MasterDataController;
 use App\Http\Controllers\Api\MedicalTestsController;
@@ -72,3 +73,11 @@ Route::prefix('/v1/appointments')
         Route::delete('/{appointment}/destroy', 'destroy');
     }
 );
+
+Route::prefix('/v1/invoices')
+    ->controller(InvoiceController::class)
+    ->name('invoices.')
+    ->group(function () {
+        Route::get('/{appointment}', 'index');
+        Route::post('', 'store');
+    });

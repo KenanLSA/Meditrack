@@ -8,7 +8,8 @@ import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
 import AppointmentCreationForm from '@/components/appointments/AppointmentCreationForm.vue';
 import { Appointment } from '@/types/appointments';
 
-import { Plus } from 'lucide-vue-next';
+import { Plus, Eye, Pencil } from 'lucide-vue-next';
+
 import AppointmentDetailView from '@/components/appointments/AppointmentDetailView.vue';
 import AppointmentUpdateForm from '@/components/appointments/AppointmentUpdateForm.vue';
 
@@ -87,9 +88,12 @@ const handleDelete = async (id: number) => {
                     <td>{{ apt.location }}</td>
                     <td>{{ apt.status }}</td>
                     <td class="flex gap-2">
-                        <Button size="sm" @click="handleOpenDetail(apt)">Details</Button>
-                        <Button size="sm" type="button" @click.prevent="handleUpdate(apt.id)">Update</Button>
-                        <Button size="sm" @click.prevent="handleDelete(apt.id)">Delete</Button>
+                        <Button size="icon-sm" @click="handleOpenDetail(apt)">
+                            <Eye />
+                        </Button>
+                        <Button size="icon-sm" type="button" @click.prevent="handleUpdate(apt.id)" class="bg-amber-500">
+                            <Pencil />
+                        </Button>
                     </td>
                 </tr>
             </tbody>

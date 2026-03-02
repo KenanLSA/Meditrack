@@ -1,57 +1,18 @@
 <template>
     <Overlay :open="open" @close="$emit('close')">
         <div class="size-full flex">
-            <div class="w-[50%] aspect-5/3 m-auto bg-white py-12 px-8 rounded-3xl">
-                <header class="flex mb-8 justify-between items-center">
-                    <h1 class="font-semibold text-lg">Appointment <span>{{ appointment?.reference }}</span></h1>
-                    <Button variant="destructive" size="icon-sm" @click="$emit('close')">
-                        <X />
-                    </Button>
-                </header>
-
-                <div class="flex *:w-1/2 [&_h5]:text-sm [&_p]:text-base [&_h5]:font-semibold *:space-y-4">
-                    <div>
-                        <div>
-                            <h5>Patient</h5>
-                            <p>{{ appointment?.patient_name }}</p>
-                        </div>
-
-                        <div>
-                            <h5>Date</h5>
-                            <p>{{ appointment?.date }}</p>
-                        </div>
-
-                        <div>
-                            <h5>Time Slot</h5>
-                            <p>{{ appointment?.time_slot }}</p>
-                        </div>
-
-                        <div>
-                            <h5>Doctor</h5>
-                            <p>{{ appointment?.doctor }}</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div>
-                            <h5>Location</h5>
-                            <p>{{ appointment?.location }}</p>
-                        </div>
-
-                        <div>
-                            <h5>Consultation Type</h5>
-                            <p>{{ appointment?.consultation_type }}</p>
-                        </div>
-
-                        <div>
-                            <h5>Status</h5>
-                            <p>{{ appointment?.status }}</p>
-                        </div>
-
-                        <div>
-                            <h5>Remarks</h5>
-                            <p>{{ appointment?.remarks ?? '-' }}</p>
-                        </div>
-                    </div>
+            <div @click.stop class="w-[60%] aspect-5/3 m-auto bg-white py-12 px-8 rounded-3xl flex gap-8">
+                <div class="w-[25%] pt-16">
+                    <ul class="w-full *:h-8 space-y-2">
+                        <li v-for="(tab, idx) in tabs" :key="`APT-${tab}-${idx}`" @click="activeTab = tab"
+                            :class="tab === activeTab ? activeTabStyle : ''">
+                            {{ tab }}
+                        </li>
+                    </ul>
+                </div>
+                <div class="w-full">
+                    <AppointmentDetailTab v-if="activeTab === tabs[0]" :appointment="appointment" />
+                    <AppointmentInvoiceTab v-if="activeTab === tabs[4]" :appointment="appointment" />
                 </div>
             </div>
         </div>
@@ -61,14 +22,26 @@
 <script setup lang="ts">
 import Overlay from '@/shared/Overlay.vue';
 import { Appointment } from '@/types/appointments';
-import Button from '../ui/button/Button.vue';
-import { X } from 'lucide-vue-next';
+import { ref } from 'vue';
+import AppointmentDetailTab from './tabs/AppointmentDetailTab.vue';
+import AppointmentInvoiceTab from './tabs/AppointmentInvoiceTab.vue';
 
 defineProps<{
     open: boolean
-    appointment?: Appointment
+    appointment: Appointment
 }>()
 
 defineEmits(['close'])
+
+const activeTab = ref<string>('Details');
+const activeTabStyle = ref('bg-gray-100')
+
+const tabs = [
+    'Details',
+    'Prescription',
+    'Medical Report',
+    'Medical Certificate',
+    'Invoice(s)'
+]
 
 </script>
