@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('prescriptions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('appointment_id')->constrained('appointments')->cascadeOnDelete();
+            $table->string('diagnosis');
+            $table->json('medicines');
+            $table->string('doctor_notes')->nullable(true);
             $table->timestamps();
         });
     }

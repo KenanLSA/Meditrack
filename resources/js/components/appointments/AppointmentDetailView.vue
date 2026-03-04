@@ -10,9 +10,10 @@
                         </li>
                     </ul>
                 </div>
-                <div class="w-full">
+                <div class="w-full size-full overflow-auto">
                     <AppointmentDetailTab v-if="activeTab === tabs[0]" :appointment="appointment" />
                     <AppointmentInvoiceTab v-if="activeTab === tabs[4]" :appointment="appointment" />
+                    <AppointmentPrescriptionTab v-if="activeTab === 'Prescription'" :appointment="appointment" />
                 </div>
             </div>
         </div>
@@ -25,6 +26,7 @@ import { Appointment } from '@/types/appointments';
 import { ref } from 'vue';
 import AppointmentDetailTab from './tabs/AppointmentDetailTab.vue';
 import AppointmentInvoiceTab from './tabs/AppointmentInvoiceTab.vue';
+import AppointmentPrescriptionTab from './tabs/AppointmentPrescriptionTab.vue';
 
 defineProps<{
     open: boolean
