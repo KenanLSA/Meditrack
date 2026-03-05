@@ -3,13 +3,13 @@
 use App\Http\Controllers\Api\AppointmentController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LocationController;
+use App\Http\Controllers\Api\MedicalCertificateController;
 use App\Http\Controllers\Api\MedicalTestsController;
 use App\Http\Controllers\Api\PatientController;
 use App\Http\Controllers\Api\PrescriptionController;
 use App\Http\Controllers\Api\UserManagementController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Pest\Preset;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -89,5 +89,14 @@ Route::prefix('/v1/prescriptions')
     ->group(function () {
         Route::get('/{appointment}', 'index');
         Route::post('/store', 'store');
-    });
+    }
+);
 
+Route::prefix('/v1/medical_certificates')
+    ->controller(MedicalCertificateController::class)
+    ->group(function ()
+    {
+        Route::get('/{appointment}', 'index');
+        Route::post('/{appointment}/store', 'store');
+    } 
+);

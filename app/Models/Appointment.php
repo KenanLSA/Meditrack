@@ -36,7 +36,7 @@ class Appointment extends Model
         return $prefix.$current_month.'-'.$suffix;
     }
     
-    public function customer(): BelongsTo
+    public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);
     }
@@ -49,5 +49,10 @@ class Appointment extends Model
     public function prescription()
     {
         return $this->hasOne(Prescription::class);
+    }
+
+    public function medical_certificate() : HasOne
+    {
+        return $this->hasOne(MedicalCertificate::class);
     }
 }

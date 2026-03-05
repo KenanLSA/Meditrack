@@ -1,25 +1,20 @@
 <template>
-    <form method="post" @submit.prevent="handleCreate" class="w-3/5 space-y-8">
+    <form method="post" @submit.prevent="handleCreate" class="space-y-8 [&_textarea]:resize-none [&_textarea]:border">
         <div class="flex flex-col">
             <label for="prescription_diagnosis">Diagnosis</label>
-            <input id="prescription_diagnosis" type="text" placeholder="Diagnosis" v-model="form.diagnosis">
+            <textarea id="prescription_diagnosis" type="text" placeholder="Diagnosis" v-model="form.diagnosis" />
         </div>
 
-        <div>
+        <div class="w-full">
             <p>Medicine</p>
             <template v-for="(med, idx) in form.medicines">
                 <p>Medecine {{ idx + 1 }}</p>
-                <div class="flex">
-                    <div>
-                        <input type="text" v-model="med.name" placeholder="Name">
-                        <input type="text" v-model="med.dosage" placeholder="Dosage">
-                    </div>
-                    <div>
-                        <input type="text" v-model="med.frequency" placeholder="Frequency">
-                        <input type="text" v-model="med.duration" placeholder="Duration">
-                    </div>
+                <div class="flex w-full  justify-between *:w-1/4 gap-2">
+                    <input type="text" v-model="med.name" placeholder="Name">
+                    <input type="text" v-model="med.dosage" placeholder="Dosage">
+                    <input type="text" v-model="med.frequency" placeholder="Frequency">
+                    <input type="text" v-model="med.duration" placeholder="Duration">
                 </div>
-
             </template>
 
             <a class="text-deep-sea text-xs cursor-pointer underline decoration-dotted decoration-deep-sea"
@@ -29,7 +24,7 @@
 
         <div class="flex flex-col">
             <label for="prescription-doctor-notes">Doctor Notes(optional)</label>
-            <input id="prescription-doctor-notes" type="text" placeholder="Notes" v-model="form.doctor_notes">
+            <textarea id="prescription-doctor-notes" type="text" placeholder="Notes" v-model="form.doctor_notes" />
         </div>
 
         <div>
