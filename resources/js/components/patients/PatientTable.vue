@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Patient } from '@/pages/patients/types';
 import axios from 'axios';
-import { inject, onMounted, provide, reactive, Ref, ref, watch } from 'vue';
+import { inject, onMounted, reactive, Ref, ref, watch } from 'vue';
 import { Button } from '../ui/button';
 import PatientDetailView from './PatientDetailView.vue';
 import PatientEditForm from './PatientEditForm.vue';
@@ -14,7 +14,10 @@ const patients = ref<any[]>([]);
 
 const page_meta = reactive({
     current_page: 1,
-    last_page: null
+    last_page: null,
+    total: 0,
+    from: 0,
+    to: 0
 });
 
 const refresh = async () => {
@@ -23,6 +26,9 @@ const refresh = async () => {
     patients.value = data.data
     page_meta.current_page = data.current_page
     page_meta.last_page = data.last_page
+    page_meta.from = data.from;
+    page_meta.to = data.to
+    page_meta.total = data.total
 }
 
 defineExpose({
@@ -77,50 +83,57 @@ watch(() => search!.value.length, () => {
     <table>
         <thead>
             <tr>
-                <th class="w-6"></th>
                 <th class="w-25">Reference</th>
                 <th class="w-auto">Full Name</th>
                 <th class="w-[8%]">Gender</th>
                 <th>Phone</th>
                 <th class="w-60">Nationality</th>
                 <th class="w-35"></th>
-                <th class="w-6"></th>
             </tr>
         </thead>
         <tbody>
             <tr v-for="patient in patients" :key="patient.id">
-                <td></td>
                 <td>{{ patient.reference }}</td>
                 <td>{{ `${patient.first_name} ${patient.last_name}` }}</td>
                 <td>{{ patient.gender }}</td>
                 <td>{{ patient.phone }}</td>
                 <td>{{ patient.nationality }}</td>
                 <td>
-                    <div class="flex *:text-xs! gap-1 justify-end">
-                        <Button size="icon-sm" @click="showDetail(patient)" class="bg-amber-500" title="View">
-                            <Eye />
+                    <div class="flex *:text-xs! gap-2 justify-end *:bg-gray-100! *:rounded-full! *:hover:bg-gray-300!">
+                        <Button size="icon-sm" @click="showDetail(patient)" title="View">
+                            <Eye class="text-gray-600" />
                         </Button>
-                        <Button size="icon-sm" variant="default" @click.stop="showEdit(patient)" title="Edit">
-                            <Pencil />
+                        <Button size="icon-sm" class="bg-transparent!" @click.stop="showEdit(patient)" title="Edit">
+                            <Pencil class="text-gray-600" />
                         </Button>
-                        <Button size="icon-sm" variant="destructive" @click.stop="handleDelete(patient.id)"
+                        <Button size="icon-sm" class="bg-transparent!" @click.stop="handleDelete(patient.id)"
                             title="Delete">
-                            <Trash2 />
+                            <Trash2 class="text-red-600" />
                         </Button>
                     </div>
-
                 </td>
-                <td></td>
             </tr>
         </tbody>
     </table>
-    <div class="w-full h-12 flex items-center px-8 gap-2">
-        <Button size="sm" :disabled="page_meta.current_page === 1" @click="goToPrevPage" class="ml-auto">
-            Prev
-        </Button>
-        <Button size="sm" :disabled="page_meta.current_page === page_meta.last_page" @click="goToNextPage">
-            Next
-        </Button>
+    <div class="w-full h-12 flex items-center justify-between">
+
+        <p class="text-sm [&_span]:font-semibold">
+            Showing items <span>{{ page_meta.from }}</span> to <span>{{ page_meta.to }}</span> of <span>{{
+                page_meta.total
+            }}</span>
+        </p>
+
+        <div class="space-x-2">
+            <Button size="sm" variant="outline" :disabled="page_meta.current_page === 1" @click="goToPrevPage"
+                class="ml-auto">
+                Prev
+            </Button>
+            <Button size="sm" variant="outline" :disabled="page_meta.current_page === page_meta.last_page"
+                @click="goToNextPage">
+                Next
+            </Button>
+        </div>
+
     </div>
     <PatientDetailView :patient="modalPatient!" />
     <PatientEditForm v-if="modalPatient" :patient="modalPatient" />

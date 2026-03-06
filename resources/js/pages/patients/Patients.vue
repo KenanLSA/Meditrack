@@ -32,9 +32,9 @@ provide('ModalState', open_creation_form);
 </script>
 
 <template>
-    <div class="size-full space-y-8 overflow-scroll">
-        <div class="border border-gray-200 rounded-2xl">
-            <header class="h-15 px-8 border-b border-gray-200 flex items-center justify-between">
+    <div class="size-full">
+        <div class=" space-y-8 ">
+            <header class="h-15 flex items-center justify-between">
                 <h1 class="text-lg font-semibold">Patients</h1>
                 <input type="text" name="search-bar" v-model="searchString"
                     class="w-60 ml-auto border border-gray-400 mr-2 placeholder:text-sm" placeholder="Search" />
