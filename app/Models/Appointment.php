@@ -55,4 +55,9 @@ class Appointment extends Model
     {
         return $this->hasOne(MedicalCertificate::class);
     }
+
+    public function medical_report() : HasOne
+    {
+        return $this->hasOne(MedicalReport::class);
+    }
 }

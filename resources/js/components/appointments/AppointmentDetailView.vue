@@ -16,6 +16,7 @@
                     <AppointmentInvoiceTab v-if="activeTab === tabs[4]" :appointment="appointment" />
                     <AppointmentMedicalCertificateTab v-if="activeTab === 'Medical Certificate'"
                         :appointment="appointment" />
+                    <AppointmentMedicalReportTab v-if="activeTab === 'Medical Report'" :appointment="appointment" />
                     <AppointmentPrescriptionTab v-if="activeTab === 'Prescription'" :appointment="appointment" />
                 </div>
             </div>
@@ -31,6 +32,7 @@ import AppointmentDetailTab from './tabs/AppointmentDetailTab.vue';
 import AppointmentInvoiceTab from './tabs/AppointmentInvoiceTab.vue';
 import AppointmentPrescriptionTab from './tabs/AppointmentPrescriptionTab.vue';
 import AppointmentMedicalCertificateTab from './tabs/AppointmentMedicalCertificateTab.vue';
+import AppointmentMedicalReportTab from './tabs/AppointmentMedicalReportTab.vue';
 
 defineProps<{
     open: boolean

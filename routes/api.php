@@ -4,10 +4,12 @@ use App\Http\Controllers\Api\AppointmentController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\MedicalCertificateController;
+use App\Http\Controllers\Api\MedicalReportController;
 use App\Http\Controllers\Api\MedicalTestsController;
 use App\Http\Controllers\Api\PatientController;
 use App\Http\Controllers\Api\PrescriptionController;
 use App\Http\Controllers\Api\UserManagementController;
+use App\Models\MedicalReport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -94,9 +96,16 @@ Route::prefix('/v1/prescriptions')
 
 Route::prefix('/v1/medical_certificates')
     ->controller(MedicalCertificateController::class)
-    ->group(function ()
-    {
+    ->group(function () {
         Route::get('/{appointment}', 'index');
         Route::post('/{appointment}/store', 'store');
     } 
+);
+
+Route::prefix('/v1/medical_reports')
+    ->controller(MedicalReportController::class)
+    ->group(function () {
+        Route::get('/{appointment}', 'index');
+        ROute::post('/{appointment}/store', 'store');
+    }
 );
