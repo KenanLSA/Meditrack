@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Patient } from '@/pages/patients/types';
 import Overlay from '@/shared/Overlay.vue';
-import { inject, ref, Ref } from 'vue';
+import { inject, InjectionKey, provide, ref, Ref, toRef } from 'vue';
 import PatientDetailTab from './tabs/PatientDetailTab.vue';
 import AppointmentsTab from './tabs/AppointmentsTab.vue';
 import PrescriptionsTab from './tabs/PrescriptionsTab.vue';
@@ -13,9 +13,11 @@ import { X } from 'lucide-vue-next';
 import Button from '../ui/button/Button.vue';
 import Icon, { IconName } from '../ui/Icon.vue';
 
-defineProps<{
+const props = defineProps<{
     patient?: Patient
 }>();
+
+provide('CurrentPatient', toRef(props.patient))
 
 const modalState = inject<Ref<string>>('ModalState');
 
@@ -64,7 +66,7 @@ const tabs: { title: string, icon: IconName }[] = [
                     <div class="size-full py-8 px-8 relative">
                         <TransitionGroup name="fade">
                             <PatientDetailTab v-if="currentTab === 0" :patient="patient!" />
-                            <AppointmentsTab v-if="currentTab === 1" />
+                            <AppointmentsTab v-if="currentTab === 1" :id="patient!.id" />
                             <PrescriptionsTab v-if="currentTab === 2" />
                             <TestsTab v-if="currentTab === 3" />
                             <MedicalCertificatesTab v-if="currentTab === 4" />

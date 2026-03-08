@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePatientRequest;
 use App\Http\Requests\UpdatePatientRequest;
+use App\Models\Appointment;
 use App\Models\Attachment;
 use App\Models\Patient;
 use Illuminate\Http\Request;
@@ -90,7 +91,13 @@ class PatientController extends Controller
         ], 201);
     }
 
-    public function download_attachment(Patient $patient, Attachment $attachment) {
+    public function download_attachment(Attachment $attachment) {
         return Storage::download($attachment->path);
+    }
+
+    public function get_appointments(Patient $patient) {
+        $appointments = Appointment::map($patient->appointments());
+
+        return response()->json($appointments);
     }
 }
