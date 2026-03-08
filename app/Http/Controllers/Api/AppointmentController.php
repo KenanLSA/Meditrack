@@ -12,8 +12,15 @@ use Illuminate\Http\Request;
 
 class AppointmentController extends Controller
 {
-    public function index() {
-        $appointments_query = Appointment::query()
+    public function index(Request $request) {
+        $appointments_query = Appointment::query();
+
+        $date_param = $request->input('date');
+        if ($date_param) {
+            $appointments_query->where('date', $date_param);
+        }
+
+        $appointments_query = $appointments_query
             ->join('patients', 'patients.id', '=', 'appointments.patient_id')
             ->join('users', 'users.id', '=', 'appointments.assigned_to')
             ->join('locations', 'locations.id', '=', 'appointments.location_id')

@@ -135,16 +135,43 @@ const fpOptions: Options = {
     dateFormat: "H:i",
     time_24hr: true,
     minuteIncrement: 30,
+    defaultMinute: 0,
 
-    // Set your specific bounds
     minTime: "09:00",
     maxTime: "19:00",
-
-    // Optional: prevent manual typing to ensure 30-min integrity
     allowInput: false,
 
     onChange: (_, dateStr: string) => {
         form.value.start_time = dateStr;
+    },
+    onClose: (selectedDates, dateStr, instance) => {
+        if (selectedDates.length > 0) {
+            const date = selectedDates[0];
+            let minutes = date.getMinutes();
+            let hours = date.getHours();
+
+            // Logic to snap to nearest 30
+            if (minutes !== 0 && minutes !== 30) {
+                // Round to 0 or 30
+                const roundedMinutes = minutes < 15 ? 0 : minutes < 45 ? 30 : 0;
+
+                // If we rounded up to 60, increment the hour
+                if (minutes >= 45) {
+                    hours += 1;
+                }
+
+                // Apply bounds check for your 09:00 - 19:00 requirement
+                if (hours < 9) hours = 9;
+                if (hours > 19) hours = 19;
+                if (hours === 19) minutes = 0; // Ensure 19:30 isn't possible
+
+                const newDate = new Date(date);
+                newDate.setHours(hours);
+                newDate.setMinutes(roundedMinutes);
+
+                instance.setDate(newDate, true);
+            }
+        }
     }
 };
 

@@ -22,7 +22,7 @@
         </template>
     </div>
 
-    <AppointmentDetailView :open="detail" :appointment="aptToDetail" @close="detail = false" />
+    <AppointmentDetailView :open="detail" :appointment="aptToDetail!" @close="detail = false" />
     <AppointmentCreationForm :create="create" @cancel="handleCloseCreate" :form="creationForm" />
 
     <ul v-if="visible"
@@ -69,11 +69,11 @@ const aptToDetail = ref<Appointment>();
 
 const showStatusDropdown = ref(false)
 
-const updateStatus = (status: string) => {
-    axios.patch(`/api/v1/appointments/${aptToDetail.value?.id}/set_status`, {
+const updateStatus = async (status: string) => {
+    await axios.patch(`/api/v1/appointments/${aptToDetail.value?.id}/set_status`, {
         status: status
     })
-    refresh()
+    await refresh()
     close()
 }
 
@@ -85,16 +85,22 @@ const handleOpenDetail = () => {
 const cells = ref<Cell[]>()
 const creationForm = ref<AppointmentForm>();
 
+const props = defineProps<{
+    date: string
+}>()
+
 const refresh = async () => {
-    appointments.value = (await axios.get(`/api/v1/appointments`)).data;
+    appointments.value = (await axios.get(`/api/v1/appointments`, {
+        params: {
+            'date': props.date
+        }
+    })).data;
     appointments.value = appointments.value.filter(a => a.date === props.date)
     cells.value = initializeCells()
 }
 provide('RefreshAppointmentTable', refresh);
 
-const props = defineProps<{
-    date: string
-}>()
+
 
 interface Cell {
     location: string
@@ -105,12 +111,12 @@ interface Cell {
 }
 
 watch(() => props.date, async () => {
-    refresh()
+    await refresh()
 })
 
 onMounted(async () => {
     locations.value = (await axios.get('/api/v1/master-data/locations')).data
-    refresh();
+    await refresh();
 })
 
 const generateTimes = (from: string = "09:00", to: string = "19:00", minutesInterval: number = 30): string[] => {
@@ -182,7 +188,7 @@ const initializeCells = () => {
 
         times: for (const t of times) {
             apt: for (const a of appointments.value) {
-                if (location.name === a.location && t === a.time_slot.split(' - ')[0]) {
+                if (location.name === a.location && t === a.time_slot.substring(0, 5)) {
                     c.appointments.push({
                         time: t,
                         appointment: a
