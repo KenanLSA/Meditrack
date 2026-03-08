@@ -18,7 +18,7 @@
 
                         <div>
                             <label for="start_time">Time</label>
-                            <input type="time" v-model="form.start_time" id="start_time" min="08:30" max="18:30">
+                            <input ref="timeInput" type="text" v-model="form.start_time" placeholder="Select time" />
                         </div>
 
                         <div>
@@ -77,10 +77,14 @@
 <script setup lang="ts">
 import Overlay from '@/shared/Overlay.vue';
 import axios from 'axios';
-import { inject, onMounted, ref, watch } from 'vue';
+import { inject, onMounted, onUnmounted, ref, watch } from 'vue';
 import { Button } from '../ui/button';
 import { AppointmentForm, initialAppointmentCreationForm } from '@/types/appointments';
-import { WatchCompilerHostOfFilesAndCompilerOptions } from 'typescript';
+
+import flatpickr from 'flatpickr';
+import type { Options } from 'flatpickr/dist/types/options';
+import type { Instance } from 'flatpickr/dist/types/instance';
+import 'flatpickr/dist/flatpickr.css';
 
 const props = defineProps<{
     create: boolean
@@ -122,9 +126,50 @@ const handleCreate: () => Promise<void> = async (): Promise<void> => {
     }
 };
 
+const timeInput = ref<HTMLInputElement | null>(null)
+let fp: Instance | null = null;
+
+const fpOptions: Options = {
+    enableTime: true,
+    noCalendar: true,
+    dateFormat: "H:i",
+    time_24hr: true,
+    minuteIncrement: 30,
+
+    // Set your specific bounds
+    minTime: "09:00",
+    maxTime: "19:00",
+
+    // Optional: prevent manual typing to ensure 30-min integrity
+    allowInput: false,
+
+    onChange: (_, dateStr: string) => {
+        form.value.start_time = dateStr;
+    }
+};
+
+
 onMounted(async () => {
     patients.value = (await axios.get('/api/v1/patients?dropdown=true')).data
     locations.value = (await axios.get('/api/v1/master-data/locations')).data
     doctors.value = (await axios.get('/api/v1/users?role=Doctor')).data
+})
+
+watch(() => timeInput.value, (newVal, oldVal, onCleanUp) => {
+    if (newVal && fp === null) {
+        fp = flatpickr(newVal, fpOptions);
+    }
+
+    onCleanUp(() => {
+        if (fp) {
+            fp.destroy();
+            fp = null;
+        }
+    })
+}, { immediate: true })
+
+onUnmounted(() => {
+    fp?.destroy()
+    fp = null
 })
 </script>
