@@ -1,5 +1,6 @@
 <template>
-    <form method="post" @submit.prevent="handleCreate" class="space-y-8 [&_textarea]:resize-none [&_textarea]:border">
+    <form method="post" @submit.prevent="handleCreate"
+        class="space-y-8 [&_textarea]:w-full [&_textarea]:border [&_textarea]:h-24 [&_textarea]:p-2 [&_textarea]:resize-none [&_textarea]:rounded-lg [&_label]:font-semibold [&_label]:text-sm [&_input]:border-gray-200!">
         <div class="flex flex-col">
             <label for="prescription_diagnosis">Diagnosis</label>
             <textarea id="prescription_diagnosis" type="text" placeholder="Diagnosis" v-model="form.diagnosis" />

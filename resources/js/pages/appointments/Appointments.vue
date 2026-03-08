@@ -54,7 +54,7 @@ const handleDelete = async (id: number) => {
 <template>
     <div class="size-full space-y-6">
         <header class="flex justify-between">
-            <h1 class="text-xl font-semibold">Appointments</h1>
+            <h1 class="text-lg font-semibold">Appointments</h1>
             <Button size="icon-sm" @click="create = true">
                 <Plus />
             </Button>
@@ -87,12 +87,13 @@ const handleDelete = async (id: number) => {
                     <td>{{ apt.consultation_type }}</td>
                     <td>{{ apt.location }}</td>
                     <td>{{ apt.status }}</td>
-                    <td class="flex gap-2">
+                    <td
+                        class="flex *:text-xs! gap-2 justify-end *:bg-gray-100! *:rounded-full! *:hover:bg-gray-300! *:cursor-pointer">
                         <Button size="icon-sm" @click="handleOpenDetail(apt)">
-                            <Eye />
+                            <Eye class="text-gray-600" />
                         </Button>
                         <Button size="icon-sm" type="button" @click.prevent="handleUpdate(apt.id)" class="bg-amber-500">
-                            <Pencil />
+                            <Pencil class="text-gray-600" />
                         </Button>
                     </td>
                 </tr>
@@ -100,6 +101,6 @@ const handleDelete = async (id: number) => {
         </table>
     </div>
     <AppointmentCreationForm :create="create" @cancel="create = false" />
-    <AppointmentDetailView :open="detail" :appointment="aptToDetail" @close="detail = false" />
+    <AppointmentDetailView :open="detail" :appointment="aptToDetail!" @close="detail = false" />
     <AppointmentUpdateForm v-if="update" :id="toBeUpdated" :update="update" @cancel="update = false" />
 </template>

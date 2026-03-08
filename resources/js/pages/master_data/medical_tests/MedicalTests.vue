@@ -22,19 +22,20 @@
                 <tr>
                     <th>Name</th>
                     <th>Applicable To</th>
-                    <th>Actions</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
                 <tr v-for="test in tests" :key="test.id">
                     <td>{{ test.name }}</td>
                     <td>{{ test.applicable_to }}</td>
-                    <td>
-                        <Button @click="handleUpdate(test)" size="sm" type="button">
-                            Update
+                    <td
+                        class="flex *:text-xs! gap-2 justify-end *:bg-gray-100! *:rounded-full! *:hover:bg-gray-300! *:cursor-pointer">
+                        <Button size="icon-sm" @click.stop="handleUpdate(test)" title="Edit">
+                            <Pencil class="text-gray-600" />
                         </Button>
-                        <Button @click="handleDelete(test.id)" size="sm" type="button" variant="destructive">
-                            Deactivate
+                        <Button size="icon-sm" @click.stop="handleDelete(test.id)" title="Delete">
+                            <Trash2 class="text-red-600" />
                         </Button>
                     </td>
                 </tr>
@@ -52,7 +53,7 @@ import MedicalTestUpdateForm from '@/components/master_data/MedicalTestUpdateFor
 import Button from '@/components/ui/button/Button.vue';
 import MeditrackLayout from '@/layouts/custom/MeditrackLayout.vue';
 import axios from 'axios';
-import { Plus } from 'lucide-vue-next';
+import { Plus, Pencil, Trash2 } from 'lucide-vue-next';
 import { onMounted, provide, ref, watch } from 'vue';
 
 defineOptions({

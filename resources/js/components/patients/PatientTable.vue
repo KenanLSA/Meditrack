@@ -99,15 +99,15 @@ watch(() => search!.value.length, () => {
                 <td>{{ patient.phone }}</td>
                 <td>{{ patient.nationality }}</td>
                 <td>
-                    <div class="flex *:text-xs! gap-2 justify-end *:bg-gray-100! *:rounded-full! *:hover:bg-gray-300!">
+                    <div
+                        class="flex *:text-xs! gap-2 justify-end *:bg-gray-100! *:rounded-full! *:hover:bg-gray-300! *:cursor-pointer">
                         <Button size="icon-sm" @click="showDetail(patient)" title="View">
                             <Eye class="text-gray-600" />
                         </Button>
-                        <Button size="icon-sm" class="bg-transparent!" @click.stop="showEdit(patient)" title="Edit">
+                        <Button size="icon-sm" @click.stop="showEdit(patient)" title="Edit">
                             <Pencil class="text-gray-600" />
                         </Button>
-                        <Button size="icon-sm" class="bg-transparent!" @click.stop="handleDelete(patient.id)"
-                            title="Delete">
+                        <Button size="icon-sm" @click.stop="handleDelete(patient.id)" title="Delete">
                             <Trash2 class="text-red-600" />
                         </Button>
                     </div>
