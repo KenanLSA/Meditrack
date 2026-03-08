@@ -20,42 +20,8 @@ class AppointmentController extends Controller
             $appointments_query->where('date', $date_param);
         }
 
-        $appointments_query = $appointments_query
-            ->join('patients', 'patients.id', '=', 'appointments.patient_id')
-            ->join('users', 'users.id', '=', 'appointments.assigned_to')
-            ->join('locations', 'locations.id', '=', 'appointments.location_id')
-            ->select([
-                'appointments.id as id',
-                'appointments.reference as reference',
-                'patients.last_name', 
-                'patients.first_name', 
-                'users.name as doctor',
-                'appointments.date',
-                'appointments.start_time', 
-                'appointments.end_time',
-                'locations.name as location',
-                'appointments.consultation_type',
-                'appointments.remarks',
-                'appointments.status'
-            ]);
-
-        $appointments = $appointments_query->orderByDesc('appointments.created_at')->get();
-
-        $appointments = $appointments->map(function ($a) {
-            return [
-                'id' => $a->id,
-                'reference' => $a->reference,
-                'patient_name' => $a->first_name.' '.$a->last_name,
-                'date' => $a->date,
-                'time_slot' => $a->start_time.' - '.$a->end_time,                
-                'doctor' => $a->doctor,
-                'location' => $a->location,
-                'consultation_type' => $a->consultation_type,
-                'remarks' => $a->remarks,
-                'status' => $a->status
-            ];
-        });
-
+        $appointments = Appointment::map($appointments_query);
+        
         return response()->json($appointments);
     }
 
