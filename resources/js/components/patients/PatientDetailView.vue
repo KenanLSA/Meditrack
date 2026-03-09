@@ -22,7 +22,7 @@ provide('CurrentPatient', toRef(props.patient))
 const modalState = inject<Ref<string>>('ModalState');
 
 const currentTab = ref<number>(0)
-const openTabHighlight = ref<string>('bg-deep-sea text-white');
+const openTabHighlight = ref<string>('bg-white text-deep-sea');
 
 const close = () => {
     currentTab.value = 0; // re-initialize tab
@@ -44,9 +44,9 @@ const tabs: { title: string, icon: IconName }[] = [
 <template>
     <Overlay :open="modalState === 'detail'" @close="close">
         <div class="size-full flex justify-center items-center">
-            <div @click.stop class="bg-white text-gray-500 aspect-video w-[75%] flex flex-col py-12 px-8 rounded-2xl">
-                <header class="flex justify-between items-center border-b">
-                    <h1 class="text-deep-sea">
+            <div @click.stop class="bg-white text-gray-500 aspect-video w-[75%] grid grid-cols-[25%_auto] grid-rows-[10%_auto] rounded-2xl overflow-hidden">
+                <header class="flex justify-between items-center border-b col-span-2 px-8 bg-deep-sea">
+                    <h1 class="text-white">
                         <span class="font-semibold text-lg">Patient {{ patient?.reference }}</span>
                     </h1>
                     <Button variant="destructive" @click="close">
@@ -54,11 +54,10 @@ const tabs: { title: string, icon: IconName }[] = [
                     </Button>
                 </header>
 
-                <div class="h-full flex">
                     <nav
-                        class="border-r h-full w-[25%] flex flex-col *:cursor-pointer *:h-10 *:pl-2 *:flex *:items-center *:duration-300 gap-2 pr-2 pt-4 text-sm">
-                        <div v-for="(tab, index) in tabs" @click="currentTab = index" class="rounded-md pr-2 space-x-2"
-                            :class="[currentTab === index ? openTabHighlight : 'hover:text-mirage hover:bg-mirage/20 ']">
+                        class="border-r size-full flex flex-col *:cursor-pointer *:h-10 *:pl-2 *:flex *:items-center *:duration-300 gap-2 px-4 pt-16 text-sm bg-deep-sea">
+                        <div v-for="(tab, index) in tabs" :key="`PAT-${tab}-${index}`" @click="currentTab = index" class="rounded-md pr-2 space-x-2"
+                            :class="[currentTab === index ? openTabHighlight : 'hover:text-white text-white/25 hover:bg-white/20 ']">
                             <Icon :name="tab.icon" />
                             <span>{{ tab.title }}</span>
                         </div>
@@ -74,7 +73,6 @@ const tabs: { title: string, icon: IconName }[] = [
                             <AttachmentsTab v-if="currentTab === 6" :patientId="patient?.['id']" />
                         </TransitionGroup>
                     </div>
-                </div>
 
             </div>
         </div>

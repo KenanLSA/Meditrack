@@ -51,7 +51,7 @@
     --color-aliceblue: #f0f8ff;
     /* --color-deep-sea: #123456; */
     --color-deep-sea: #134E5E;
-    
+
 
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
@@ -213,15 +213,15 @@
     }
 
     tr {
-        @apply border-b border-gray-100;
+        @apply border-b border-gray-200;
     }
 
     th {
-        @apply h-10;
+        @apply h-10 bg-gray-100;
     }
 
     th, td {
-        @apply pt-2  pb-1;
+        @apply px-2 pt-2 pb-1;
     }
 
     thead tr:last-child {

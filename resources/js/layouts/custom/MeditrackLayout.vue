@@ -3,7 +3,7 @@
         <header
             class=" bg-deep-sea text-white border-b border-white/20 flex justify-between pr-4 items-center col-span-2 row-span-1">
             <div class="h-full w-[18.1%] bg-white flex items-center px-4">
-                <img src="@/assets/images/client-logo.jpeg" class="h-4/5" />
+                <img src="@/assets/images/Purahoo_logo.png" class="h-4/5" />
             </div>
             <Link :href="logout()" @click="handleLogout"
                 class="flex items-center bg-white *:text-red-500 text-xs py-1.5 px-2.5 cursor-pointer rounded-sm group *:group-hover:text-red-800">

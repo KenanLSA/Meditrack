@@ -1,6 +1,6 @@
 <template>
     <header class="flex mb-8 justify-between items-center">
-        <h1 class="font-semibold text-lg">Appointment <span>{{ appointment?.reference }}</span></h1>
+        <h1 class="font-semibold text-lg">Details</h1>
         <Button variant="destructive" size="icon-sm" @click="$emit('close')">
             <X />
         </Button>

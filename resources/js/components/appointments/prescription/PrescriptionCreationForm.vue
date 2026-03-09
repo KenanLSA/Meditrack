@@ -38,13 +38,14 @@
             </ul>
         </div>
 
-
-
-        <Button type="submit">Save</Button>
+        <footer class="flex justify-end">
+            <Button type="submit">Save</Button>
+        </footer>
     </form>
 </template>
 
 <script setup lang="ts">
+import Button from '@/components/ui/button/Button.vue';
 import { MedicalTest } from '@/pages/master_data/medical_tests/MedicalTests.vue';
 import axios from 'axios';
 import { onMounted, reactive, ref } from 'vue';
