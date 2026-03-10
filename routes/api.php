@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AppointmentController;
+use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\MedicalCertificateController;
@@ -52,7 +53,7 @@ Route::prefix('/v1/master-data')
                 Route::put('/{location}/update', 'update');
                 Route::delete('/{location}/deactivate', 'deactivate');
         });
-        
+
     }
 );
 
@@ -79,11 +80,11 @@ Route::prefix('/v1/appointments')
 );
 
 Route::prefix('/v1/invoices')
-    ->controller(InvoiceController::class)
     ->name('invoices.')
     ->group(function () {
-        Route::get('/{appointment}', 'index');
-        Route::post('/', 'store');
+        Route::get('/{appointment}', [InvoiceController::class, 'index']);
+        Route::post('/', [InvoiceController::class, 'store']);
+        Route::get('/{invoice}/export', [ExportController::class, 'export_invoice']);
     }
 );
 
@@ -96,11 +97,11 @@ Route::prefix('/v1/prescriptions')
 );
 
 Route::prefix('/v1/medical_certificates')
-    ->controller(MedicalCertificateController::class)
     ->group(function () {
-        Route::get('/{appointment}', 'index');
-        Route::post('/{appointment}/store', 'store');
-    } 
+        Route::get('/{appointment}', [MedicalCertificateController::class, 'index']);
+        Route::post('/{appointment}/store', [MedicalCertificateController::class,'store']);
+        Route::get('/{medical_certificate}/export', [ExportController::class, 'export_medical_certificate']);
+    }
 );
 
 Route::prefix('/v1/medical_reports')

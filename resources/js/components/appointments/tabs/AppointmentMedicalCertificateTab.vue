@@ -55,7 +55,7 @@
                 <h2>Date</h2>
                 <p>{{ medical_certificate.created_at }}</p>
             </div>
-
+            <a :href="`/api/v1/medical_certificates/${medical_certificate.id}/export`" target="_blank">Export</a>
         </div>
     </div>
 </template>
