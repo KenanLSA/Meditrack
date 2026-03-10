@@ -32,7 +32,7 @@
                     baseCellClass,
                     a.appointment
                         ? statusStyle.get(a.appointment.status)
-                        : isTimePassed(times[cnt])
+                        : (isTimePassed(times[cnt]) && isToday()) || isDatePassed()
                           ? 'cursor-not-allowed bg-gray-200'
                           : 'hover:bg-gray-100',
                 ]"
@@ -83,7 +83,11 @@
                 v-for="(s, idx) in statusList"
                 :key="s + '-' + idx"
                 @click="updateStatus(s)"
-                :class="aptToDetail!.status === s ? 'bg-deep-sea/20 cursor-not-allowed' : ''"
+                :class="
+                    aptToDetail!.status === s
+                        ? 'cursor-not-allowed bg-deep-sea/20'
+                        : ''
+                "
             >
                 {{ s }}
             </li>
@@ -103,6 +107,7 @@ import type { Appointment, AppointmentForm } from '@/types/appointments';
 import { initialAppointmentCreationForm } from '@/types/appointments';
 import AppointmentCreationForm from '../AppointmentCreationForm.vue';
 import AppointmentDetailView from '../AppointmentDetailView.vue';
+import dayjs from 'dayjs';
 
 const locations = ref<Location[]>([]); // ---
 const appointments = ref<Appointment[]>([]);
@@ -221,7 +226,7 @@ const handle_right_click = (
             .getElementById('layoutBody')
             ?.addEventListener('scroll', close, { once: true });
     } else {
-        if (isTimePassed(time)) {
+        if (isTimePassed(time) || isDatePassed()) {
             return;
         }
 
@@ -240,6 +245,14 @@ const isTimePassed = (time: string) => {
 
     return h < now.getHours() || (now.getHours() === h && now.getMinutes() > m);
 };
+
+const isDatePassed = () => {
+    return dayjs(props.date).isBefore(dayjs().format('YYYY-MM-DD'))
+}
+
+const isToday = () => {
+    return dayjs(props.date).isSame(dayjs().format('YYYY-MM-DD'));
+}
 
 const handleCloseCreate = () => {
     create.value = false;
