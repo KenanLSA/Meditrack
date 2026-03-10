@@ -33,6 +33,7 @@
     <h3 style="text-align: center">Medical Certificate</h3>
     <br/><br/>
     <p>
+        {{ $appointment->reference }}
         Patient, Ms <span class="user_data">{{ $appointment->patient->first_name }} {{ $appointment->patient->last_name }}</span>
         bearing ID <span class="user_data">{{ $appointment->patient->nic ?? '-' }}</span>
         <br/>attended my consultation on <span class="user_data">{{ $appointment->date }}</span>.

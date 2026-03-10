@@ -1,12 +1,14 @@
 <template>
-    <header class="flex mb-8 justify-between items-center">
-        <h1 class="font-semibold text-lg">Details</h1>
+    <header class="mb-8 flex items-center justify-between">
+        <h1 class="text-lg font-semibold">Appointment Details</h1>
         <Button variant="destructive" size="icon-sm" @click="$emit('close')">
             <X />
         </Button>
     </header>
 
-    <div class="flex *:w-1/2 [&_h5]:text-sm [&_p]:text-base [&_h5]:font-semibold *:space-y-4">
+    <div
+        class="flex *:w-1/2 *:space-y-4 [&_h5]:text-sm [&_h5]:font-semibold [&_p]:text-base"
+    >
         <div>
             <div>
                 <h5>Patient</h5>
@@ -56,6 +58,6 @@
 import { Appointment } from '@/types/appointments';
 
 defineProps<{
-    appointment: Appointment
-}>()
+    appointment: Appointment;
+}>();
 </script>

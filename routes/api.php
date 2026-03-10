@@ -30,6 +30,7 @@ Route::prefix('/v1/patients')
         Route::get('/{patient}/attachments/{attachment}/download', 'download_attachment');
         Route::post('/{patient}/attachments/upload', 'add_attachment');
         Route::get('/{patient}/appointments', 'get_appointments');
+        Route::get('/{patient}/medical_certificates', 'get_medical_certificates');
     }
 );
 

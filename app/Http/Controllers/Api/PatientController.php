@@ -61,7 +61,7 @@ class PatientController extends Controller
 
     public function destroy(Patient $patient) {
         $patient->delete();
-        
+
         return response()->noContent(204);
     }
 
@@ -69,7 +69,7 @@ class PatientController extends Controller
         $attachments = Attachment::where('patient_id', $id)->orderBy('title')->get();
 
         return response()->json($attachments);
-    } 
+    }
 
     public function add_attachment(Request $request, Patient $patient) {
         $data = $request->validate([
@@ -99,5 +99,19 @@ class PatientController extends Controller
         $appointments = Appointment::map($patient->appointments());
 
         return response()->json($appointments);
+    }
+
+    public function get_medical_certificates(Patient $patient) {
+        $appointments = $patient->appointments;
+        $medical_certificates = [];
+
+        foreach ($appointments as $appointment) {
+            $mc = $appointment->medical_certificate()->with('appointment')->first();
+
+            if ($mc)
+                $medical_certificates[] = $mc;
+        }
+
+        return response()->json($medical_certificates);
     }
 }
