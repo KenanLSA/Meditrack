@@ -1,41 +1,84 @@
 <template>
-    <div class="size-full h-screen grid grid-rows-[8%_auto_5%] grid-cols-[18%_auto]">
+    <div
+        class="grid size-full h-screen grid-cols-[18%_auto] grid-rows-[8%_auto_5%]"
+    >
         <header
-            class=" bg-deep-sea text-white border-b border-white/20 flex justify-between pr-4 items-center col-span-2 row-span-1">
-            <div class="h-full w-[18.1%] bg-white flex items-center px-4">
+            class="relative col-span-2 row-span-1 flex items-center justify-between border-b border-white/20 bg-deep-sea pr-4 text-white"
+        >
+            <div class="flex h-full w-[18.1%] items-center bg-white px-4">
                 <img src="@/assets/images/Purahoo_logo.png" class="h-4/5" />
             </div>
-            <Link :href="logout()" @click="handleLogout"
-                class="flex items-center bg-white *:text-red-500 text-xs py-1.5 px-2.5 cursor-pointer rounded-sm group *:group-hover:text-red-800">
-                <LogOutIcon class="h-4" />
-                <span>Log Out</span>
-            </Link>
+
+            <button
+                type="button"
+                class="relative cursor-pointer"
+                @click.stop.prevent="toggleDropdown"
+                ref="buttonRef"
+            >
+                <CircleUserRound :stroke-width="1" :size="32" />
+            </button>
+            <div
+                class="absolute right-4 -bottom-10 flex h-10 w-24 justify-center rounded-md bg-white py-1 shadow-md"
+                ref="userDropdownRef"
+                v-if="visible"
+            >
+                <Link
+                    :href="logout()"
+                    @click="handleLogout"
+                    class="group flex h-8 cursor-pointer items-center rounded-sm bg-white px-2.5 py-1.5 text-xs *:text-red-500 *:group-hover:text-red-800"
+                >
+                    <LogOutIcon class="h-4" />
+                    <span>Log Out</span>
+                </Link>
+            </div>
         </header>
         <aside
-            class="bg-deep-sea text-white shadow-lg shadow-mirage/20 px-4 pt-12 pb-8 text-sm flex flex-col col-span-1">
-            <div class="h-full flex flex-col gap-4 justify-between">
+            class="col-span-1 flex flex-col bg-deep-sea px-4 pt-12 pb-8 text-sm text-white shadow-lg shadow-mirage/20"
+        >
+            <div class="flex h-full flex-col justify-between gap-4">
                 <MeditrackNavList />
             </div>
-
         </aside>
-        <div class="border px-12 pt-12 overflow-auto col-span-1" id="layoutBody">
+        <div
+            class="col-span-1 overflow-auto border px-12 pt-12"
+            id="layoutBody"
+        >
             <slot />
-
         </div>
-        <footer class=" bg-deep-sea flex justify-center items-center col-span-2 row-span-1">
-            <p class="text-white text-xs">® 2026 Neurosoft Solutions Ltd - All Rights Reserved</p>
+        <footer
+            class="col-span-2 row-span-1 flex items-center justify-center bg-deep-sea"
+        >
+            <p class="text-xs text-white">
+                ® 2026 Neurosoft Solutions Ltd - All Rights Reserved
+            </p>
         </footer>
     </div>
 </template>
 
 <script setup lang="ts">
+import { Link, router } from '@inertiajs/vue3';
+import { onClickOutside } from '@vueuse/core';
+import { LogOutIcon, CircleUserRound } from 'lucide-vue-next';
+import { useTemplateRef, ref } from 'vue';
 import { logout } from '@/routes';
-import { LogOutIcon } from 'lucide-vue-next';
-import { usePage, Link, router } from '@inertiajs/vue3';
 
 import MeditrackNavList from './MeditrackNavList.vue';
 
-const page = usePage()
+const userDropdownRef = useTemplateRef<HTMLDivElement>('userDropdownRef');
+const buttonRef = useTemplateRef<HTMLDivElement>('buttonRef');
+const visible = ref(false);
+
+const toggleDropdown = () => {
+    visible.value = !visible.value;
+};
+
+onClickOutside(
+    userDropdownRef,
+    () => {
+        visible.value = false;
+    },
+    { ignore: [buttonRef] },
+);
 
 const handleLogout = () => {
     router.flushAll();
