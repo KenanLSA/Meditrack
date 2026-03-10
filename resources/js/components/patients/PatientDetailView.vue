@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Patient } from '@/pages/patients/types';
 import Overlay from '@/shared/Overlay.vue';
-import { inject, InjectionKey, provide, ref, Ref, toRef } from 'vue';
+import { inject, provide, ref, Ref, toRef } from 'vue';
 import PatientDetailTab from './tabs/PatientDetailTab.vue';
 import AppointmentsTab from './tabs/AppointmentsTab.vue';
 import PrescriptionsTab from './tabs/PrescriptionsTab.vue';
