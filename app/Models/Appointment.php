@@ -45,11 +45,11 @@ class Appointment extends Model
             ->select([
                 'appointments.id as id',
                 'appointments.reference as reference',
-                'patients.last_name', 
-                'patients.first_name', 
+                'patients.last_name',
+                'patients.first_name',
                 'users.name as doctor',
                 'appointments.date',
-                'appointments.start_time', 
+                'appointments.start_time',
                 'appointments.end_time',
                 'locations.name as location',
                 'appointments.consultation_type',
@@ -64,7 +64,7 @@ class Appointment extends Model
                 'reference' => $a->reference,
                 'patient_name' => $a->first_name.' '.$a->last_name,
                 'date' => $a->date,
-                'time_slot' => $a->start_time.' - '.$a->end_time,                
+                'time_slot' => $a->start_time.' - '.$a->end_time,
                 'doctor' => $a->doctor,
                 'location' => $a->location,
                 'consultation_type' => $a->consultation_type,
@@ -73,7 +73,7 @@ class Appointment extends Model
             ];
         });
     }
-    
+
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);
@@ -82,6 +82,10 @@ class Appointment extends Model
     public function invoice(): HasOne
     {
         return $this->hasOne(Invoice::class);
+    }
+
+    public function owner() {
+        return $this->belongsTo(User::class, 'assigned_to');
     }
 
     public function prescription()

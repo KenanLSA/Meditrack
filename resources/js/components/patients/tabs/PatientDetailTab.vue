@@ -1,61 +1,68 @@
 <template>
-    <div class="size-full max-w-full [&_h5]:text-mirage [&_h5]:text-sm [&_h5]:font-semibold flex flex-col gap-6">
-        <h4 class="font-semibold text-lg">Patient Details</h4>
-        <div class="flex *:w-1/2 *:h-full *:flex *:flex-col *:gap-4">
-            <div>
-                <div>
-                    <h5>First Name</h5>
-                    <span>{{ patient?.first_name }}</span>
-                </div>
-                <div>
-                    <h5>Last Name</h5>
-                    <span>{{ patient?.last_name }}</span>
-                </div>
-                <div>
-                    <h5>Gender</h5>
-                    <span>{{ patient?.gender }}</span>
-                </div>
-                <div>
-                    <h5>Nationality</h5>
-                    <span>{{ patient?.nationality }}</span>
-                </div>
-                <div>
-                    <h5>Age</h5>
-                    <span>{{ patient?.age ?? '-' }}</span>
-                </div>
-            </div>
+    <div
+        class="flex size-full max-w-full flex-col gap-6 [&_h5]:text-sm [&_h5]:font-semibold [&_h5]:text-mirage"
+    >
+        <h4 class="text-lg font-semibold">Patient Details</h4>
+        <table
+            class="border border-gray-300! text-sm [&_td]:border [&_td]:border-gray-200 [&_th]:h-8 [&_th]:border [&_th]:border-gray-200 [&_th]:text-left"
+        >
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+            </tr>
+            <tr>
+                <td>{{ patient?.first_name }}</td>
+                <td>{{ patient?.last_name }}</td>
+            </tr>
 
-            <div>
-                <div>
-                    <h5>NIC</h5>
-                    <span>{{ patient?.nic ?? '-' }}</span>
-                </div>
-                <div>
-                    <h5>Phone Number</h5>
-                    <span>{{ patient?.phone }}</span>
-                </div>
-                <div>
-                    <h5>Email</h5>
-                    <span>{{ patient?.email ?? '-' }}</span>
-                </div>
-                <div>
-                    <h5>Address</h5>
-                    <span>{{ patient?.address ?? '-' }}</span>
-                </div>
-                <div>
-                    <h5>Remarks</h5>
-                    <span>{{ patient?.remarks ?? '-' }}</span>
-                </div>
-            </div>
-        </div>
+            <tr>
+                <th>NIC</th>
+                <th>Phone Number</th>
+            </tr>
+            <tr>
+                <td>{{ patient?.nic }}</td>
+                <td>{{ patient?.phone }}</td>
+            </tr>
+
+            <tr>
+                <th>Gender</th>
+                <th>Nationality</th>
+            </tr>
+            <tr>
+                <td>{{ patient?.gender }}</td>
+                <td>{{ patient?.nationality }}</td>
+            </tr>
+
+            <tr>
+                <th>Age</th>
+                <th>Email</th>
+            </tr>
+            <tr>
+                <td>{{ patient?.age ?? '-' }}</td>
+                <td>{{ patient?.email ?? '-' }}</td>
+            </tr>
+
+            <tr>
+                <th colspan="2">Address</th>
+            </tr>
+            <tr>
+                <td colspan="2">{{ patient?.address ?? '-' }}</td>
+            </tr>
+
+            <tr>
+                <th colspan="2">Remarks</th>
+            </tr>
+            <tr>
+                <td colspan="2">{{ patient?.remarks ?? '-' }}</td>
+            </tr>
+        </table>
     </div>
-
 </template>
 
 <script setup lang="ts">
-import { Patient } from '@/pages/patients/types';
+import type { Patient } from '@/pages/patients/types';
 
 defineProps<{
     patient: Patient;
-}>()
+}>();
 </script>

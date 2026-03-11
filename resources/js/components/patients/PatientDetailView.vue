@@ -88,7 +88,10 @@ const tabs: { title: string; icon: IconName }[] = [
                             v-if="currentTab === 1"
                             :id="patient!.id"
                         />
-                        <PrescriptionsTab v-if="currentTab === 2" />
+                        <PrescriptionsTab
+                            v-if="currentTab === 2"
+                            :id="patient!.id"
+                        />
                         <TestsTab v-if="currentTab === 3" />
                         <MedicalCertificatesTab
                             v-if="currentTab === 4"

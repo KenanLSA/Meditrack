@@ -7,7 +7,10 @@
             <h4 v-if="medical_certificates.length === 0">
                 No Medical Certificate for the moment
             </h4>
-            <table v-else>
+            <table
+                v-else
+                class="border border-gray-300! text-sm [&_td]:border [&_td]:border-gray-200 [&_th]:h-8 [&_th]:border [&_th]:border-gray-200 [&_th]:text-left"
+            >
                 <thead>
                     <tr>
                         <th>Appointment Reference</th>
