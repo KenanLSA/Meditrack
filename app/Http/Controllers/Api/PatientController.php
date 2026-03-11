@@ -114,4 +114,25 @@ class PatientController extends Controller
 
         return response()->json($medical_certificates);
     }
+
+    public function get_prescriptions(Patient $patient) {
+        $appointments = $patient->appointments;
+        $prescriptions = [];
+
+        foreach ($appointments as $appointment) {
+            $pres = $appointment->prescription()
+                ->select('id', 'appointment_id')
+                ->with([
+                    'appointment' => function($query) {
+                        $query->select('id', 'reference', 'date','assigned_to')
+                            ->with('owner:id,name');
+                    }
+                ])
+                ->first();
+
+            if ($pres) $prescriptions[] = $pres;
+        }
+
+        return response()->json($prescriptions);
+    }
 }

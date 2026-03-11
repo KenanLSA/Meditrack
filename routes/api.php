@@ -31,8 +31,11 @@ Route::prefix('/v1/patients')
         Route::post('/{patient}/attachments/upload', 'add_attachment');
         Route::get('/{patient}/appointments', 'get_appointments');
         Route::get('/{patient}/medical_certificates', 'get_medical_certificates');
+        Route::get('/{patient}/prescriptions', 'get_prescriptions');
     }
 );
+
+Route::get('/v1/prescriptions/{prescription}/export', [ExportController::class, 'prescription']);
 
 Route::prefix('/v1/master-data')
     ->group(function () {
