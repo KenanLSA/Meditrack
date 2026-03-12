@@ -1,12 +1,30 @@
 <template>
-    <div class="size-full space-y-8">
-        <h1 class="font-semibold text-lg">Medical Report</h1>
+    <div class="size-full space-y-8 overflow-scroll">
+        <header class="mb-8 flex items-center justify-between">
+            <h1 class="text-xl font-semibold">Medical Report</h1>
+            <a
+                v-if="report"
+                :href="`/api/v1/medical_reports/${report.id}/export`"
+                target="_blank"
+                class="flex items-center gap-2 rounded-sm bg-deep-sea px-2.5 py-1.5 text-white"
+            >
+                <PrinterIcon :size="16" />
+                <span class="text-xs">Print</span>
+            </a>
+        </header>
 
-        <form v-if="!report" @submit.prevent="handleSubmit" method="post"
-            class="w-full *:w-full [&_textarea]:w-full [&_textarea]:border [&_textarea]:h-24 [&_textarea]:p-2 [&_textarea]:resize-none [&_textarea]:rounded-lg [&_label]:font-semibold [&_label]:text-sm space-y-4">
+        <form
+            v-if="!report"
+            @submit.prevent="handleSubmit"
+            method="post"
+            class="w-full space-y-4 *:w-full [&_label]:text-sm [&_label]:font-semibold [&_textarea]:h-24 [&_textarea]:w-full [&_textarea]:resize-none [&_textarea]:rounded-lg [&_textarea]:border [&_textarea]:p-2"
+        >
             <div>
                 <label for="consultation_for">Consultation for</label>
-                <textarea id="consultation_for" v-model="form.consultation_for" />
+                <textarea
+                    id="consultation_for"
+                    v-model="form.consultation_for"
+                />
             </div>
             <div>
                 <label for="medical_history">Medical History</label>
@@ -41,81 +59,115 @@
             </footer>
         </form>
 
-        <div v-else class="[&_h2]:font-semibold [&_h2]:text-sm space-y-4">
-            <div>
-                <h2>Date</h2>
-                <p>{{ report.date }}</p>
-            </div>
+        <table
+            v-else
+            class="border border-gray-300! pb-8 text-sm [&_td]:border [&_td]:border-gray-200 [&_th]:h-8 [&_th]:border [&_th]:border-gray-200 [&_th]:text-left"
+        >
+            <tr>
+                <th>Date</th>
+            </tr>
 
-            <div>
-                <h2>Consultation For</h2>
-                <p>{{ report.consultation_for }}</p>
-            </div>
+            <tr>
+                <td>{{ report.date }}</td>
+            </tr>
 
-            <div>
-                <h2>Medical History</h2>
-                <p>{{ report.medical_history }}</p>
-            </div>
+            <tr>
+                <th>Consultation For</th>
+            </tr>
 
-            <div>
-                <h2>Examination</h2>
-                <p>{{ report.examination }}</p>
-            </div>
+            <tr>
+                <td>{{ report.consultation_for }}</td>
+            </tr>
 
-            <div>
-                <h2>Investigations</h2>
-                <p>{{ report.investigations }}</p>
-            </div>
+            <tr>
+                <th>Medical History</th>
+            </tr>
 
-            <div>
-                <h2>Ultrasound</h2>
-                <p>{{ report.ultrasound }}</p>
-            </div>
+            <tr>
+                <td>{{ report.medical_history }}</td>
+            </tr>
 
-            <div>
-                <h2>Diagnosis</h2>
-                <p>{{ report.diagnosis }}</p>
-            </div>
+            <tr>
+                <th>Examination</th>
+            </tr>
 
-            <div>
-                <h2>Prescription</h2>
-                <p>{{ report.prescription }}</p>
-            </div>
+            <tr>
+                <td>{{ report.examination }}</td>
+            </tr>
 
-            <div>
-                <h2>Plan</h2>
-                <p>{{ report.plan }}</p>
-            </div>
-        </div>
+            <tr>
+                <th>Investigations</th>
+            </tr>
+
+            <tr>
+                <td>{{ report.investigations }}</td>
+            </tr>
+
+            <tr>
+                <th>Ultrasound</th>
+            </tr>
+
+            <tr>
+                <td>{{ report.ultrasound }}</td>
+            </tr>
+
+            <tr>
+                <th>Diagnosis</th>
+            </tr>
+
+            <tr>
+                <td>{{ report.diagnosis }}</td>
+            </tr>
+
+            <tr>
+                <th>Prescription</th>
+            </tr>
+
+            <tr>
+                <td>{{ report.prescription }}</td>
+            </tr>
+
+            <tr>
+                <th>Plan</th>
+            </tr>
+
+            <tr>
+                <td>{{ report.plan }}</td>
+            </tr>
+        </table>
     </div>
 </template>
 
 <script setup lang="ts">
-import Button from '@/components/ui/button/Button.vue'
-import { Appointment } from '@/types/appointments'
-import axios from 'axios'
-import { onMounted, reactive, ref } from 'vue'
+import Button from '@/components/ui/button/Button.vue';
+import { Appointment } from '@/types/appointments';
+import axios from 'axios';
+import { onMounted, reactive, ref } from 'vue';
+import { PrinterIcon } from 'lucide-vue-next';
 
 interface MedicalReport {
-    patient_name: string
-    nic?: string
-    age: number
-    consultation_for: string
-    medical_history: string
-    examination: string
-    investigations: string
-    ultrasound: string
-    diagnosis: string
-    prescription: string
-    plan: string
-    date: string
+    patient_name: string;
+    nic?: string;
+    age: number;
+    consultation_for: string;
+    medical_history: string;
+    examination: string;
+    investigations: string;
+    ultrasound: string;
+    diagnosis: string;
+    prescription: string;
+    plan: string;
+    date: string;
 }
 
 const props = defineProps<{
-    appointment: Appointment
-}>()
+    appointment: Appointment;
+}>();
 
-type MedicalReportForm = Omit<MedicalReport, 'patient_name' | 'nic' | 'age' | 'date'>;
+type MedicalReportForm = Omit<
+    MedicalReport,
+    'patient_name' | 'nic' | 'age' | 'date'
+>;
 
 const report = ref<MedicalReport | null>(null);
 
@@ -127,22 +179,26 @@ const form = reactive<MedicalReportForm>({
     ultrasound: '',
     diagnosis: '',
     prescription: '',
-    plan: ''
-})
+    plan: '',
+});
 
 const handleSubmit = async () => {
-    await axios.post(`/api/v1/medical_reports/${props.appointment.id}/store`, form);
-    loadReport()
-}
+    await axios.post(
+        `/api/v1/medical_reports/${props.appointment.id}/store`,
+        form,
+    );
+    loadReport();
+};
 
 const loadReport = async () => {
     try {
-        report.value = (await axios.get(`/api/v1/medical_reports/${props.appointment.id}`)).data
+        report.value = (
+            await axios.get(`/api/v1/medical_reports/${props.appointment.id}`)
+        ).data;
     } catch {
-        console.log('medical report not found')
+        console.log('medical report not found');
     }
-}
+};
 
-onMounted(loadReport)
-
+onMounted(loadReport);
 </script>

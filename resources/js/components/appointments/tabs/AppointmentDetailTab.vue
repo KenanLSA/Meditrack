@@ -6,56 +6,63 @@
         </Button>
     </header>
 
-    <div
-        class="flex *:w-1/2 *:space-y-4 [&_h5]:text-sm [&_h5]:font-semibold [&_p]:text-base"
+    <table
+        class="border border-gray-300! text-sm [&_td]:border [&_td]:border-gray-200 [&_th]:h-8 [&_th]:border [&_th]:border-gray-200 [&_th]:text-left"
     >
-        <div>
-            <div>
-                <h5>Patient</h5>
-                <p>{{ appointment?.patient_name }}</p>
-            </div>
+        <tr>
+            <th>Reference</th>
+            <th>Patient</th>
+        </tr>
 
-            <div>
-                <h5>Date</h5>
-                <p>{{ appointment?.date }}</p>
-            </div>
+        <tr>
+            <td>{{ appointment?.reference }}</td>
+            <td>{{ appointment?.patient_name }}</td>
+        </tr>
 
-            <div>
-                <h5>Time Slot</h5>
-                <p>{{ appointment?.time_slot }}</p>
-            </div>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+        </tr>
 
-            <div>
-                <h5>Doctor</h5>
-                <p>{{ appointment?.doctor }}</p>
-            </div>
-        </div>
-        <div>
-            <div>
-                <h5>Location</h5>
-                <p>{{ appointment?.location }}</p>
-            </div>
+        <tr>
+            <td>{{ appointment?.date }}</td>
+            <td>{{ appointment?.time_slot }}</td>
+        </tr>
 
-            <div>
-                <h5>Consultation Type</h5>
-                <p>{{ appointment?.consultation_type }}</p>
-            </div>
+        <tr>
+            <th>Location</th>
+            <th>Doctor</th>
+        </tr>
 
-            <div>
-                <h5>Status</h5>
-                <p>{{ appointment?.status }}</p>
-            </div>
+        <tr>
+            <td>{{ appointment?.location }}</td>
+            <td>{{ appointment?.doctor }}</td>
+        </tr>
 
-            <div>
-                <h5>Remarks</h5>
-                <p>{{ appointment?.remarks ?? '-' }}</p>
-            </div>
-        </div>
-    </div>
+        <tr>
+            <th>Consultation Type</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>{{ appointment?.consultation_type }}</td>
+            <td>{{ appointment?.status }}</td>
+        </tr>
+
+        <tr>
+            <th colspan="2">Remarks</th>
+        </tr>
+
+        <tr>
+            <td colspan="2">{{ appointment?.remarks ?? '-' }}</td>
+        </tr>
+    </table
+        class="border border-gray-300! text-sm [&_td]:border [&_td]:border-gray-200 [&_th]:h-8 [&_th]:border [&_th]:border-gray-200 [&_th]:text-left"
+    >
 </template>
 
 <script setup lang="ts">
-import { Appointment } from '@/types/appointments';
+import type { Appointment } from '@/types/appointments';
 
 defineProps<{
     appointment: Appointment;

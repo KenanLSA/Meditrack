@@ -27,14 +27,14 @@
                                     ? activeTabStyle
                                     : 'text-gray-400 hover:bg-white/20 hover:text-gray-200'
                             "
-                            class="h-10 flex cursor-pointer items-center gap-2 rounded-sm pl-2 text-sm"
+                            class="flex h-10 cursor-pointer items-center gap-2 rounded-sm pl-2 text-sm"
                         >
                             <Icon :name="tab.icon" />
                             <span>{{ tab.title }}</span>
                         </li>
                     </ul>
                 </div>
-                <div class="size-full overflow-auto px-8 py-12">
+                <div class="size-full overflow-scroll px-8 py-12">
                     <AppointmentDetailTab
                         v-if="activeTab === tabs[0].title"
                         :appointment="appointment"

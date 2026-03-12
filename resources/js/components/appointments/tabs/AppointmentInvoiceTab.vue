@@ -1,68 +1,80 @@
 <template>
-    <header class="flex items-center justify-between mb-8">
-        <h1 class="font-semibold text-xl">Invoice</h1>
+    <div class="size-full overflow-scroll">
+        <header class="mb-8 flex items-center justify-between">
+            <h1 class="text-xl font-semibold">Invoice</h1>
+            <a
+                v-if="invoice"
+                :href="`/api/v1/invoices/${invoice.id}/export`"
+                target="_blank"
+                class="flex items-center gap-2 rounded-sm bg-deep-sea px-2.5 py-1.5 text-white"
+            >
+                <PrinterIcon :size="16" />
+                <span class="text-xs">Print</span>
+            </a>
+        </header>
 
-        <Button v-if="!invoice" size="sm" @click="generate = true">
-            Generate
-        </Button>
-    </header>
+        <InvoiceGenerationForm
+            v-if="!invoice"
+            :appointment_id="appointment.id"
+            :consultation_type="appointment.consultation_type"
+            @success="loadInvoice"
+        />
 
-    <InvoiceGenerationForm v-if="generate" :appointment_id="appointment.id"
-        :consultation_type="appointment.consultation_type" @success="handleGenerationSuccess" />
+        <table
+            v-else
+            class="border border-gray-300! pb-8 text-sm [&_td]:border [&_td]:border-gray-200 [&_th]:h-8 [&_th]:border [&_th]:border-gray-200 [&_th]:text-left"
+        >
+            <tr>
+                <th>Consultation Fee (Rs)</th>
+            </tr>
 
-    <template v-else>
-        <div v-if="invoice" class="[&_h2]:text-sm [&_h2]:font-semibold space-y-8">
-            <div>
-                <h2>Consultation Fee</h2>
-                <p>{{ invoice.consultation_fee }}</p>
-            </div>
-            <div>
-                <h2>Tests Performed</h2>
-                <ul class=" grid grid-cols-3 auto-rows-auto list-disc pl-8">
-                    <li v-for="test in invoice.tests" :key="`INV-${test.name}-${test.id}`">
-                        {{ test.name }}
-                    </li>
-                </ul>
-            </div>
-            <div>
-                <h2>Additional Services</h2>
-                <p>{{ invoice.additional_services ?? '-' }}</p>
-            </div>
-            <a :href="`/api/v1/invoices/${invoice.id}/export`" download>Export</a>
-        </div>
-        <p v-else>
-            No Invoice
-        </p>
-    </template>
+            <tr>
+                <td>{{ invoice.consultation_fee }}</td>
+            </tr>
 
+            <tr>
+                <th>Tests Performed</th>
+            </tr>
 
+            <tr
+                v-for="test in invoice.tests"
+                :key="`INV-${test.name}-${test.id}`"
+            >
+                <td>{{ test.name }}</td>
+            </tr>
+
+            <tr>
+                <th>Additional Services</th>
+            </tr>
+
+            <tr>
+                <td>{{ invoice.additional_services ?? '-' }}</td>
+            </tr>
+        </table>
+    </div>
 </template>
 
 <script lang="ts" setup>
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 
-import { Button } from '@/components/ui/button';
+import { PrinterIcon } from 'lucide-vue-next';
+
 import type { Appointment } from '@/types/appointments';
 
 import InvoiceGenerationForm from '../invoice/InvoiceGenerationForm.vue';
 
 const props = defineProps<{
-    appointment: Appointment
-}>()
+    appointment: Appointment;
+}>();
 
-const invoice = ref()
-const generate = ref<boolean>(false)
+const invoice = ref();
 
 const loadInvoice = async () => {
-    invoice.value = (await axios.get(`/api/v1/invoices/${props.appointment.id}`)).data
-}
+    invoice.value = (
+        await axios.get(`/api/v1/invoices/${props.appointment.id}`)
+    ).data;
+};
 
-const handleGenerationSuccess = () => {
-    generate.value = false
-    loadInvoice()
-}
-
-onMounted(loadInvoice)
-
+onMounted(loadInvoice);
 </script>

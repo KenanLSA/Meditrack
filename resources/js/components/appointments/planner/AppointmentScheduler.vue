@@ -32,7 +32,8 @@
                     baseCellClass,
                     a.appointment
                         ? statusStyle.get(a.appointment.status)
-                        : (isTimePassed(times[cnt]) && isToday()) || isDatePassed()
+                        : (isTimePassed(times[cnt]) && isToday()) ||
+                            isDatePassed()
                           ? 'cursor-not-allowed bg-gray-200'
                           : 'hover:bg-gray-100',
                 ]"
@@ -93,21 +94,28 @@
             </li>
         </ul>
         <li @click="handleOpenDetail">Detail View</li>
-        <li>Generate Invoice</li>
+        <li @click="handleOpenInvoiceModal">Generate Invoice</li>
     </ul>
+
+    <InvoiceGenerationModal
+        :open="generateInvoice"
+        :appointment="aptToDetail!"
+        @close="generateInvoice = false"
+    />
 </template>
 
 <script setup lang="ts">
 import { onClickOutside } from '@vueuse/core';
 import axios from 'axios';
+import dayjs from 'dayjs';
 import { ChevronRight } from 'lucide-vue-next';
 import { onMounted, provide, ref, watch } from 'vue';
+import InvoiceGenerationModal from '@/components/appointments/invoice/InvoiceGenerationModal.vue';
 import type { Location } from '@/pages/master_data/locations/Locations.vue';
 import type { Appointment, AppointmentForm } from '@/types/appointments';
 import { initialAppointmentCreationForm } from '@/types/appointments';
 import AppointmentCreationForm from '../AppointmentCreationForm.vue';
 import AppointmentDetailView from '../AppointmentDetailView.vue';
-import dayjs from 'dayjs';
 
 const locations = ref<Location[]>([]); // ---
 const appointments = ref<Appointment[]>([]);
@@ -117,9 +125,15 @@ const contextMenuRef = ref<HTMLElement | null>(null);
 
 const create = ref<boolean>(false);
 const detail = ref<boolean>(false);
+const generateInvoice = ref<boolean>(false);
 const aptToDetail = ref<Appointment>();
 
 const showStatusDropdown = ref(false);
+
+const handleOpenInvoiceModal = () => {
+    visible.value = false;
+    generateInvoice.value = true;
+};
 
 const updateStatus = async (status: string) => {
     await axios.patch(
@@ -247,12 +261,12 @@ const isTimePassed = (time: string) => {
 };
 
 const isDatePassed = () => {
-    return dayjs(props.date).isBefore(dayjs().format('YYYY-MM-DD'))
-}
+    return dayjs(props.date).isBefore(dayjs().format('YYYY-MM-DD'));
+};
 
 const isToday = () => {
     return dayjs(props.date).isSame(dayjs().format('YYYY-MM-DD'));
-}
+};
 
 const handleCloseCreate = () => {
     create.value = false;
