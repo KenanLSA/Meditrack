@@ -115,3 +115,5 @@ Route::prefix('/v1/medical_reports')
         ROute::post('/{appointment}/store', 'store');
     }
 );
+
+Route::get('/v1/medical_reports/{medical_report}/export', [ExportController::class, 'medical_report']);
