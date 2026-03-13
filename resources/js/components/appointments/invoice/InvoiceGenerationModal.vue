@@ -18,7 +18,7 @@ defineEmits(['close']);
         <div class="flex size-full items-center justify-center">
             <div
                 @click.stop
-                class="aspect-3/2 w-[55%] overflow-hidden rounded-xl bg-white *:px-8"
+                class="w-[55%] overflow-hidden rounded-xl bg-white *:px-8"
             >
                 <header
                     class="flex items-center justify-between bg-deep-sea py-4 text-white"
