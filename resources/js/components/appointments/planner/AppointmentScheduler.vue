@@ -240,7 +240,11 @@ const handle_right_click = (
             .getElementById('layoutBody')
             ?.addEventListener('scroll', close, { once: true });
     } else {
-        if (isTimePassed(time) || isDatePassed()) {
+        if (
+            (isTimePassed(time) &&
+                dayjs(props.date).isSame(dayjs().format('YYYY-MM-DD'))) ||
+            isDatePassed()
+        ) {
             return;
         }
 
