@@ -17,7 +17,11 @@ class PrescriptionController extends Controller
     
     public function store(Request $request) {
         $prescription = Prescription::create($request->only('appointment_id', 'medicines', 'diagnosis', 'doctor_notes'));
-        $prescription = $prescription->tests()->attach($request->input('medical_tests'));
+        $prescription->tests()->attach($request->input('medical_tests'));
+
+        $appointment = Appointment::where('id', $prescription->appointment_id)->first();
+        $appointment->status = 'Completed';
+        $appointment->save();
 
         return response()->json($prescription, 201);
     }

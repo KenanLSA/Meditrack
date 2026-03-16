@@ -40,7 +40,7 @@
 <script setup lang="ts">
 import Overlay from '@/shared/Overlay.vue';
 import { Appointment } from '@/types/appointments';
-import { ref } from 'vue';
+import { ref, toRef } from 'vue';
 import AppointmentDetailTab from './tabs/AppointmentDetailTab.vue';
 import AppointmentInvoiceTab from './tabs/AppointmentInvoiceTab.vue';
 import AppointmentPrescriptionTab from './tabs/AppointmentPrescriptionTab.vue';
@@ -52,12 +52,12 @@ import { X } from 'lucide-vue-next';
 import { Button } from '../ui/button';
 import AppointmentConsultationTab from './tabs/AppointmentConsultationTab.vue';
 
-defineProps<{
+const emits = defineEmits(['close'])
+
+const props = defineProps<{
     open: boolean;
     appointment: Appointment;
 }>();
-
-const emits = defineEmits(['close']);
 
 const tabs: { title: string; icon: IconName }[] = [
     { title: 'Appointment Details', icon: 'User' },
@@ -73,6 +73,6 @@ const activeTabStyle = ref('bg-gray-100 text-gray-700');
 
 const handleClose = () => {
     activeTab.value = tabs[0].title;
-    emits('close');
+    emits('close')
 };
 </script>

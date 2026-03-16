@@ -1,95 +1,58 @@
 <template>
     <div
-        class="relative m-auto grid min-w-full auto-cols-[minmax(100px,1fr)] grid-flow-col grid-cols-[100px] grid-rows-[repeat(22,50px)] gap-1 bg-white *:border [&_div]:rounded-md"
-    >
+        class="relative m-auto grid min-w-full auto-cols-[minmax(100px,1fr)] grid-flow-col grid-cols-[100px] grid-rows-[repeat(22,50px)] gap-1 bg-white *:border [&_div]:rounded-md">
         <div class="col-start-1 row-start-1" :class="baseCellClass"></div>
 
-        <div
-            v-for="(location, idx) in locations"
-            class="row-start-1 flex items-center bg-deep-sea pl-2 text-sm text-white"
-            :class="baseCellClass"
-            :key="`${location.id}-${idx}`"
-        >
+        <div v-for="(location, idx) in locations"
+            class="row-start-1 flex items-center bg-deep-sea pl-2 text-sm text-white" :class="baseCellClass"
+            :key="`${location.id}-${idx}`">
             {{ location.name }}
         </div>
 
-        <div
-            v-for="(time, idx) in times"
-            :key="`${time}-${idx}`"
-            class="col-start-1 pl-2"
-            :class="baseCellClass"
-        >
+        <div v-for="(time, idx) in times" :key="`${time}-${idx}`" class="col-start-1 pl-2" :class="baseCellClass">
             <p class="pt-2 text-sm">{{ time }}</p>
         </div>
 
         <template v-for="(c, idx) in cells">
-            <div
-                v-for="(a, cnt) in c.appointments"
-                :key="a.appointment?.reference"
-                class="flex items-center py-2 pl-2 text-xs font-semibold"
-                :class="[
+            <div v-for="(a, cnt) in c.appointments" :key="a.appointment?.reference"
+                class="flex items-center py-2 pl-2 text-xs font-semibold" :class="[
                     c.style,
                     baseCellClass,
                     a.appointment
                         ? statusStyle.get(a.appointment.status)
                         : (isTimePassed(times[cnt]) && isToday()) ||
                             isDatePassed()
-                          ? 'cursor-not-allowed bg-gray-200'
-                          : 'hover:bg-gray-100',
-                ]"
-                :style="{ gridColumnStart: idx + 2, gridRowStart: cnt + 2 }"
-                @contextmenu.prevent="
+                            ? 'cursor-not-allowed bg-gray-200'
+                            : 'hover:bg-gray-100',
+                ]" :style="{ gridColumnStart: idx + 2, gridRowStart: cnt + 2 }" @contextmenu.prevent="
                     handle_right_click(
                         $event,
                         times[cnt],
                         locations[idx].id,
                         a.appointment,
                     )
-                "
-            >
+                    ">
                 {{ a.appointment?.patient_name }}
             </div>
         </template>
     </div>
 
-    <AppointmentDetailView
-        :open="detail"
-        :appointment="aptToDetail!"
-        @close="detail = false"
-    />
-    <AppointmentCreationForm
-        :create="create"
-        @cancel="handleCloseCreate"
-        :form="creationForm"
-    />
+    <AppointmentDetailView :open="detail" :appointment="aptToDetail!" @close="detail = false" />
+    <AppointmentCreationForm :create="create" @cancel="handleCloseCreate" :form="creationForm" />
 
-    <ul
-        v-if="visible"
+    <ul v-if="visible"
         class="absolute z-100 w-50 space-y-2 rounded-sm bg-white p-2 shadow-xl shadow-gray-200 *:cursor-pointer *:p-2 *:text-sm [&_li]:rounded-sm [&_li]:hover:bg-gray-100"
-        ref="contextMenuRef"
-        :style="{ top: y + 'px', left: x + 'px' }"
-    >
-        <li
-            class="flex items-center justify-between"
-            @click="showStatusDropdown = true"
-        >
+        ref="contextMenuRef" :style="{ top: y + 'px', left: x + 'px' }">
+        <li class="flex items-center justify-between" @click="showStatusDropdown = true">
             <span>Set Status</span>
             <ChevronRight class="h-4" />
         </li>
-        <ul
-            v-if="showStatusDropdown"
-            class="absolute top-0 left-51 w-50 rounded-sm bg-white shadow-xl shadow-gray-200 *:py-2 *:pl-2"
-        >
-            <li
-                v-for="(s, idx) in statusList"
-                :key="s + '-' + idx"
-                @click="updateStatus(s)"
-                :class="
-                    aptToDetail!.status === s
-                        ? 'cursor-not-allowed bg-deep-sea/20'
-                        : ''
-                "
-            >
+        <ul v-if="showStatusDropdown"
+            class="absolute top-0 left-51 w-50 rounded-sm bg-white shadow-xl shadow-gray-200 *:py-2 *:pl-2">
+            <li v-for="(s, idx) in statusList" :key="s + '-' + idx" @click="updateStatus(s)" :class="aptToDetail!.status === s
+                    ? 'cursor-not-allowed bg-deep-sea/20'
+                    : ''
+                ">
                 {{ s }}
             </li>
         </ul>
@@ -97,11 +60,7 @@
         <li @click="handleOpenInvoiceModal">Generate Invoice</li>
     </ul>
 
-    <InvoiceGenerationModal
-        :open="generateInvoice"
-        :appointment="aptToDetail!"
-        @close="generateInvoice = false"
-    />
+    <InvoiceGenerationModal :open="generateInvoice" :appointment="aptToDetail!" @close="generateInvoice = false" />
 </template>
 
 <script setup lang="ts">
