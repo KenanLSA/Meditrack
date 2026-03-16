@@ -9,6 +9,7 @@ export interface Appointment {
     consultation_type: string;
     remarks: string;
     status: string;
+    patient_id?: number;
 }
 
 export interface AppointmentForm {

@@ -31,6 +31,7 @@
                         :appointment="appointment" />
                     <AppointmentMedicalReportTab v-if="activeTab === 'Medical Report'" :appointment="appointment" />
                     <AppointmentPrescriptionTab v-if="activeTab === 'Prescription'" :appointment="appointment" />
+                    <AttachmentsTab v-if="activeTab === 'Attachment'" :patient-id="appointment.patient_id" />
                 </div>
             </div>
         </div>
@@ -51,6 +52,7 @@ import Icon, { IconName } from '../ui/Icon.vue';
 import { X } from 'lucide-vue-next';
 import { Button } from '../ui/button';
 import AppointmentConsultationTab from './tabs/AppointmentConsultationTab.vue';
+import AttachmentsTab from '../patients/tabs/AttachmentsTab.vue';
 
 const emits = defineEmits(['close'])
 
@@ -66,6 +68,7 @@ const tabs: { title: string; icon: IconName }[] = [
     { title: 'Medical Report', icon: 'FlaskConical' },
     { title: 'Medical Certificate', icon: 'FileText' },
     { title: 'Invoice', icon: 'Newspaper' },
+    { title: 'Attachment', icon: 'Paperclip' },
 ];
 
 const activeTab = ref<string>(tabs[0].title);

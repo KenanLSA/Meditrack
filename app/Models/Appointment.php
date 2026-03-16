@@ -54,13 +54,15 @@ class Appointment extends Model
                 'locations.name as location',
                 'appointments.consultation_type',
                 'appointments.remarks',
-                'appointments.status'
+                'appointments.status',
+                'appointments.patient_id'
             ]
         )->orderByDesc('appointments.created_at')->get();
 
         return $appointments->map(function ($a) {
             return [
                 'id' => $a->id,
+                'patient_id' => $a->patient_id,
                 'reference' => $a->reference,
                 'patient_name' => $a->first_name.' '.$a->last_name,
                 'date' => $a->date,
