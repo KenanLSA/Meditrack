@@ -1,4 +1,32 @@
 <template>
+
+    <div class="w-full *:flex text-xs flex gap-8 *:gap-2">
+        <div>
+            <div class="size-4 rounded-xs" :class="statusStyle.get('Scheduled')"></div>
+            <p>Scheduled</p>
+        </div>
+        <div>
+            <div class="size-4 rounded-xs" :class="statusStyle.get('Checked-in')"></div>
+            <p>Checked-in</p>
+        </div>
+        <div>
+            <div class="size-4 rounded-xs" :class="statusStyle.get('Progress')"></div>
+            <p>Progress</p>
+        </div>
+        <div>
+            <div class="size-4 rounded-xs" :class="statusStyle.get('Completed')"></div>
+            <p>Completed</p>
+        </div>
+        <div>
+            <div class="size-4 rounded-xs" :class="statusStyle.get('Cancelled')"></div>
+            <p>Cancelled</p>
+        </div>
+        <div>
+            <div class="size-4 rounded-xs" :class="statusStyle.get('No-Show')"></div>
+            <p>No-Show</p>
+        </div>
+    </div>
+
     <div
         class="relative m-auto grid min-w-full auto-cols-[minmax(100px,1fr)] grid-flow-col grid-cols-[100px] grid-rows-[repeat(22,50px)] gap-1 bg-white *:border [&_div]:rounded-md">
         <div class="col-start-1 row-start-1" :class="baseCellClass"></div>
@@ -50,8 +78,8 @@
         <ul v-if="showStatusDropdown"
             class="absolute top-0 left-51 w-50 rounded-sm bg-white shadow-xl shadow-gray-200 *:py-2 *:pl-2">
             <li v-for="(s, idx) in statusList" :key="s + '-' + idx" @click="updateStatus(s)" :class="aptToDetail!.status === s
-                    ? 'cursor-not-allowed bg-deep-sea/20'
-                    : ''
+                ? 'cursor-not-allowed bg-deep-sea/20'
+                : ''
                 ">
                 {{ s }}
             </li>
@@ -278,10 +306,10 @@ const initializeCells = () => {
 
 const statusStyle = new Map<string, string>();
 statusStyle.set('Scheduled', 'bg-blue-200 text-blue-900');
-statusStyle.set('Checked-in', 'bg-amber-200 text-amber-900');
-statusStyle.set('Progress', 'bg-purple-200 text-purple-900');
+statusStyle.set('Checked-in', 'bg-purple-200 text-purple-900');
+statusStyle.set('Progress', 'bg-amber-200 text-amber-900');
 statusStyle.set('Completed', 'bg-green-200 text-green-900');
-statusStyle.set('Cancelled', 'bg-fuchsia-200 text-fuchsia-900');
+statusStyle.set('Cancelled', 'bg-orange-200 text-orange-900');
 statusStyle.set('No-Show', 'bg-red-200 text-red-900');
 
 const statusList: string[] = [
