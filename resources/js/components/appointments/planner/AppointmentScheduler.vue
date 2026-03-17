@@ -314,9 +314,6 @@ statusStyle.set('No-Show', 'bg-red-200 text-red-900');
 
 const statusList: string[] = [
     'Scheduled',
-    'Checked-in',
-    'Progress',
-    'Completed',
     'Cancelled',
     'No-Show',
 ];
