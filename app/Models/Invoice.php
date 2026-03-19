@@ -18,6 +18,7 @@ class Invoice extends Model
     }
 
     public function tests() {
-        return $this->belongsToMany(MedicalTest::class, 'invoice_medical_test');
+        return $this->belongsToMany(MedicalTest::class, 'invoice_medical_test')
+            ->withTimestamps();
     }
 }

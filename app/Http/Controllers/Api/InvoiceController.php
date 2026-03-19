@@ -17,10 +17,16 @@ class InvoiceController extends Controller
     }
 
     public function store(Request $request) {
-        $invoice = Invoice::create($request->only('appointment_id', 'additional_services', 'consultation_fee'));
+        $validated_data = $request->validate([
+            'appointment_id' => ['required'],
+            'additional_services' => ['nullable'], 
+            'consultation_fee' => ['required']
+        ]);
 
-        $invoice = $invoice->tests()->attach($request->input('medical_tests'));
+        $invoice = Invoice::create($validated_data);
 
-        return response()->json($invoice, 201);
+        $invoice->tests()->attach($request->input('medical_tests'));
+
+        return response()->json($invoice->load('tests:id,name'), 201);
     }
 }
