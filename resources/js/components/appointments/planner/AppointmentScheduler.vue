@@ -71,7 +71,7 @@
     <ul v-if="visible"
         class="absolute z-100 w-50 space-y-2 rounded-sm bg-white p-2 shadow-xl shadow-gray-200 *:cursor-pointer *:p-2 *:text-sm [&_li]:rounded-sm [&_li]:hover:bg-gray-100"
         ref="contextMenuRef" :style="{ top: y + 'px', left: x + 'px' }">
-        <li class="flex items-center justify-between" @click="showStatusDropdown = true">
+        <li class="flex items-center justify-between" @click="showStatusDropdown = !showStatusDropdown">
             <span>Set Status</span>
             <ChevronRight class="h-4" />
         </li>
