@@ -10,6 +10,7 @@ export interface Appointment {
     remarks: string;
     status: string;
     patient_id?: number;
+    invoice_generated: string;
 }
 
 export interface AppointmentForm {
