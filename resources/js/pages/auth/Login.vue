@@ -29,12 +29,11 @@ defineProps<{
                         <span></span>All Rights Reserved
                     </p>
                 </div>
-
             </div>
             <div class="px-12 flex items-center">
                 <Form v-bind="store.form()" :reset-on-success="['password']" v-slot="{ errors, processing }"
-                    class="w-full flex flex-col gap-6">
-                    <img src="@/assets/images/client-logo.jpeg" alt="" class="w-60 h-auto mx-auto">
+                    class="w-full flex flex-col gap-4">
+                    <img src="@/assets/images/logo-2.png" alt="" class="w-60 h-auto mx-auto">
                     <h1 class="font-bold text-xl text-center mb-4">Log In to your account</h1>
                     <div class="grid gap-6">
                         <div class="grid gap-2">
