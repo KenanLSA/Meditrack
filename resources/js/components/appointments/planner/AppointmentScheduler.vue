@@ -129,7 +129,7 @@ const updateStatus = async (status: string) => {
             status: status,
         },
     );
-    await refresh();
+    aptToDetail.value!.status = status
     close();
 };
 
