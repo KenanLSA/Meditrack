@@ -16,12 +16,10 @@
                 <Link v-for="sublink in link.sublinks" :key="sublink.url" :href="sublink.url"
                     class="transition-all duration-300 flex items-center gap-2 ml-8"
                     :class="isCurrentUrl(sublink.url) ? active : inactive">
+                    <Icon :name="sublink.icon" />
                     <span>{{ sublink.title }}</span>
                 </Link>
             </template>
-
-
-
         </template>
     </nav>
 
@@ -45,7 +43,8 @@ interface Link {
     icon: IconName
     sublinks?: {
         title: string,
-        url: string
+        url: string,
+        icon: IconName
     }[]
 }
 
@@ -55,8 +54,8 @@ const links: Link[] = [
     { title: 'Appointment Planner', url: '/appointments/planner', icon: 'Calendar' },
     {
         title: 'Master Data', icon: 'Database', sublinks: [
-            { title: 'Locations', url: '/master_data/locations' },
-            { title: 'Medical Tests', url: '/master_data/medical_tests' }
+            { title: 'Locations', url: '/master_data/locations', icon: 'MapPin' },
+            { title: 'Medical Tests', url: '/master_data/medical_tests', icon: 'TestTubeDiagonal' }
         ]
     },
     { title: 'User Management', url: '/user_management', icon: 'UserCog' },
