@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -54,8 +55,8 @@ class Appointment extends Model
                 'patient_id' => $a->patient_id,
                 'reference' => $a->reference,
                 'patient_name' => $a->patient->first_name.' '.$a->patient->last_name,
-                'date' => $a->date,
-                'time_slot' => $a->start_time.' - '.$a->end_time,
+                'date' => Carbon::parse($a->date)->format('d/m/Y'),
+                'time_slot' => Carbon::parse($a->start_time)->format('H:i').' - '.Carbon::parse($a->end_time)->format('H:i'),
                 'doctor' => $a->owner->name,
                 'location' => $a->location->name,
                 'consultation_type' => $a->consultation_type,
