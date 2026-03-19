@@ -1,5 +1,5 @@
 <template>
-    <Overlay :open="create" @close="$emit('cancel')">
+    <Overlay :open="create" @close="handleClose">
         <div class="size-full flex">
             <form @submit.prevent="handleCreate" @click.stop
                 class="m-auto bg-white flex flex-col px-6 py-8 w-[50%] rounded-2xl space-y-6">
@@ -66,7 +66,7 @@
                 </p>
 
                 <div class="flex flex-row! items-center justify-end gap-2">
-                    <Button size="sm" type="button" variant="secondary" @click="$emit('cancel')">Cancel</Button>
+                    <Button size="sm" type="button" variant="secondary" @click="handleClose">Cancel</Button>
                     <Button size="sm" type="submit">Add</Button>
                 </div>
             </form>
@@ -177,12 +177,22 @@ const fpOptions: Options = {
 
 
 onMounted(async () => {
+    form.value = { ...initialAppointmentCreationForm }
+
     patients.value = (await axios.get('/api/v1/patients?dropdown=true')).data
     locations.value = (await axios.get('/api/v1/master-data/locations')).data
     doctors.value = (await axios.get('/api/v1/users?role=Doctor')).data
+
+    errors.value = null;
 })
 
-watch(() => timeInput.value, (newVal, oldVal, onCleanUp) => {
+const handleClose = () => {
+    form.value = { ...initialAppointmentCreationForm }
+    errors.value = null;
+    emit('cancel')
+}
+
+watch(() => timeInput.value, (newVal, _, onCleanUp) => {
     if (newVal && fp === null) {
         fp = flatpickr(newVal, fpOptions);
     }
@@ -198,5 +208,7 @@ watch(() => timeInput.value, (newVal, oldVal, onCleanUp) => {
 onUnmounted(() => {
     fp?.destroy()
     fp = null
+    form.value = { ...initialAppointmentCreationForm }
+    errors.value = null;
 })
 </script>
