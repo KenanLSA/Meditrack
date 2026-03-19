@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, provide, ref } from 'vue';
+import { onMounted, provide, ref, watch } from 'vue';
 
 import axios from 'axios';
 
@@ -18,6 +18,7 @@ const create = ref<boolean>(false)
 const update = ref<boolean>(false)
 const detail = ref<boolean>(false)
 const aptToDetail = ref<Appointment>();
+const search = ref<string>('');
 
 const handleOpenDetail = (apt: Appointment) => {
     aptToDetail.value = apt
@@ -44,10 +45,13 @@ onMounted(async () => {
     refresh();
 })
 
-const handleDelete = async (id: number) => {
-    await axios.delete(`/api/v1/appointments/${id}/destroy`)
-    refresh()
-}
+watch(() => search.value.length, async (val) => {
+    appointments.value = (await axios.get(`/api/v1/appointments`, {
+        params: {
+            search: val
+        }
+    })).data;
+})
 
 </script>
 
@@ -55,9 +59,14 @@ const handleDelete = async (id: number) => {
     <div class="size-full space-y-6">
         <header class="flex justify-between">
             <h1 class="text-lg font-semibold">Appointments</h1>
-            <Button size="icon-sm" @click="create = true">
-                <Plus />
-            </Button>
+            <div class="flex items-center gap-2">
+                <input type="text" class="w-56 placeholder:text-xs placeholder:text-gray-400" placeholder="Search"
+                    v-model="search">
+                <Button size="icon-sm" @click="create = true">
+                    <Plus />
+                </Button>
+            </div>
+
         </header>
         <p v-if="appointments.length === 0">
             No Appointment for the moment
@@ -73,6 +82,7 @@ const handleDelete = async (id: number) => {
                     <th>Consultation Type</th>
                     <th>Location</th>
                     <th>Status</th>
+                    <th>Invoice Generated</th>
                     <th></th>
                 </tr>
                 <tr class="h-4"></tr>
@@ -87,6 +97,7 @@ const handleDelete = async (id: number) => {
                     <td>{{ apt.consultation_type }}</td>
                     <td>{{ apt.location }}</td>
                     <td>{{ apt.status }}</td>
+                    <td>{{ apt.invoice_generated }}</td>
                     <td
                         class="flex *:text-xs! gap-2 justify-end *:bg-gray-100! *:rounded-full! *:hover:bg-gray-300! *:cursor-pointer">
                         <Button size="icon-sm" @click="handleOpenDetail(apt)">

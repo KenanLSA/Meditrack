@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Laravel\Scout\Searchable;
 
 class Appointment extends Model
 {
+    use Searchable;
+
     protected $fillable = [
         'reference',
         'patient_id',
@@ -39,39 +42,26 @@ class Appointment extends Model
     public static function map($query) {
 
         $appointments = $query
-            ->join('patients', 'patients.id', '=', 'appointments.patient_id')
-            ->join('users', 'users.id', '=', 'appointments.assigned_to')
-            ->join('locations', 'locations.id', '=', 'appointments.location_id')
-            ->select([
-                'appointments.id as id',
-                'appointments.reference as reference',
-                'patients.last_name',
-                'patients.first_name',
-                'users.name as doctor',
-                'appointments.date',
-                'appointments.start_time',
-                'appointments.end_time',
-                'locations.name as location',
-                'appointments.consultation_type',
-                'appointments.remarks',
-                'appointments.status',
-                'appointments.patient_id'
-            ]
-        )->orderByDesc('appointments.created_at')->get();
+            ->with(['patient', 'location', 'owner'])
+            ->orderByDesc('appointments.created_at')->get();
 
         return $appointments->map(function ($a) {
+
+            $invoice_generated = Invoice::query()->where('appointment_id', $a->id)->exists();
+
             return [
                 'id' => $a->id,
                 'patient_id' => $a->patient_id,
                 'reference' => $a->reference,
-                'patient_name' => $a->first_name.' '.$a->last_name,
+                'patient_name' => $a->patient->first_name.' '.$a->patient->last_name,
                 'date' => $a->date,
                 'time_slot' => $a->start_time.' - '.$a->end_time,
-                'doctor' => $a->doctor,
-                'location' => $a->location,
+                'doctor' => $a->owner->name,
+                'location' => $a->location->name,
                 'consultation_type' => $a->consultation_type,
                 'remarks' => $a->remarks,
-                'status' => $a->status
+                'status' => $a->status,
+                'invoice_generated' => $invoice_generated ? 'Yes' : 'No'
             ];
         });
     }
@@ -79,6 +69,11 @@ class Appointment extends Model
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);
+    }
+
+    public function location()
+    {
+        return $this->belongsTo(Location::class);
     }
 
     public function invoice(): HasOne
@@ -103,5 +98,15 @@ class Appointment extends Model
     public function medical_report() : HasOne
     {
         return $this->hasOne(MedicalReport::class);
+    }
+
+    public function toSearchableArray()
+    {
+        return [
+            'reference' => $this->reference,
+            'patient_first_name' => $this->patient->first_name,
+            'patient_last_name' => $this->patient->last_name,
+            'date' => $this->date
+        ];
     }
 }

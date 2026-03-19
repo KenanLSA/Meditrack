@@ -15,7 +15,14 @@ class AppointmentController extends Controller
     public function index(Request $request) {
         $appointments_query = Appointment::query();
 
+        $search = $request->input('search');
+
+        if ($search) {
+            $appointments_query->search($search);
+        }
+
         $date_param = $request->input('date');
+
         if ($date_param) {
             $appointments_query->where('date', $date_param);
         }
