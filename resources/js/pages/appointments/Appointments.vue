@@ -75,15 +75,15 @@ watch(() => search.value.length, async (val) => {
             <thead>
                 <tr>
                     <th>Reference</th>
-                    <th>Patient Name</th>
+                    <th>Patient</th>
                     <th>Date</th>
                     <th>Time Slot</th>
                     <th>Doctor</th>
-                    <th>Consultation Type</th>
+                    <th class="w-25">Type</th>
                     <th>Location</th>
                     <th>Status</th>
-                    <th>Invoice Generated</th>
-                    <th></th>
+                    <th class="w-18">Invoiced</th>
+                    <th class="w-22"></th>
                 </tr>
                 <tr class="h-4"></tr>
             </thead>
