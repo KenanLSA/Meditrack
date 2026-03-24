@@ -103,7 +103,9 @@ watch(() => search.value.length, async (val) => {
                         <Button size="icon-sm" @click="handleOpenDetail(apt)">
                             <Eye class="text-gray-600" />
                         </Button>
-                        <Button size="icon-sm" type="button" @click.prevent="handleUpdate(apt.id)" class="bg-amber-500">
+                        <Button :disabled="apt.status === 'Completed'" size="icon-sm" type="button"
+                            @click.prevent="handleUpdate(apt.id)"
+                            class="bg-amber-500 disabled:*:bg-gray-100 disabled:*:text-gray-300">
                             <Pencil class="text-gray-600" />
                         </Button>
                     </td>
