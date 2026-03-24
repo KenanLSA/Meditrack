@@ -110,4 +110,9 @@ class Appointment extends Model
             'date' => $this->date
         ];
     }
+
+    public function consultation()
+    {
+        return $this->hasOne(Consultation::class);
+    }
 }

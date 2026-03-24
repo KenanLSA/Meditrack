@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AppointmentController;
+use App\Http\Controllers\Api\ConsultationController;
 use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LocationController;
@@ -117,3 +118,12 @@ Route::prefix('/v1/medical_reports')
 );
 
 Route::get('/v1/medical_reports/{medical_report}/export', [ExportController::class, 'medical_report']);
+
+Route::prefix('/v1/consultations')
+    ->controller(ConsultationController::class)
+    ->group(function () {
+        Route::get('/{appointment}', 'index');
+        Route::post('/', 'store');
+        Route::get('/{consultation}/export', 'export_to_pdf');
+    }
+);

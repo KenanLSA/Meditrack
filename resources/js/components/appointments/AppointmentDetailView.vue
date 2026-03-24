@@ -25,7 +25,7 @@
                 </div>
                 <div class="size-full overflow-scroll px-8 py-12">
                     <AppointmentDetailTab v-if="activeTab === tabs[0].title" :appointment="appointment" />
-                    <AppointmentConsultationTab v-if="activeTab === 'Consultation'" />
+                    <AppointmentConsultationTab v-if="activeTab === 'Consultation'" :appointment="appointment" />
                     <AppointmentInvoiceTab :appointment="appointment" v-if="activeTab === 'Invoice'" />
                     <AppointmentMedicalCertificateTab v-if="activeTab === 'Medical Certificate'"
                         :appointment="appointment" />
