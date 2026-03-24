@@ -6,13 +6,14 @@ use App\Http\Controllers\MedicalTestsPageController;
 use App\Http\Controllers\PatientPageController;
 use App\Http\Controllers\UserManagementPageController;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::get('/', function () {
-    return redirect('/patients');
+    return Inertia::render('Dashboard');
 })->name('home');
 
 Route::get('dashboard', function () {
-    return redirect('/patients');
+    return redirect('/');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])

@@ -49,6 +49,7 @@ interface Link {
 }
 
 const links: Link[] = [
+    { title: 'Dashboard', url: '/', icon: 'LayoutDashboard' },
     { title: 'Patients', url: '/patients', icon: 'User' },
     { title: 'Appointments', url: '/appointments', icon: 'CalendarClock' },
     { title: 'Appointment Planner', url: '/appointments/planner', icon: 'Calendar' },
