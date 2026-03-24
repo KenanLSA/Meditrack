@@ -7,13 +7,32 @@
 
                 <div class="flex space-y-6 *:w-1/2 space-x-4">
                     <div class="[&>div]:flex [&>div]:flex-col space-y-4">
-                        <div>
+                        <!-- <div>
                             <label for="apt-patient">Patient</label>
                             <select id="apt-patient" v-model="form.patient_id" placeholder="Patient">
                                 <option v-for="pat in patients" :value="pat['id']">
                                     {{ `${pat['first_name']} ${pat['last_name']}` }}
                                 </option>
                             </select>
+                        </div> -->
+
+                        <div class="relative">
+                            <label for="apt-patient">Patient</label>
+                            <Combobox v-model="form.patient_id">
+                                <ComboboxInput @change="query = $event.target.value" placeholder="Select Patient"
+                                    :display-value="id => {
+                                        const pat = patients.find(p => p.id === id)
+                                        if (!pat) return ''
+                                        return `${pat!['first_name']} ${pat!['last_name']}`
+                                    }" class="border border-gray-400 h-8 text-black" autocomplete="off" />
+                                <ComboboxOptions
+                                    class="w-full absolute top-16 bg-white shadow shadow-gray-300 rounded-sm p-2 space-y-2">
+                                    <ComboboxOption class="hover:bg-gray-200 pl-1.5 py-2 rounded-sm cursor-pointer"
+                                        v-for="pat in filteredPatients" :value="pat.id" :key="pat.id">
+                                        {{ `${pat.first_name} ${pat.last_name}` }}
+                                    </ComboboxOption>
+                                </ComboboxOptions>
+                            </Combobox>
                         </div>
 
                         <div>
@@ -77,7 +96,7 @@
 <script setup lang="ts">
 import Overlay from '@/shared/Overlay.vue';
 import axios from 'axios';
-import { inject, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, ComputedRef, inject, onMounted, onUnmounted, ref, watch } from 'vue';
 import { Button } from '../ui/button';
 import { AppointmentForm, initialAppointmentCreationForm } from '@/types/appointments';
 
@@ -85,6 +104,14 @@ import flatpickr from 'flatpickr';
 import type { Options } from 'flatpickr/dist/types/options';
 import type { Instance } from 'flatpickr/dist/types/instance';
 import 'flatpickr/dist/flatpickr.css';
+import { Combobox, ComboboxInput, ComboboxOption, ComboboxOptions } from '@headlessui/vue';
+
+interface Patient {
+    id: number
+    reference: string
+    first_name: string
+    last_name: string
+}
 
 const props = defineProps<{
     create: boolean
@@ -100,7 +127,7 @@ const refresh = inject<() => void>('RefreshAppointmentTable');
 if (!refresh)
     throw new Error('Refresh appointment table function not found');
 
-const patients = ref([])
+const patients = ref<Patient[]>([])
 const locations = ref<{ id: number, name: string }[]>([])
 const doctors = ref([])
 const errors = ref();
@@ -211,4 +238,19 @@ onUnmounted(() => {
     form.value = { ...initialAppointmentCreationForm }
     errors.value = null;
 })
+
+const query = ref('')
+
+const filteredPatients: ComputedRef<Patient[]> = computed(() =>
+    query.value === ''
+        ? patients.value
+        : patients.value.filter((patient) => {
+            if (
+                patient.first_name.toLowerCase().includes(query.value.toLowerCase()) ||
+                patient.last_name.toLowerCase().includes(query.value.toLowerCase())
+            )
+                return patient
+        })
+)
+
 </script>
