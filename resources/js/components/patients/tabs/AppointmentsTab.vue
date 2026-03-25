@@ -1,34 +1,84 @@
 <template>
-    <div
-        class="flex size-full max-w-full flex-col gap-6 [&_h5]:text-sm [&_h5]:font-semibold [&_h5]:text-mirage"
-    >
-        <h4 class="text-lg font-semibold">Appointments</h4>
-        <div class="size-full">
-            <h4 v-if="appointments.length === 0">
-                No Appointment for the moment
-            </h4>
+    <div class="space-y-6">
+        <header
+            class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+        >
+            <p class="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500">
+                Patient Activity
+            </p>
+            <h1 class="text-2xl font-bold text-slate-900">
+                Appointments
+            </h1>
+            <p class="mt-1 text-sm text-slate-500">
+                View all appointments associated with this patient.
+            </p>
+        </header>
 
-            <table
-                v-else
-                class="border border-gray-300! text-sm [&_td]:border [&_td]:border-gray-200 [&_th]:h-8 [&_th]:border [&_th]:border-gray-200 [&_th]:text-left"
-            >
-                <thead>
-                    <tr>
-                        <th>Reference</th>
-                        <th>Date</th>
-                        <th>Time Slot</th>
-                        <th>Doctor</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr v-for="apt in appointments" :key="apt.reference">
-                        <td>{{ apt.reference }}</td>
-                        <td>{{ apt.date }}</td>
-                        <td>{{ apt.time_slot }}</td>
-                        <td>{{ apt.doctor }}</td>
-                    </tr>
-                </tbody>
-            </table>
+        <div
+            v-if="appointments.length === 0"
+            class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm"
+        >
+            <h4 class="text-base font-semibold text-slate-800">
+                No appointments available
+            </h4>
+            <p class="mt-2 text-sm text-slate-500">
+                This patient does not have any appointment records at the moment.
+            </p>
+        </div>
+
+        <div
+            v-else
+            class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+        >
+            <div class="border-b border-slate-200 bg-slate-50 px-6 py-5">
+                <h2 class="text-lg font-semibold text-slate-900">
+                    Appointment History
+                </h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    A complete list of scheduled and completed appointments.
+                </p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-slate-50">
+                        <tr class="border-b border-slate-200">
+                            <th class="px-6 py-4 text-left font-semibold text-slate-700">
+                                Reference
+                            </th>
+                            <th class="px-6 py-4 text-left font-semibold text-slate-700">
+                                Date
+                            </th>
+                            <th class="px-6 py-4 text-left font-semibold text-slate-700">
+                                Time Slot
+                            </th>
+                            <th class="px-6 py-4 text-left font-semibold text-slate-700">
+                                Doctor
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr
+                            v-for="apt in appointments"
+                            :key="apt.reference"
+                            class="transition hover:bg-slate-50"
+                        >
+                            <td class="px-6 py-4 font-medium text-slate-900">
+                                {{ apt.reference }}
+                            </td>
+                            <td class="px-6 py-4 text-slate-700">
+                                {{ apt.date }}
+                            </td>
+                            <td class="px-6 py-4 text-slate-700">
+                                {{ apt.time_slot }}
+                            </td>
+                            <td class="px-6 py-4 text-slate-700">
+                                {{ apt.doctor }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </template>

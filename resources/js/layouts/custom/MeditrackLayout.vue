@@ -13,8 +13,6 @@
                 ref="userDropdownRef" v-if="visible">
                 <div>
                     <p class="font-semibold py-2 pr-4">Welcome to MediTrack</p>
-                    <p>{{ user.name }}</p>
-                    <p class="opacity-50">{{ user.email }}</p>
                 </div>
 
                 <Link :href="logout()" @click="handleLogout"
@@ -54,8 +52,8 @@ const userDropdownRef = useTemplateRef<HTMLDivElement>('userDropdownRef');
 const buttonRef = useTemplateRef<HTMLDivElement>('buttonRef');
 const visible = ref(false);
 
-const page = usePage()
-const user = page.props.auth.user;
+// const page = usePage()
+// const user = page.props.auth.user;
 
 const toggleDropdown = () => {
     visible.value = !visible.value;

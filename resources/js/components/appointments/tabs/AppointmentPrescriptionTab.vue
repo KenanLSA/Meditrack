@@ -1,60 +1,155 @@
 <template>
-    <div class="size-full overflow-scroll">
-        <header class="mb-8 flex items-center justify-between">
-            <h1 class="text-xl font-semibold">Prescription</h1>
-            <a v-if="prescription" :href="`/api/v1/prescriptions/${prescription.id}/export`" target="_blank"
-                class="flex items-center gap-2 rounded-sm bg-deep-sea px-2.5 py-1.5 text-white">
-                <PrinterIcon :size="16" />
-                <span class="text-xs">Print</span>
-            </a>
-        </header>
+    <div class="size-full overflow-y-auto bg-slate-50 p-6 md:p-8">
+        <div class="mx-auto max-w-6xl space-y-6">
+            <header
+                class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between"
+            >
+                <div>
+                    <p class="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500">
+                        Clinical Document
+                    </p>
+                    <h1 class="text-2xl font-bold text-slate-900">
+                        Prescription
+                    </h1>
+                    <p class="mt-1 text-sm text-slate-500">
+                        Review or generate the patient’s prescribed medicines, tests, and notes.
+                    </p>
+                </div>
 
-        <PrescriptionCreationForm v-if="!prescription" :id="appointment.id"
-            :consultation_type="appointment.consultation_type" @saved="loadPrescription" />
+                <a
+                    v-if="prescription"
+                    :href="`/api/v1/prescriptions/${prescription.id}/export`"
+                    target="_blank"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-deep-sea px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 hover:shadow-md"
+                >
+                    <PrinterIcon :size="16" />
+                    <span>Print Prescription</span>
+                </a>
+            </header>
 
-        <template v-else>
-            <table
-                class="border border-gray-300! pb-8 text-sm [&_td]:border [&_td]:border-gray-200 [&_th]:h-8 [&_th]:border [&_th]:border-gray-200 [&_th]:text-left">
-                <tr>
-                    <th colspan="4">Diagnosis</th>
-                </tr>
+            <div
+                v-if="!prescription"
+                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+                <PrescriptionCreationForm
+                    :id="appointment.id"
+                    :consultation_type="appointment.consultation_type"
+                    @saved="loadPrescription"
+                />
+            </div>
 
-                <tr>
-                    <td colspan="4">{{ prescription.diagnosis }}</td>
-                </tr>
+            <div
+                v-else
+                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            >
+                <div class="border-b border-slate-200 bg-slate-50 px-6 py-5">
+                    <h2 class="text-lg font-semibold text-slate-900">
+                        Prescription Details
+                    </h2>
+                    <p class="mt-1 text-sm text-slate-500">
+                        Official medication and investigation summary for this appointment.
+                    </p>
+                </div>
 
-                <tr>
-                    <th>Name</th>
-                    <th>Dosage</th>
-                    <th>Frequency</th>
-                    <th>Duration</th>
-                </tr>
-                <tr v-for="(med, idx) in prescription.medicines" :key="`${med}-${idx}`">
-                    <td>{{ med.name }}</td>
-                    <td>{{ med.dosage }}</td>
-                    <td>{{ med.frequency }}</td>
-                    <td>{{ med.duration }}</td>
-                </tr>
+                <div class="grid gap-6 p-6">
+                    <!-- Diagnosis -->
+                    <section class="rounded-2xl border border-slate-200">
+                        <div class="border-b border-slate-200 px-5 py-4">
+                            <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                                Diagnosis
+                            </h3>
+                        </div>
+                        <div class="px-5 py-4">
+                            <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
+                                {{ prescription.diagnosis || '-' }}
+                            </p>
+                        </div>
+                    </section>
 
-                <tr>
-                    <th colspan="4">Doctor Notes</th>
-                </tr>
+                    <!-- Medicines -->
+                    <section class="rounded-2xl border border-slate-200 overflow-hidden">
+                        <div class="border-b border-slate-200 px-5 py-4">
+                            <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                                Prescribed Medicines
+                            </h3>
+                        </div>
 
-                <tr>
-                    <td colspan="4">{{ prescription.doctor_notes ?? '-' }}</td>
-                </tr>
+                        <div v-if="prescription.medicines?.length" class="overflow-x-auto">
+                            <table class="min-w-full text-sm">
+                                <thead class="bg-slate-50 text-left">
+                                    <tr class="[&_th]:px-5 [&_th]:py-3 [&_th]:font-semibold [&_th]:text-slate-700">
+                                        <th>Name</th>
+                                        <th>Dosage</th>
+                                        <th>Frequency</th>
+                                        <th>Duration</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr
+                                        v-for="(med, idx) in prescription.medicines"
+                                        :key="`${med.name}-${idx}`"
+                                        class="[&_td]:px-5 [&_td]:py-4 [&_td]:text-slate-700"
+                                    >
+                                        <td class="font-medium text-slate-900">
+                                            {{ med.name || '-' }}
+                                        </td>
+                                        <td>{{ med.dosage || '-' }}</td>
+                                        <td>{{ med.frequency || '-' }}</td>
+                                        <td>{{ med.duration || '-' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
 
-                <tr>
-                    <th colspan="4">Selected Medical Tests</th>
-                </tr>
+                        <div v-else class="px-5 py-4 text-sm text-slate-500">
+                            No medicines added.
+                        </div>
+                    </section>
 
-                <tr v-for="t in prescription.tests" :key="t.id">
-                    <td colspan="4">
-                        {{ t.name }}
-                    </td>
-                </tr>
-            </table>
-        </template>
+                    <!-- Doctor Notes + Tests -->
+                    <div class="grid gap-6 md:grid-cols-2">
+                        <section class="rounded-2xl border border-slate-200">
+                            <div class="border-b border-slate-200 px-5 py-4">
+                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                                    Doctor Notes
+                                </h3>
+                            </div>
+                            <div class="px-5 py-4">
+                                <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
+                                    {{ prescription.doctor_notes || 'No doctor notes added.' }}
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="rounded-2xl border border-slate-200">
+                            <div class="border-b border-slate-200 px-5 py-4">
+                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                                    Selected Medical Tests
+                                </h3>
+                            </div>
+                            <div class="px-5 py-4">
+                                <div
+                                    v-if="prescription.tests?.length"
+                                    class="flex flex-wrap gap-2"
+                                >
+                                    <span
+                                        v-for="t in prescription.tests"
+                                        :key="t.id"
+                                        class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700"
+                                    >
+                                        {{ t.name }}
+                                    </span>
+                                </div>
+
+                                <p v-else class="text-sm text-slate-500">
+                                    No medical tests selected.
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
@@ -67,11 +162,12 @@ import type { Appointment } from '@/types/appointments';
 import PrescriptionCreationForm from '../prescription/PrescriptionCreationForm.vue';
 
 const props = defineProps<{
-    appointment: Appointment
-}>()
-const emits = defineEmits(['generated'])
+    appointment: Appointment;
+}>();
 
-const refreshScheduler = inject<() => Promise<void>>('RefreshAppointmentTable')
+const emits = defineEmits(['generated']);
+
+const refreshScheduler = inject<() => Promise<void>>('RefreshAppointmentTable');
 
 const prescription = ref();
 
@@ -80,7 +176,9 @@ const loadPrescription = async () => {
         await axios.get(`/api/v1/prescriptions/${props.appointment.id}`)
     ).data;
 
-    if (refreshScheduler) refreshScheduler();
+    if (refreshScheduler) {
+        refreshScheduler();
+    }
 };
 
 onMounted(loadPrescription);
