@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\MedicalCertificateRequest;
 use App\Models\Appointment;
 use App\Models\MedicalCertificate;
 use Illuminate\Http\Request;
@@ -27,19 +28,21 @@ class MedicalCertificateController extends Controller
         return response()->json($payload);
     }
 
-    public function store(Request $request, Appointment $appointment)
+    public function store(MedicalCertificateRequest $request, Appointment $appointment)
     {
-        $data = $request->validate([
-            'diagnosis' => ['required'],
-            'recommendations' => ['required']
-        ]);
+        $data = $request->validated();
+        $data['appointment_id'] = $appointment->id;
 
-        $mc = MedicalCertificate::create([
-            'appointment_id' => $appointment->id,
-            'diagnosis' => $data['diagnosis'],
-            'recommendations' => $data['recommendations']
-        ]);
+        $mc = MedicalCertificate::create($data);
 
         return response()->json($mc, 201);
+    }
+
+    public function update(MedicalCertificate $medical_certificate, MedicalCertificateRequest $request)
+    {
+        $data = $request->validated();
+        $medical_certificate->update($data);
+
+        return response()->noContent();
     }
 }
