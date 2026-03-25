@@ -1,276 +1,365 @@
-<!DOCTYPE html>
-
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Consultation</title>
+
     <style>
-        *, *:before, *:after {
+        * {
             box-sizing: border-box;
-            padding: 0;
             margin: 0;
-
-            font-family: Avenir, "Noto Sans Syriac", sans-serif;
-        }
-
-        html, body {
-            position: relative;
-            width: 100vw;
+            padding: 0;
+            font-family: DejaVu Sans, Arial, sans-serif;
         }
 
         body {
-            padding: 1.8rem;
+            padding: 18px 24px;
+            font-size: 11px;
+            color: #222;
+            line-height: 1.35;
         }
 
-        table {
+        .header {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .logo {
+            width: 220px;
+            height: auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+
+        .title h1 {
+            font-size: 20px;
+            color: #1b5e7a;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            margin-top: 14px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1b5e7a;
+            border-bottom: 1px solid #cfcfcf;
+            padding-bottom: 3px;
+            margin-bottom: 8px;
+        }
+
+        .grid-2,
+        .grid-3 {
             width: 100%;
             border-collapse: collapse;
         }
 
-        th {
-            text-align: left !important;
-            background-color: #eee;
-            font-size: x-small;
+        .grid-2 td {
+            width: 50%;
+            vertical-align: top;
+            padding: 0 8px 8px 0;
         }
 
-        th, td {
-            border: 1px solid gray;
+        .grid-3 td {
+            width: 33.33%;
+            vertical-align: top;
+            padding: 0 8px 8px 0;
+        }
+
+        .field {
+            margin-bottom: 8px;
+        }
+
+        .field-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .box {
+            border: 1px solid #cfcfcf;
+            background: #fafafa;
+            padding: 8px 10px;
+            min-height: 34px;
+            word-wrap: break-word;
+        }
+
+        .box-sm {
+            border: 1px solid #cfcfcf;
+            background: #fafafa;
+            padding: 7px 8px;
+            min-height: 30px;
+        }
+
+        .vitals-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4px;
+        }
+
+        .vitals-table th {
+            background: #1b5e7a;
+            color: #fff;
+            text-align: left;
             padding: 8px;
+            font-size: 11px;
         }
 
+        .vitals-table td {
+            border: 1px solid #d9d9d9;
+            padding: 8px;
+            vertical-align: top;
+        }
+
+        .vitals-table tr:nth-child(even) td {
+            background: #f8f8f8;
+        }
+
+        .footer {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+        }
     </style>
 </head>
 <body>
-    <img src="/resources/js/assets/images/Purahoo_logo.png" style="width: 50%; height: auto;">
 
-    <br/><br/><br/>
-    
-    <h4 style="text-align: center;">Consultation</h4>
+<table class="header">
+    <tr>
+        <td style="text-align: left;">
+            <img src="/resources/js/assets/images/Purahoo_logo.png" class="logo" alt="Logo">
 
-    <br>
+        </td>
+    </tr>
+</table>
 
-    <table class="w-full">
-        <thead>
-            <tr>
-                <th style="width: 50%;">Gravida/Parity</th>
-                <th>LMP</th>
-            </tr>
-            
-        </thead>
-        <tbody>
-            <tr">
-                <td style="min-height: 100px;">{{ $consultation->gravida_parity ?? '-' }}</td>
-                <td style="min-height: 100px;">{{ $consultation->lmp ?? '-' }}</td>
-            </tr>
-        </tbody>
+<div class="title">
+    <h1>CONSULTATION REPORT</h1>
+</div>
+
+<div class="section">
+    <div class="section-title">History</div>
+
+    <table class="grid-2">
+        <tr>
+            <td>
+                <div class="field">
+                    <span class="field-label">Gravida / Parity</span>
+                    <div class="box">{{ $consultation->gravida_parity ?? '-' }}</div>
+                </div>
+            </td>
+            <td>
+                <div class="field">
+                    <span class="field-label">LMP</span>
+                    <div class="box">{{ $consultation->lmp ?? '-' }}</div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="field">
+                    <span class="field-label">Surgical History</span>
+                    <div class="box">{{ $consultation->surgical_history ?? '-' }}</div>
+                </div>
+            </td>
+            <td>
+                <div class="field">
+                    <span class="field-label">Medical / Drug History / Allergy</span>
+                    <div class="box">{{ $consultation->allergy ?? '-' }}</div>
+                </div>
+            </td>
+        </tr>
     </table>
 
-    <br><br>
+    <div class="field">
+        <span class="field-label">Presenting Complaint</span>
+        <div class="box">{{ $consultation->presenting_complaint ?? '-' }}</div>
+    </div>
+</div>
 
-    <table class="w-full">
+<div class="section">
+    <div class="section-title">General Examination</div>
+
+    <table class="vitals-table">
         <thead>
             <tr>
-                <th style="width: 50%;">Surgical History</th>
-                <th>Medical / Drug history/ Allergy</th>
+                <th>Weight</th>
+                <th>Height</th>
+                <th>BMI</th>
             </tr>
-            
-        </thead>
-        <tbody>
-            <tr>
-                <td style="min-height: 100px;">{{ $consultation->surgical_history ?? '-' }}</td>
-                <td style="min-height: 100px;">{{ $consultation->allergy ?? '-' }}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <br><br>
-
-        
-
-    <br><br>
-
-    <table class="w-full">
-        <thead>
-            <tr>
-                <th>Presenting Complaint</th>
-            </tr>
-            
-        </thead>
-        <tbody>
-            <tr>
-                <td style="min-height: 100px;">{{ $consultation->presenting_complaint ?? '-' }}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <br><br>
-
-    <!-- Examination -->
-
-    <h5>Examination</h5>
-
-    <br>
-
-    <table>
-        <tbody>
-            <tr>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Weight </span>
-                    {{ $consultation->weight ?? '-' }}
-                </td>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Height </span>
-                    {{ $consultation->height ?? '-' }}
-                </td>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">BMI </span>
-                    {{ $consultation->bmi ?? '-' }}
-                </td>
-            </tr>
-            <tr>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Blood Pressure </span>
-                    {{ $consultation->blood_pressure ?? '-' }}
-                </td>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Pulse </span>
-                    {{ $consultation->pulse ?? '-' }}
-                </td>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Blood Glucose </span>
-                    {{ $consultation->blood_glucose ?? '-' }}
-                </td>
-            </tr>
-            <tr>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Dental Care</span>
-                    {{ $consultation->dental_care ?? '-' }}
-                </td>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Breast</span>
-                    {{ $consultation->breast ?? '-' }}
-                </td>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Thyroid Examination</span>
-                    {{ $consultation->thyroid_examination ?? '-' }}
-                </td>
-            </tr>
-            <tr>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Cardiovascular System</span>
-                    {{ $consultation->cardiovascular_system ?? '-' }}
-                </td>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">Respiratory System</span>
-                    {{ $consultation->respiratory_system ?? '-' }}
-                </td>
-                <td style="width: 33%">
-                    <span style="font-size: x-small; font-weight: bold;">CNS</span>
-                    {{ $consultation->cns ?? '-' }}
-                </td>
-            </tr>
-        </tbody>
-    </table>
-
-    <br><br>
-
-    <!-- ----------- -->
-
-    <table class="w-full">
-        <thead>
-            <tr>
-                <th style="width: 50%;">Abdominal examination</th>
-                <th>Per Speculum / Vaginal examination</th>
-            </tr>
-            
         </thead>
         <tbody>
             <tr>
-                <td style="min-height: 100px;">{{ $consultation->abdominal_examination ?? '-' }}</td>
-                <td style="min-height: 100px;">{{ $consultation->vaginal_examination ?? '-' }}</td>
+                <td>{{ $consultation->weight ?? '-' }}</td>
+                <td>{{ $consultation->height ?? '-' }}</td>
+                <td>{{ $consultation->bmi ?? '-' }}</td>
             </tr>
         </tbody>
     </table>
 
-    <br><br>
-
-    <!-- Screening investigation -->
-    
-    <h5>Screening Investigation</h5>
-
-    <br>
-
-    <table>
-        <tbody>
-            <tr>
-                <td style="width: 50%">
-                    <span style="font-size: x-small; font-weight: bold;">Blood Group</span>
-                    {{ $consultation->blood_group ?? '-' }}
-                </td>
-                <td style="width: 50%">
-                    <span style="font-size: x-small; font-weight: bold;">Hb</span>
-                    {{ $consultation->hb ?? '-' }}
-                </td>
-            </tr>
-            <tr>
-                <td style="width: 50%">
-                    <span style="font-size: x-small; font-weight: bold;">VDRL/TPHA</span>
-                    {{ $consultation->vdrl ?? '-' }}
-                </td>
-                <td style="width: 50%">
-                    <span style="font-size: x-small; font-weight: bold;">HIV</span>
-                    {{ $consultation->hiv ?? '-' }}
-                </td>
-            </tr>
-            <tr>
-                <td style="width: 50%">
-                    <span style="font-size: x-small; font-weight: bold;">Hepatitis B/C</span>
-                    {{ $consultation->hepatitis ?? '-' }}
-                </td>
-                <td style="width: 50%">
-                    <span style="font-size: x-small; font-weight: bold;">Others</span>
-                    {{ $consultation->others ?? '-' }}
-                </td>
-            </tr>
-        </tbody>
-    </table>
-
-    <br><br>
-
-    <!-- ------ -->
-    <table class="w-full">
+    <table class="vitals-table" style="margin-top: 10px;">
         <thead>
             <tr>
-                <th style="width: 50%;">Ultrasound</th>
-                <th>Diagnosis</th>
+                <th>Blood Pressure</th>
+                <th>Pulse</th>
+                <th>Blood Glucose</th>
             </tr>
-            
         </thead>
         <tbody>
             <tr>
-                <td style="min-height: 100px;">{{ $consultation->ultrasound ?? '-' }}</td>
-                <td style="min-height: 100px;">{{ $consultation->diagnosis ?? '-' }}</td>
+                <td>{{ $consultation->blood_pressure ?? '-' }}</td>
+                <td>{{ $consultation->pulse ?? '-' }}</td>
+                <td>{{ $consultation->blood_glucose ?? '-' }}</td>
             </tr>
         </tbody>
     </table>
 
-    <br><br>
+    <table class="grid-3" style="margin-top: 10px;">
+        <tr>
+            <td>
+                <div class="field">
+                    <span class="field-label">Dental Care</span>
+                    <div class="box-sm">{{ $consultation->dental_care ?? '-' }}</div>
+                </div>
+            </td>
+            <td>
+                <div class="field">
+                    <span class="field-label">Breast</span>
+                    <div class="box-sm">{{ $consultation->breast ?? '-' }}</div>
+                </div>
+            </td>
+            <td>
+                <div class="field">
+                    <span class="field-label">Thyroid Examination</span>
+                    <div class="box-sm">{{ $consultation->thyroid_examination ?? '-' }}</div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="field">
+                    <span class="field-label">Cardiovascular System</span>
+                    <div class="box-sm">{{ $consultation->cardiovascular_system ?? '-' }}</div>
+                </div>
+            </td>
+            <td>
+                <div class="field">
+                    <span class="field-label">Respiratory System</span>
+                    <div class="box-sm">{{ $consultation->respiratory_system ?? '-' }}</div>
+                </div>
+            </td>
+            <td>
+                <div class="field">
+                    <span class="field-label">CNS</span>
+                    <div class="box-sm">{{ $consultation->cns ?? '-' }}</div>
+                </div>
+            </td>
+        </tr>
+    </table>
 
-    <table class="w-full">
+    <table class="grid-2" style="margin-top: 6px;">
+        <tr>
+            <td>
+                <div class="field">
+                    <span class="field-label">Abdominal Examination</span>
+                    <div class="box">{{ $consultation->abdominal_examination ?? '-' }}</div>
+                </div>
+            </td>
+            <td>
+                <div class="field">
+                    <span class="field-label">Per Speculum / Vaginal Examination</span>
+                    <div class="box">{{ $consultation->vaginal_examination ?? '-' }}</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="section">
+    <div class="section-title">Screening Investigation</div>
+
+    <table class="vitals-table">
         <thead>
             <tr>
-                <th>Treatment Plan</th>
+                <th>Blood Group</th>
+                <th>Hb</th>
             </tr>
-            
         </thead>
         <tbody>
             <tr>
-                <td style="min-height: 100px;">{{ $consultation->treatment_plan ?? '-' }}</td>
+                <td>{{ $consultation->blood_group ?? '-' }}</td>
+                <td>{{ $consultation->hb ?? '-' }}</td>
             </tr>
         </tbody>
     </table>
+
+    <table class="vitals-table" style="margin-top: 10px;">
+        <thead>
+            <tr>
+                <th>VDRL / TPHA</th>
+                <th>HIV</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ $consultation->vdrl ?? '-' }}</td>
+                <td>{{ $consultation->hiv ?? '-' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table class="vitals-table" style="margin-top: 10px;">
+        <thead>
+            <tr>
+                <th>Hepatitis B/C</th>
+                <th>Others</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ $consultation->hepatitis ?? '-' }}</td>
+                <td>{{ $consultation->others ?? '-' }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <div class="section-title">Clinical Summary</div>
+
+    <table class="grid-2">
+        <tr>
+            <td>
+                <div class="field">
+                    <span class="field-label">Ultrasound</span>
+                    <div class="box">{{ $consultation->ultrasound ?? '-' }}</div>
+                </div>
+            </td>
+            <td>
+                <div class="field">
+                    <span class="field-label">Diagnosis</span>
+                    <div class="box">{{ $consultation->diagnosis ?? '-' }}</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="field">
+        <span class="field-label">Treatment Plan</span>
+        <div class="box">{{ $consultation->treatment_plan ?? '-' }}</div>
+    </div>
+</div>
+
+<div class="footer">
+    This is a system generated document.
+</div>
 
 </body>
 </html>

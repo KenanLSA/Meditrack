@@ -1,83 +1,221 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Medical Certificate</title>
-        <style>
-            *, *:before, *:after {
-                box-sizing: border-box;
-                padding: 0;
-                margin: 0;
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Certificate</title>
 
-                font-family: "Noto Sans Syriac", sans-serif;
-            }
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: DejaVu Sans, Arial, sans-serif;
+        }
 
-            body {
-                padding: 1.8rem;
-                font-size: small;
-            }
+        body {
+            padding: 18px 24px;
+            font-size: 11px;
+            color: #222;
+            line-height: 1.35;
+        }
 
-            .user_data {
-                font-weight: bold;
-                text-decoration: underline dotted;
-            }
+        .header {
+            width: 100%;
+            margin-bottom: 8px;
+        }
 
-        </style>
-    </head>
-    <body>
-    <img src="/resources/js/assets/images/Purahoo_logo.png" style="width: 50%; height: auto;">
+        .logo {
+            width: 220px;
+            height: auto;
+        }
 
-    <br/>
-    <br/>
-    <br/>
+        .title {
+            text-align: center;
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
 
-    <h3 style="text-align: center">Medical Certificate</h3>
+        .title h1 {
+            font-size: 20px;
+            color: #1b5e7a;
+            letter-spacing: 1px;
+        }
 
-    <br/><br/>
+        .date {
+            text-align: center;
+            font-size: 11px;
+            margin-bottom: 14px;
+        }
 
-    <p>Date: <span class="user_data">{{ $medical_certificate->created_at->format('Y-m-d') }}</span></p>
+        .section {
+            margin-top: 14px;
+        }
 
-    <br/>
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #1b5e7a;
+            border-bottom: 1px solid #cfcfcf;
+            padding-bottom: 3px;
+            margin-bottom: 8px;
+        }
 
-    <p>
-        This is to certify that Mrs./Ms.
-        <span class="user_data">{{ $medical_certificate->appointment->patient->first_name }} {{ $medical_certificate->appointment->patient->last_name }}</span>
+        .details {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-        <br/>
+        .details td {
+            width: 50%;
+            padding: 4px 6px 6px 0;
+            vertical-align: top;
+        }
 
-        NIC: <span>{{ $medical_certificate->appointment->patient->nic ?? '-' }}</span>
+        .label {
+            font-weight: bold;
+            margin-bottom: 1px;
+        }
 
-        <br/>
+        .value {
+            margin-bottom: 6px;
+        }
 
-        Age: <span>{{ $medical_certificate->appointment->patient->age ?? '-' }}</span>
+        .statement {
+            margin-top: 4px;
+            text-align: justify;
+        }
 
-        <br/>
+        .box {
+            border: 1px solid #cfcfcf;
+            padding: 8px 10px;
+            background: #fafafa;
+            margin-top: 4px;
+        }
 
-        Address: <span>{{ $medical_certificate->appointment->patient->address ?? '-' }}</span>
+        .spacer-sm {
+            height: 8px;
+        }
 
-        <br/><br/>
+        .signature {
+            margin-top: 28px;
+            text-align: right;
+        }
 
-        was examined by me on <span class="user_data">{{ $medical_certificate->appointment->date }}</span> and was found to be suffering from
+        .signature-line {
+            width: 180px;
+            border-top: 1px solid #333;
+            display: inline-block;
+            text-align: center;
+            padding-top: 4px;
+            font-size: 10px;
+        }
 
-        <br/>
+        .footer {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
 
-        <p class="user_data">
-            {{ $medical_certificate->diagnosis }}
-        </p>
+@php
+    $patient = $medical_certificate->appointment->patient ?? null;
+@endphp
 
-        <br/><br/>
+<table class="header">
+    <tr>
+        <td style="text-align: left;">
+            <img src="/resources/js/assets/images/Purahoo_logo.png" class="logo" alt="Logo">
 
-        I therefore recommend <span class="user_data">{{ $medical_certificate->recommendations }}</span>.
-    </p>
+        </td>
+    </tr>
+</table>
 
-    <br/><br/>
+<div class="title">
+    <h1>MEDICAL CERTIFICATE</h1>
+</div>
 
-    This Certificate is issued on the request of the patient for <span style="font-weight: bold">official purposes</span>.
+<div class="date">
+    Date: {{ $medical_certificate->created_at ? $medical_certificate->created_at->format('d/m/Y') : '-' }}
+</div>
 
-    <br/><br/>
+<div class="section">
+    <div class="section-title">Patient Details</div>
 
+    <table class="details">
+        <tr>
+            <td>
+                <div class="label">Name</div>
+                <div class="value">
+                    {{ trim(($patient->first_name ?? '') . ' ' . ($patient->last_name ?? '')) ?: '-' }}
+                </div>
+            </td>
+            <td>
+                <div class="label">NIC</div>
+                <div class="value">{{ $patient->nic ?? '-' }}</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="label">Age</div>
+                <div class="value">{{ $patient->age ?? '-' }}</div>
+            </td>
+            <td>
+                <div class="label">Exam Date</div>
+                <div class="value">{{ $medical_certificate->appointment->date ?? '-' }}</div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <div class="label">Address</div>
+                <div class="value">{{ $patient->address ?? '-' }}</div>
+            </td>
+        </tr>
+    </table>
+</div>
 
-    </body>
+<div class="section">
+    <div class="section-title">Medical Statement</div>
+
+    <div class="statement">
+        This is to certify that
+        <strong>
+            {{ trim(($patient->first_name ?? '') . ' ' . ($patient->last_name ?? '')) ?: 'the patient' }}
+        </strong>
+        was examined on
+        <strong>{{ $medical_certificate->appointment->date ?? '-' }}</strong>.
+    </div>
+
+    <div class="spacer-sm"></div>
+
+    <div><strong>Diagnosis:</strong></div>
+    <div class="box">
+        {{ $medical_certificate->diagnosis ?? '-' }}
+    </div>
+
+    <div class="spacer-sm"></div>
+
+    <div><strong>Recommendation:</strong></div>
+    <div class="box">
+        {{ $medical_certificate->recommendations ?? '-' }}
+    </div>
+
+    <div class="spacer-sm"></div>
+
+    <div>
+        Issued upon patient request for official purposes.
+    </div>
+</div>
+
+<div class="signature">
+    <div class="signature-line">Authorized Signature</div>
+</div>
+
+<div class="footer">
+    This is a system generated document.
+</div>
+
+</body>
 </html>

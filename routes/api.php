@@ -105,6 +105,7 @@ Route::prefix('/v1/medical_certificates')
     ->group(function () {
         Route::get('/{appointment}', [MedicalCertificateController::class, 'index']);
         Route::post('/{appointment}/store', [MedicalCertificateController::class,'store']);
+        Route::put('/{medical_certificate}', [MedicalCertificateController::class, 'update']);
         Route::get('/{medical_certificate}/export', [ExportController::class, 'export_medical_certificate']);
     }
 );
