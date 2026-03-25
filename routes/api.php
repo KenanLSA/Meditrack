@@ -114,7 +114,8 @@ Route::prefix('/v1/medical_reports')
     ->controller(MedicalReportController::class)
     ->group(function () {
         Route::get('/{appointment}', 'index');
-        ROute::post('/{appointment}/store', 'store');
+        Route::post('/{appointment}/store', 'store');
+        Route::put('/{medical_report}', 'update');
     }
 );
 

@@ -2,8 +2,7 @@
     <div class="size-full overflow-y-auto bg-slate-50 p-6 md:p-8">
         <div class="mx-auto max-w-6xl space-y-6">
             <header
-                class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between"
-            >
+                class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between">
                 <div>
                     <p class="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500">
                         Clinical Document
@@ -16,160 +15,101 @@
                     </p>
                 </div>
 
-                <a
-                    v-if="report"
-                    :href="`/api/v1/medical_reports/${report.id}/export`"
-                    target="_blank"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-deep-sea px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 hover:shadow-md"
-                >
+                <button v-if="report && appointment.status !== 'Completed' && !edit" @click.prevent="handleOpenEdit"
+                    class=" ml-auto inline-flex *:text-gray-600 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-95 hover:shadow-md">
+                    <Pen :size="16" />
+                    <span>Edit</span>
+                </button>
+
+                <a v-if="report && !edit" :href="`/api/v1/medical_reports/${report.id}/export`" target="_blank"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-deep-sea px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 hover:shadow-md">
                     <PrinterIcon :size="16" />
                     <span>Print Report</span>
                 </a>
             </header>
 
-            <form
-                v-if="!report"
-                @submit.prevent="handleSubmit"
-                method="post"
-                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
+            <form v-if="!report || edit" @submit.prevent="handleSubmit" method="post"
+                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div class="grid gap-6 md:grid-cols-2">
                     <div class="md:col-span-2">
-                        <label
-                            for="consultation_for"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
+                        <label for="consultation_for" class="mb-2 block text-sm font-semibold text-slate-700">
                             Consultation For
                         </label>
-                        <textarea
-                            id="consultation_for"
-                            v-model="form.consultation_for"
+                        <textarea id="consultation_for" v-model="form.consultation_for"
                             placeholder="Enter consultation purpose"
-                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200"
-                        />
+                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200" />
                     </div>
 
                     <div>
-                        <label
-                            for="medical_history"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
+                        <label for="medical_history" class="mb-2 block text-sm font-semibold text-slate-700">
                             Medical History
                         </label>
-                        <textarea
-                            id="medical_history"
-                            v-model="form.medical_history"
+                        <textarea id="medical_history" v-model="form.medical_history"
                             placeholder="Enter medical history"
-                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200"
-                        />
+                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200" />
                     </div>
 
                     <div>
-                        <label
-                            for="examination"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
+                        <label for="examination" class="mb-2 block text-sm font-semibold text-slate-700">
                             Examination
                         </label>
-                        <textarea
-                            id="examination"
-                            v-model="form.examination"
-                            placeholder="Enter examination details"
-                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200"
-                        />
+                        <textarea id="examination" v-model="form.examination" placeholder="Enter examination details"
+                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200" />
                     </div>
 
                     <div>
-                        <label
-                            for="investigations"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
+                        <label for="investigations" class="mb-2 block text-sm font-semibold text-slate-700">
                             Investigations
                         </label>
-                        <textarea
-                            id="investigations"
-                            v-model="form.investigations"
-                            placeholder="Enter investigations"
-                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200"
-                        />
+                        <textarea id="investigations" v-model="form.investigations" placeholder="Enter investigations"
+                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200" />
                     </div>
 
                     <div>
-                        <label
-                            for="ultrasound"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
+                        <label for="ultrasound" class="mb-2 block text-sm font-semibold text-slate-700">
                             Ultrasound
                         </label>
-                        <textarea
-                            id="ultrasound"
-                            v-model="form.ultrasound"
-                            placeholder="Enter ultrasound details"
-                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200"
-                        />
+                        <textarea id="ultrasound" v-model="form.ultrasound" placeholder="Enter ultrasound details"
+                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200" />
                     </div>
 
                     <div>
-                        <label
-                            for="diagnosis"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
+                        <label for="diagnosis" class="mb-2 block text-sm font-semibold text-slate-700">
                             Diagnosis
                         </label>
-                        <textarea
-                            id="diagnosis"
-                            v-model="form.diagnosis"
-                            placeholder="Enter diagnosis"
-                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200"
-                        />
+                        <textarea id="diagnosis" v-model="form.diagnosis" placeholder="Enter diagnosis"
+                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200" />
                     </div>
 
                     <div>
-                        <label
-                            for="prescription"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
+                        <label for="prescription" class="mb-2 block text-sm font-semibold text-slate-700">
                             Prescription
                         </label>
-                        <textarea
-                            id="prescription"
-                            v-model="form.prescription"
-                            placeholder="Enter prescription"
-                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200"
-                        />
+                        <textarea id="prescription" v-model="form.prescription" placeholder="Enter prescription"
+                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200" />
                     </div>
 
                     <div>
-                        <label
-                            for="plan"
-                            class="mb-2 block text-sm font-semibold text-slate-700"
-                        >
+                        <label for="plan" class="mb-2 block text-sm font-semibold text-slate-700">
                             Plan
                         </label>
-                        <textarea
-                            id="plan"
-                            v-model="form.plan"
-                            placeholder="Enter treatment plan"
-                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200"
-                        />
+                        <textarea id="plan" v-model="form.plan" placeholder="Enter treatment plan"
+                            class="min-h-28 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-deep-sea focus:ring-4 focus:ring-slate-200" />
                     </div>
                 </div>
 
-                <footer class="mt-6 flex justify-end">
-                    <Button
-                        type="submit"
-                        size="sm"
-                        class="rounded-xl px-5 py-2 font-medium"
-                    >
+                <footer class="mt-6 flex justify-end gap-2">
+                    <Button @click.prevent="edit = false" variant="outline" type="button" size="sm"
+                        class="rounded-xl px-5 py-2 font-medium">
+                        Cancel
+                    </Button>
+                    <Button type="submit" size="sm" class="rounded-xl px-5 py-2 font-medium">
                         Save Report
                     </Button>
                 </footer>
             </form>
 
-            <div
-                v-else
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
+            <div v-else class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div class="border-b border-slate-200 bg-slate-50 px-6 py-5">
                     <h2 class="text-lg font-semibold text-slate-900">
                         Report Details
@@ -332,7 +272,7 @@ import Button from '@/components/ui/button/Button.vue';
 import { Appointment } from '@/types/appointments';
 import axios from 'axios';
 import { onMounted, reactive, ref } from 'vue';
-import { PrinterIcon } from 'lucide-vue-next';
+import { PrinterIcon, Pen } from 'lucide-vue-next';
 
 interface MedicalReport {
     id: number;
@@ -354,12 +294,28 @@ const props = defineProps<{
     appointment: Appointment;
 }>();
 
+const edit = ref<boolean>(false);
+
 type MedicalReportForm = Omit<
     MedicalReport,
     'id' | 'patient_name' | 'nic' | 'age' | 'date'
 >;
 
 const report = ref<MedicalReport | null>(null);
+
+const handleOpenEdit = () => {
+    if (!report.value) return;
+
+    edit.value = true;
+    form.consultation_for = report.value.consultation_for
+    form.medical_history = report.value.medical_history
+    form.examination = report.value.examination
+    form.investigations = report.value.investigations
+    form.ultrasound = report.value.ultrasound
+    form.diagnosis = report.value.diagnosis
+    form.prescription = report.value.prescription
+    form.plan = report.value.plan
+}
 
 const form = reactive<MedicalReportForm>({
     consultation_for: '',
@@ -373,10 +329,16 @@ const form = reactive<MedicalReportForm>({
 });
 
 const handleSubmit = async () => {
-    await axios.post(
-        `/api/v1/medical_reports/${props.appointment.id}/store`,
-        form,
-    );
+    if (edit.value && report.value) {
+        await axios.put(`/api/v1/medical_reports/${report.value.id}`, form)
+        edit.value = false
+    } else {
+        await axios.post(
+            `/api/v1/medical_reports/${props.appointment.id}/store`,
+            form,
+        );
+    }
+
     loadReport();
 };
 

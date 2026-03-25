@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\MedicalReportRequest;
 use App\Models\Appointment;
 use App\Models\MedicalReport;
 use Illuminate\Http\Request;
@@ -32,12 +33,21 @@ class MedicalReportController extends Controller
         return response()->json($payload);
     }
 
-    public function store(Request $request, Appointment $appointment)
+    public function store(MedicalReportRequest $request, Appointment $appointment)
     {
-        $data = ['appointment_id' => $appointment->id, ...$request->only('consultation_for', 'medical_history', 'examination', 'investigations', 'ultrasound', 'diagnosis', 'prescription', 'plan')];
+        $data = $request->validated();
+        $data['appointment_id'] = $appointment->id;
 
         $mr = MedicalReport::create($data);
 
         return response()->json($mr, 201);
+    }
+
+    public function update(MedicalReportRequest $request, MedicalReport $medical_report)
+    {
+        $data = $request->validated();
+        $medical_report->update($data);
+
+        return response()->noContent();
     }
 }
