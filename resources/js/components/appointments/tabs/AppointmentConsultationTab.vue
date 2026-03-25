@@ -31,7 +31,7 @@
                 v-if="!consultation"
                 class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-                <ConsultationCreationForm :appointment_id="appointment.id" />
+                <ConsultationCreationForm :appointment_id="appointment.id" @refresh="loadConsultation" />
             </div>
 
             <div
@@ -43,161 +43,176 @@
                         Consultation Details
                     </h2>
                     <p class="mt-1 text-sm text-slate-500">
-                        Comprehensive consultation summary and examination findings.
+                        Structured consultation summary and examination findings.
                     </p>
                 </div>
 
-                <div class="grid gap-6 p-6">
-                    <!-- Quick Summary -->
-                    <section class="grid gap-4 md:grid-cols-2">
-                        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                                Gravida / Parity
-                            </p>
-                            <p class="mt-2 text-base font-semibold text-slate-900">
-                                {{ consultation.gravida_parity ?? '-' }}
-                            </p>
-                        </div>
-
-                        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                                LMP
-                            </p>
-                            <p class="mt-2 text-base font-semibold text-slate-900">
-                                {{ consultation.lmp ?? '-' }}
-                            </p>
-                        </div>
-                    </section>
-
-                    <!-- Medical / Surgical -->
-                    <section class="grid gap-6 md:grid-cols-2">
-                        <div class="rounded-2xl border border-slate-200">
-                            <div class="border-b border-slate-200 px-5 py-4">
-                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
-                                    Surgical History / Previous Obstetric History
-                                </h3>
-                            </div>
-                            <div class="px-5 py-4">
-                                <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
-                                    {{ consultation.surgical_history ?? '-' }}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="rounded-2xl border border-slate-200">
-                            <div class="border-b border-slate-200 px-5 py-4">
-                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
-                                    Medical / Drug History / Allergy
-                                </h3>
-                            </div>
-                            <div class="px-5 py-4">
-                                <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
-                                    {{ consultation.allergy ?? '-' }}
-                                </p>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Menstrual / Gynae / Family -->
-                    <section class="grid gap-6 lg:grid-cols-2">
-                        <div class="rounded-2xl border border-slate-200">
-                            <div class="border-b border-slate-200 px-5 py-4">
-                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
-                                    Menstrual History
-                                </h3>
-                            </div>
-
-                            <div class="grid gap-4 p-5 sm:grid-cols-2">
-                                <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Menarche</p>
-                                    <p class="mt-1 text-sm text-slate-800">{{ consultation.menarche ?? '-' }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cycle</p>
-                                    <p class="mt-1 text-sm text-slate-800">{{ consultation.cycle ?? '-' }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cycle Length</p>
-                                    <p class="mt-1 text-sm text-slate-800">{{ consultation.cycle_length ?? '-' }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Duration</p>
-                                    <p class="mt-1 text-sm text-slate-800">{{ consultation.duration ?? '-' }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Flow</p>
-                                    <p class="mt-1 text-sm text-slate-800">{{ consultation.flow ?? '-' }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Dysmenorrhea</p>
-                                    <p class="mt-1 text-sm text-slate-800">{{ consultation.dysmenorrhea ?? '-' }}</p>
-                                </div>
-                                <div class="sm:col-span-2">
-                                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Menopause</p>
-                                    <p class="mt-1 text-sm text-slate-800">{{ consultation.menopause ?? '-' }}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="space-y-6">
-                            <div class="rounded-2xl border border-slate-200">
-                                <div class="border-b border-slate-200 px-5 py-4">
-                                    <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
-                                        Gynaecology History
-                                    </h3>
-                                </div>
-                                <div class="grid gap-4 p-5">
-                                    <div>
-                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Contraception</p>
-                                        <p class="mt-1 text-sm text-slate-800">{{ consultation.contraception ?? '-' }}</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Pap Smear</p>
-                                        <p class="mt-1 text-sm text-slate-800">{{ consultation.pap_smear ?? '-' }}</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="rounded-2xl border border-slate-200">
-                                <div class="border-b border-slate-200 px-5 py-4">
-                                    <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
-                                        Family History
-                                    </h3>
-                                </div>
-                                <div class="grid gap-4 p-5 sm:grid-cols-3">
-                                    <div>
-                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Fibroid</p>
-                                        <p class="mt-1 text-sm text-slate-800">{{ consultation.fm_fibroid ?? '-' }}</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Malignancy</p>
-                                        <p class="mt-1 text-sm text-slate-800">{{ consultation.fm_malignancy ?? '-' }}</p>
-                                    </div>
-                                    <div>
-                                        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Menopause</p>
-                                        <p class="mt-1 text-sm text-slate-800">{{ consultation.fm_menopause ?? '-' }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Presenting Complaint -->
+                <div class="grid gap-6 p-6 xl:grid-cols-2">
+                    <!-- Consultation -->
                     <section class="rounded-2xl border border-slate-200">
                         <div class="border-b border-slate-200 px-5 py-4">
                             <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
-                                Presenting Complaint
+                                Consultation
                             </h3>
                         </div>
-                        <div class="px-5 py-4">
-                            <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
-                                {{ consultation.presenting_complaint ?? '-' }}
-                            </p>
+
+                        <div class="grid gap-4 p-5 sm:grid-cols-2">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Gravida / Parity
+                                </p>
+                                <p class="mt-1 text-sm text-slate-800">
+                                    {{ consultation.gravida_parity ?? '-' }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    LMP
+                                </p>
+                                <p class="mt-1 text-sm text-slate-800">
+                                    {{ consultation.lmp ?? '-' }}
+                                </p>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Surgical History / Previous Obstetric History
+                                </p>
+                                <p class="mt-1 whitespace-pre-line text-sm leading-7 text-slate-800">
+                                    {{ consultation.surgical_history ?? '-' }}
+                                </p>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Medical / Drug History / Allergy
+                                </p>
+                                <p class="mt-1 whitespace-pre-line text-sm leading-7 text-slate-800">
+                                    {{ consultation.allergy ?? '-' }}
+                                </p>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Presenting Complaint
+                                </p>
+                                <p class="mt-1 whitespace-pre-line text-sm leading-7 text-slate-800">
+                                    {{ consultation.presenting_complaint ?? '-' }}
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Menstrual History -->
+                    <section class="rounded-2xl border border-slate-200">
+                        <div class="border-b border-slate-200 px-5 py-4">
+                            <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                                Menstrual History
+                            </h3>
+                        </div>
+
+                        <div class="grid gap-4 p-5 sm:grid-cols-2">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Menarche</p>
+                                <p class="mt-1 text-sm text-slate-800">{{ consultation.menarche ?? '-' }}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cycle</p>
+                                <p class="mt-1 text-sm text-slate-800">{{ consultation.cycle ?? '-' }}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cycle Length</p>
+                                <p class="mt-1 text-sm text-slate-800">{{ consultation.cycle_length ?? '-' }}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Duration</p>
+                                <p class="mt-1 text-sm text-slate-800">{{ consultation.duration ?? '-' }}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Flow</p>
+                                <p class="mt-1 text-sm text-slate-800">{{ consultation.flow ?? '-' }}</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Dysmenorrhea</p>
+                                <p class="mt-1 text-sm text-slate-800">{{ consultation.dysmenorrhea ?? '-' }}</p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Menopause</p>
+                                <p class="mt-1 text-sm text-slate-800">{{ consultation.menopause ?? '-' }}</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Gynaecology History -->
+                    <section class="rounded-2xl border border-slate-200">
+                        <div class="border-b border-slate-200 px-5 py-4">
+                            <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                                Gynaecology History
+                            </h3>
+                        </div>
+
+                        <div class="grid gap-4 p-5">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Contraception
+                                </p>
+                                <p class="mt-1 text-sm text-slate-800">
+                                    {{ consultation.contraception ?? '-' }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Pap Smear
+                                </p>
+                                <p class="mt-1 text-sm text-slate-800">
+                                    {{ consultation.pap_smear ?? '-' }}
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Family History -->
+                    <section class="rounded-2xl border border-slate-200">
+                        <div class="border-b border-slate-200 px-5 py-4">
+                            <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                                Family History
+                            </h3>
+                        </div>
+
+                        <div class="grid gap-4 p-5 sm:grid-cols-3">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Fibroid
+                                </p>
+                                <p class="mt-1 text-sm text-slate-800">
+                                    {{ consultation.fm_fibroid ?? '-' }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Malignancy
+                                </p>
+                                <p class="mt-1 text-sm text-slate-800">
+                                    {{ consultation.fm_malignancy ?? '-' }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Menopause
+                                </p>
+                                <p class="mt-1 text-sm text-slate-800">
+                                    {{ consultation.fm_menopause ?? '-' }}
+                                </p>
+                            </div>
                         </div>
                     </section>
 
                     <!-- Examination -->
-                    <section class="rounded-2xl border border-slate-200">
+                    <section class="rounded-2xl border border-slate-200 xl:col-span-2">
                         <div class="border-b border-slate-200 px-5 py-4">
                             <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
                                 Examination
@@ -213,40 +228,29 @@
                                     {{ item.value ?? '-' }}
                                 </p>
                             </div>
-                        </div>
-                    </section>
 
-                    <!-- Abdominal / Vaginal -->
-                    <section class="grid gap-6 md:grid-cols-2">
-                        <div class="rounded-2xl border border-slate-200">
-                            <div class="border-b border-slate-200 px-5 py-4">
-                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                            <div class="rounded-xl bg-slate-50 p-4 sm:col-span-2 xl:col-span-3">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                     Abdominal Examination
-                                </h3>
-                            </div>
-                            <div class="px-5 py-4">
-                                <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
+                                </p>
+                                <p class="mt-2 whitespace-pre-line text-sm leading-7 text-slate-800">
                                     {{ consultation.abdominal_examination ?? '-' }}
                                 </p>
                             </div>
-                        </div>
 
-                        <div class="rounded-2xl border border-slate-200">
-                            <div class="border-b border-slate-200 px-5 py-4">
-                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                            <div class="rounded-xl bg-slate-50 p-4 sm:col-span-2 xl:col-span-3">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                     Per Speculum / Vaginal Examination
-                                </h3>
-                            </div>
-                            <div class="px-5 py-4">
-                                <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
+                                </p>
+                                <p class="mt-2 whitespace-pre-line text-sm leading-7 text-slate-800">
                                     {{ consultation.vaginal_examination ?? '-' }}
                                 </p>
                             </div>
                         </div>
                     </section>
 
-                    <!-- Screening Investigations -->
-                    <section class="rounded-2xl border border-slate-200">
+                    <!-- Screening Investigation -->
+                    <section class="rounded-2xl border border-slate-200 xl:col-span-2">
                         <div class="border-b border-slate-200 px-5 py-4">
                             <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
                                 Screening Investigation
@@ -254,7 +258,11 @@
                         </div>
 
                         <div class="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-3">
-                            <div v-for="item in screeningFields" :key="item.label" class="rounded-xl bg-slate-50 p-4">
+                            <div
+                                v-for="item in screeningFields"
+                                :key="item.label"
+                                class="rounded-xl bg-slate-50 p-4"
+                            >
                                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                     {{ item.label }}
                                 </p>
@@ -265,46 +273,41 @@
                         </div>
                     </section>
 
-                    <!-- Ultrasound / Diagnosis -->
-                    <section class="grid gap-6 md:grid-cols-2">
-                        <div class="rounded-2xl border border-slate-200">
-                            <div class="border-b border-slate-200 px-5 py-4">
-                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                    <!-- Clinical Impression / Plan -->
+                    <section class="rounded-2xl border border-slate-200 xl:col-span-2">
+                        <div class="border-b border-slate-200 px-5 py-4">
+                            <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                                Clinical Impression / Plan
+                            </h3>
+                        </div>
+
+                        <div class="grid gap-4 p-5 md:grid-cols-2">
+                            <div class="rounded-xl bg-slate-50 p-4">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                     Ultrasound
-                                </h3>
-                            </div>
-                            <div class="px-5 py-4">
-                                <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
+                                </p>
+                                <p class="mt-2 whitespace-pre-line text-sm leading-7 text-slate-800">
                                     {{ consultation.ultrasound ?? '-' }}
                                 </p>
                             </div>
-                        </div>
 
-                        <div class="rounded-2xl border border-slate-200">
-                            <div class="border-b border-slate-200 px-5 py-4">
-                                <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
+                            <div class="rounded-xl bg-slate-50 p-4">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                     Diagnosis
-                                </h3>
-                            </div>
-                            <div class="px-5 py-4">
-                                <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
+                                </p>
+                                <p class="mt-2 whitespace-pre-line text-sm leading-7 text-slate-800">
                                     {{ consultation.diagnosis ?? '-' }}
                                 </p>
                             </div>
-                        </div>
-                    </section>
 
-                    <!-- Treatment Plan -->
-                    <section class="rounded-2xl border border-slate-200">
-                        <div class="border-b border-slate-200 px-5 py-4">
-                            <h3 class="text-sm font-semibold uppercase tracking-wide text-slate-700">
-                                Treatment Plan
-                            </h3>
-                        </div>
-                        <div class="px-5 py-4">
-                            <p class="whitespace-pre-line text-sm leading-7 text-slate-700">
-                                {{ consultation.treatment_plan ?? '-' }}
-                            </p>
+                            <div class="rounded-xl bg-slate-50 p-4 md:col-span-2">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    Treatment Plan
+                                </p>
+                                <p class="mt-2 whitespace-pre-line text-sm leading-7 text-slate-800">
+                                    {{ consultation.treatment_plan ?? '-' }}
+                                </p>
+                            </div>
                         </div>
                     </section>
                 </div>
