@@ -38,7 +38,8 @@
             </ul>
         </div>
 
-        <footer class="flex justify-end">
+        <footer class="flex justify-end gap-2">
+            <Button @click.prevent="$emit('cancel')" variant="outline" type="button">Cancel</Button>
             <Button type="submit">Save</Button>
         </footer>
     </form>
@@ -48,15 +49,18 @@
 import Button from '@/components/ui/button/Button.vue';
 import { MedicalTest } from '@/pages/master_data/medical_tests/MedicalTests.vue';
 import axios from 'axios';
-import { onMounted, reactive, ref } from 'vue';
+import { inject, onMounted, reactive, Ref, ref } from 'vue';
 
+
+const prescription = inject<Ref>('CurrentPrescription');
 
 const props = defineProps<{
     id: number
     consultation_type: string
+    edit: boolean
 }>()
 
-const emits = defineEmits(['saved'])
+const emits = defineEmits(['saved', 'cancel'])
 
 interface Medicine {
     name: string;
@@ -94,12 +98,22 @@ const form = reactive<PrescriptionForm>(initialForm())
 const medical_tests = ref<MedicalTest[]>([])
 
 const handleCreate = async () => {
-    await axios.post(`/api/v1/prescriptions/store`, form, {
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    });
+    if (props.edit) {
+        await axios.put(`/api/v1/prescriptions/${prescription?.value.id}`, form, {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+    } else {
+        await axios.post(`/api/v1/prescriptions/store`, form, {
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+    }
+
     emits('saved');
+    emits('cancel');
 }
 
 onMounted(async () => {
@@ -108,5 +122,16 @@ onMounted(async () => {
             filter_by: props.consultation_type
         }
     })).data;
+
+    if (props.edit) {
+        if (!prescription?.value) return;
+
+        form.diagnosis = prescription.value.diagnosis
+        form.appointment_id = prescription.value.appointment_id
+        form.doctor_notes = prescription.value.doctor_notes
+        form.medicines = prescription.value.medicines
+        console.log(prescription.value.tests)
+        form.medical_tests = prescription.value.tests.map((m: any) => m.id)
+    }
 });
 </script>

@@ -117,13 +117,13 @@ watch(
                 <table class="min-w-full text-sm">
                     <thead class="bg-slate-50">
                         <tr class="border-b border-slate-200">
-                            <th class="w-50 px-6 py-4 text-left font-semibold text-slate-700">
+                            <th class="w-30 px-6 py-4 text-left font-semibold text-slate-700">
                                 Reference
                             </th>
                             <th class="px-6 py-4 text-left font-semibold text-slate-700">
                                 Patient
                             </th>
-                            <th class="px-6 py-4 text-left font-semibold text-slate-700">
+                            <th class="py-4 text-left font-semibold text-slate-700">
                                 Date
                             </th>
                             <th class="px-6 py-4 text-left font-semibold text-slate-700">
@@ -138,13 +138,13 @@ watch(
                             <th class="px-6 py-4 text-left font-semibold text-slate-700">
                                 Location
                             </th>
-                            <th class="px-6 py-4 text-left font-semibold text-slate-700">
+                            <th class="w-25 py-4 text-left font-semibold text-slate-700">
                                 Status
                             </th>
                             <th class="px-6 py-4 text-left font-semibold text-slate-700">
                                 Invoiced
                             </th>
-                            <th class="px-6 py-4 text-right font-semibold text-slate-700">
+                            <th class="py-4 text-left font-semibold text-slate-700">
                                 Actions
                             </th>
                         </tr>
@@ -163,7 +163,7 @@ watch(
                                 {{ apt.patient_name }}
                             </td>
 
-                            <td class="px-6 py-4 text-slate-700">
+                            <td class=" py-4 text-slate-700">
                                 {{ apt.date }}
                             </td>
 
@@ -183,7 +183,7 @@ watch(
                                 {{ apt.location }}
                             </td>
 
-                            <td class="px-6 py-4">
+                            <td class="py-4">
                                 <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium"
                                     :class="statusClass(apt.status)">
                                     {{ apt.status }}

@@ -2,8 +2,7 @@
     <div class="size-full overflow-y-auto bg-slate-50 p-6 md:p-8">
         <div class="mx-auto max-w-6xl space-y-6">
             <header
-                class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between"
-            >
+                class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between">
                 <div>
                     <p class="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500">
                         Clinical Document
@@ -16,32 +15,27 @@
                     </p>
                 </div>
 
-                <a
-                    v-if="prescription"
-                    :href="`/api/v1/prescriptions/${prescription.id}/export`"
+                <button v-if="prescription && appointment.status !== 'Completed' && !edit"
+                    @click.prevent="handleOpenEdit"
+                    class=" ml-auto inline-flex *:text-gray-600 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-95 hover:shadow-md">
+                    <Pen :size="16" />
+                    <span>Edit</span>
+                </button>
+
+                <a v-if="prescription && !edit" :href="`/api/v1/prescriptions/${prescription.id}/export`"
                     target="_blank"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-deep-sea px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 hover:shadow-md"
-                >
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-deep-sea px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 hover:shadow-md">
                     <PrinterIcon :size="16" />
-                    <span>Print Prescription</span>
+                    <span>Print</span>
                 </a>
             </header>
 
-            <div
-                v-if="!prescription"
-                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-                <PrescriptionCreationForm
-                    :id="appointment.id"
-                    :consultation_type="appointment.consultation_type"
-                    @saved="loadPrescription"
-                />
+            <div v-if="!prescription || edit" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <PrescriptionCreationForm :id="appointment.id" :consultation_type="appointment.consultation_type"
+                    @saved="loadPrescription" :edit="edit" @cancel="edit = false" />
             </div>
 
-            <div
-                v-else
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
+            <div v-else class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div class="border-b border-slate-200 bg-slate-50 px-6 py-5">
                     <h2 class="text-lg font-semibold text-slate-900">
                         Prescription Details
@@ -85,11 +79,8 @@
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-200">
-                                    <tr
-                                        v-for="(med, idx) in prescription.medicines"
-                                        :key="`${med.name}-${idx}`"
-                                        class="[&_td]:px-5 [&_td]:py-4 [&_td]:text-slate-700"
-                                    >
+                                    <tr v-for="(med, idx) in prescription.medicines" :key="`${med.name}-${idx}`"
+                                        class="[&_td]:px-5 [&_td]:py-4 [&_td]:text-slate-700">
                                         <td class="font-medium text-slate-900">
                                             {{ med.name || '-' }}
                                         </td>
@@ -128,15 +119,9 @@
                                 </h3>
                             </div>
                             <div class="px-5 py-4">
-                                <div
-                                    v-if="prescription.tests?.length"
-                                    class="flex flex-wrap gap-2"
-                                >
-                                    <span
-                                        v-for="t in prescription.tests"
-                                        :key="t.id"
-                                        class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700"
-                                    >
+                                <div v-if="prescription.tests?.length" class="flex flex-wrap gap-2">
+                                    <span v-for="t in prescription.tests" :key="t.id"
+                                        class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sm font-medium text-sky-700">
                                         {{ t.name }}
                                     </span>
                                 </div>
@@ -155,8 +140,8 @@
 
 <script setup lang="ts">
 import axios from 'axios';
-import { PrinterIcon } from 'lucide-vue-next';
-import { inject, onMounted, ref } from 'vue';
+import { PrinterIcon, Pen } from 'lucide-vue-next';
+import { inject, onMounted, provide, ref } from 'vue';
 
 import type { Appointment } from '@/types/appointments';
 import PrescriptionCreationForm from '../prescription/PrescriptionCreationForm.vue';
@@ -170,6 +155,7 @@ const emits = defineEmits(['generated']);
 const refreshScheduler = inject<() => Promise<void>>('RefreshAppointmentTable');
 
 const prescription = ref();
+provide('CurrentPrescription', prescription)
 
 const loadPrescription = async () => {
     prescription.value = (
@@ -182,4 +168,11 @@ const loadPrescription = async () => {
 };
 
 onMounted(loadPrescription);
+
+const edit = ref<boolean>(false);
+
+const handleOpenEdit = () => {
+    edit.value = true;
+}
+
 </script>

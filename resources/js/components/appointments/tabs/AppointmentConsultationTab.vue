@@ -2,8 +2,7 @@
     <div class="size-full overflow-y-auto bg-slate-50 p-6 md:p-8">
         <div class="mx-auto max-w-7xl space-y-6">
             <header
-                class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between"
-            >
+                class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between">
                 <div>
                     <p class="mb-1 text-sm font-medium uppercase tracking-wide text-slate-500">
                         Clinical Document
@@ -16,28 +15,27 @@
                     </p>
                 </div>
 
-                <a
-                    v-if="consultation"
-                    :href="`/api/v1/consultations/${consultation.id}/export`"
+                <button v-if="consultation && appointment.status !== 'Completed' && !edit"
+                    @click.prevent="handleOpenEdit"
+                    class=" ml-auto inline-flex *:text-gray-600 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-95 hover:shadow-md">
+                    <Pen :size="16" />
+                    <span>Edit</span>
+                </button>
+
+                <a v-if="consultation && !edit" :href="`/api/v1/consultations/${consultation.id}/export`"
                     target="_blank"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-deep-sea px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 hover:shadow-md"
-                >
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-deep-sea px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:opacity-95 hover:shadow-md">
                     <PrinterIcon :size="16" />
                     <span>Print Consultation</span>
                 </a>
             </header>
 
-            <div
-                v-if="!consultation"
-                class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-                <ConsultationCreationForm :appointment_id="appointment.id" @refresh="loadConsultation" />
+            <div v-if="!consultation || edit" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <ConsultationCreationForm :appointment_id="appointment.id" :edit="edit" @refresh="loadConsultation"
+                    @cancel="edit = false" />
             </div>
 
-            <div
-                v-else
-                class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
+            <div v-else class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div class="border-b border-slate-200 bg-slate-50 px-6 py-5">
                     <h2 class="text-lg font-semibold text-slate-900">
                         Consultation Details
@@ -258,11 +256,7 @@
                         </div>
 
                         <div class="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-3">
-                            <div
-                                v-for="item in screeningFields"
-                                :key="item.label"
-                                class="rounded-xl bg-slate-50 p-4"
-                            >
+                            <div v-for="item in screeningFields" :key="item.label" class="rounded-xl bg-slate-50 p-4">
                                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
                                     {{ item.label }}
                                 </p>
@@ -320,15 +314,23 @@
 import type { Appointment } from '@/types/appointments';
 import ConsultationCreationForm from '../consultation/ConsultationCreationForm.vue';
 import type { Consultation } from '@/types/consultation';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, provide, ref } from 'vue';
 import axios from 'axios';
-import { PrinterIcon } from 'lucide-vue-next';
+import { PrinterIcon, Pen } from 'lucide-vue-next';
 
 const props = defineProps<{
     appointment: Appointment;
 }>();
 
 const consultation = ref<Consultation>();
+
+provide('CurrentConsultation', consultation);
+
+const edit = ref<boolean>(false);
+
+const handleOpenEdit = () => {
+    edit.value = true;
+}
 
 const loadConsultation = async () => {
     consultation.value = (

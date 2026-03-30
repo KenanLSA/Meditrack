@@ -20,7 +20,11 @@
                 class="resize-none rounded-sm border border-gray-400 p-4" />
         </div>
 
-        <Button size="sm" type="submit" class="justify-self-end">Create</Button>
+        <div class="w-full flex flex-row! items-center justify-end gap-2">
+            <Button size="sm" variant="outline" type="button" @click.prevent="$emit('cancel')">Cancel</Button>
+            <Button size="sm" type="submit">Create</Button>
+        </div>
+
     </form>
 </template>
 
@@ -28,14 +32,17 @@
 import { Button } from '@/components/ui/button';
 import { MedicalTest } from '@/pages/master_data/medical_tests/MedicalTests.vue';
 import axios from 'axios';
-import { inject, onMounted, ref } from 'vue';
+import { inject, onMounted, Ref, ref } from 'vue';
 
 const props = defineProps<{
     appointment_id: number;
     consultation_type: string;
+    edit: boolean
 }>();
 
-const emit = defineEmits(['success']);
+const emit = defineEmits(['success', 'cancel']);
+
+const invoice = inject<Ref>('CurrentInvoice');
 
 const refreshScheduler = inject<() => Promise<void>>('RefreshAppointmentTable')
 
@@ -51,8 +58,13 @@ const initialInvoiceForm = () => ({
 });
 
 const handleInvoiceCreation = async () => {
-    await axios.post('/api/v1/invoices', form.value);
-    refreshScheduler()
+    if (props.edit && invoice) {
+        await axios.put(`/api/v1/invoices/${invoice.value.id}`, form.value)
+        emit('cancel')
+    } else {
+        await axios.post('/api/v1/invoices', form.value);
+        refreshScheduler()
+    }
     emit('success');
 };
 
@@ -67,5 +79,10 @@ onMounted(async () => {
             },
         })
     ).data;
+
+    if (props.edit && invoice) {
+        form.value = invoice.value
+        form.value.medical_tests = invoice.value.tests.map((t: { id: number; }) => t.id)
+    }
 });
 </script>
