@@ -18,54 +18,43 @@
         <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div class="overflow-auto p-4">
                 <div
-                    class="relative m-auto grid min-w-full auto-cols-[minmax(160px,1fr)] grid-flow-col grid-cols-[110px] grid-rows-[repeat(22,56px)] gap-2 bg-slate-50 p-2 rounded-xl"
-                >
+                    class="relative m-auto grid min-w-full auto-cols-[minmax(160px,1fr)] grid-flow-col grid-cols-[110px] grid-rows-[repeat(22,56px)] gap-2 bg-slate-50 p-2 rounded-xl">
                     <!-- Top-left -->
                     <div class="col-start-1 row-start-1 rounded-xl border bg-white"></div>
 
                     <!-- Location headers -->
-                    <div
-                        v-for="(location, idx) in locations"
-                        :key="location.id"
+                    <div v-for="(location, idx) in locations" :key="location.id"
                         class="row-start-1 flex items-center rounded-xl bg-deep-sea px-4 text-sm font-semibold text-white"
-                        :style="{ gridColumnStart: idx + 2 }"
-                    >
+                        :style="{ gridColumnStart: idx + 2 }">
                         {{ location.name }}
                     </div>
 
                     <!-- Time column -->
-                    <div
-                        v-for="(time, idx) in times"
-                        :key="time"
+                    <div v-for="(time, idx) in times" :key="time"
                         class="col-start-1 rounded-xl border bg-white px-3 py-2 text-sm"
-                        :style="{ gridRowStart: idx + 2 }"
-                    >
+                        :style="{ gridRowStart: idx + 2 }">
                         {{ time }}
                     </div>
 
                     <!-- Cells -->
                     <template v-for="(c, idx) in cells" :key="idx">
-                        <div
-                            v-for="(a, cnt) in c.appointments"
-                            :key="`${idx}-${cnt}`"
-                            class="flex items-center rounded-xl border px-3 py-2 text-xs font-semibold"
+                        <div v-for="(a, cnt) in c.appointments" :key="`${idx}-${cnt}`"
+                            class="flex items-center rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer"
                             :class="[
                                 a.appointment
                                     ? statusStyle.get(a.appointment.status)
-                                    : (isTimePassed(times[cnt]) && isToday()) || isDatePassed()
-                                      ? 'cursor-not-allowed bg-slate-200 text-slate-500'
-                                      : 'cursor-pointer bg-white hover:bg-slate-100 text-slate-600',
-                            ]"
-                            :style="{ gridColumnStart: idx + 2, gridRowStart: cnt + 2 }"
+                                    : (isTimePassed(times[Number(cnt)]) && isToday()) || isDatePassed()
+                                        ? 'cursor-not-allowed! bg-slate-200 text-slate-500'
+                                        : 'cursor-pointer bg-white hover:bg-slate-100 text-slate-600',
+                            ]" :style="{ gridColumnStart: idx + 2, gridRowStart: Number(cnt) + 2 }"
                             @contextmenu.prevent="
                                 handle_right_click(
                                     $event,
-                                    times[cnt],
+                                    times[Number(cnt)],
                                     locations[idx].id,
                                     a.appointment,
                                 )
-                            "
-                        >
+                                ">
                             <span v-if="a.appointment">
                                 {{ a.appointment.patient_name }}
                             </span>
@@ -73,7 +62,7 @@
                             <!-- 👇 THIS IS THE MAIN CHANGE -->
                             <span v-else>
                                 {{
-                                    ((isTimePassed(times[cnt]) && isToday()) || isDatePassed())
+                                    ((isTimePassed(times[Number(cnt)]) && isToday()) || isDatePassed())
                                         ? 'Not Available'
                                         : 'Available'
                                 }}
@@ -86,26 +75,28 @@
     </div>
 
     <!-- Modals -->
-    <AppointmentDetailView
-        v-if="aptToDetail"
-        :open="detail"
-        :appointment="aptToDetail"
-        @close="detail = false"
-    />
+    <AppointmentDetailView v-if="aptToDetail" :open="detail" :appointment="aptToDetail" @close="detail = false" />
 
-    <AppointmentCreationForm
-        :create="create"
-        @cancel="handleCloseCreate"
-        :form="creationForm"
-    />
+    <AppointmentCreationForm :create="create" @cancel="handleCloseCreate" :form="creationForm" />
 
     <!-- Context Menu -->
-    <ul
-        v-if="visible"
-        ref="contextMenuRef"
+    <ul v-if="visible" ref="contextMenuRef"
         class="absolute z-50 w-52 space-y-1 rounded-xl border bg-white p-2 shadow-xl"
-        :style="{ top: y + 'px', left: x + 'px' }"
-    >
+        :style="{ top: y + 'px', left: x + 'px' }">
+        <li class="p-2 hover:bg-gray-100 rounded-md cursor-pointer" @click="showStatusDropdown = true">
+            <span>Set Status</span>
+            <ChevronRight class="h-4" />
+        </li>
+        <ul v-if="showStatusDropdown"
+            class="absolute top-0 left-51 w-50 rounded-sm p-2 cursor-pointer bg-white shadow-xl shadow-gray-200 *:py-2 *:pl-2">
+            <li v-for="(s, idx) in statusList" class="not-disabled:hover:bg-gray-100 rounded-md" :key="s + '-' + idx"
+                @click="updateStatus(s)" :class="aptToDetail!.status === s
+                    ? 'cursor-not-allowed bg-deep-sea/20'
+                    : ''
+                    ">
+                {{ s }}
+            </li>
+        </ul>
         <li @click="handleOpenDetail" class="p-2 hover:bg-gray-100 rounded-md cursor-pointer">
             Detail View
         </li>
@@ -114,12 +105,8 @@
         </li>
     </ul>
 
-    <InvoiceGenerationModal
-        v-if="aptToDetail"
-        :open="generateInvoice"
-        :appointment="aptToDetail"
-        @close="generateInvoice = false"
-    />
+    <InvoiceGenerationModal v-if="aptToDetail" :open="generateInvoice" :appointment="aptToDetail"
+        @close="generateInvoice = false" />
 </template>
 
 <script setup lang="ts">
@@ -145,6 +132,19 @@ const create = ref(false);
 const detail = ref(false);
 const generateInvoice = ref(false);
 const aptToDetail = ref<Appointment | null>(null);
+
+const showStatusDropdown = ref(false);
+
+const updateStatus = async (status: string) => {
+    await axios.patch(
+        `/api/v1/appointments/${aptToDetail.value?.id}/set_status`,
+        {
+            status: status,
+        },
+    );
+    await refresh();
+    close();
+};
 
 const props = defineProps<{ date: string }>();
 
@@ -214,7 +214,10 @@ const handleCloseCreate = () => create.value = false;
 const handleOpenDetail = () => { visible.value = false; detail.value = true; };
 const handleOpenInvoiceModal = () => { visible.value = false; generateInvoice.value = true; };
 
-const close = () => visible.value = false;
+const close = () => {
+    visible.value = false
+    showStatusDropdown.value = false;
+};
 onClickOutside(contextMenuRef, close);
 
 const initializeCells = () => {
@@ -252,4 +255,13 @@ const legendItems = computed(() => [
 
 const x = ref(0);
 const y = ref(0);
+
+const statusList: string[] = [
+    // 'Scheduled',
+    // 'Checked-in',
+    // 'Progress',
+    // 'Completed',
+    'Cancelled',
+    'No-Show',
+];
 </script>
