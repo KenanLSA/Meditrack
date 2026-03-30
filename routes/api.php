@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AppointmentController;
 use App\Http\Controllers\Api\ConsultationController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LocationController;
@@ -90,6 +91,7 @@ Route::prefix('/v1/invoices')
         Route::get('/{appointment}', [InvoiceController::class, 'index']);
         Route::post('/', [InvoiceController::class, 'store']);
         Route::get('/{invoice}/export', [ExportController::class, 'export_invoice']);
+        Route::put('/{invoice}', [InvoiceController::class, 'update']);
     }
 );
 
@@ -98,6 +100,7 @@ Route::prefix('/v1/prescriptions')
     ->group(function () {
         Route::get('/{appointment}', 'index');
         Route::post('/store', 'store');
+        Route::put('/{prescription}', 'update');
     }
 );
 
@@ -127,5 +130,15 @@ Route::prefix('/v1/consultations')
         Route::get('/{appointment}', 'index');
         Route::post('/', 'store');
         Route::get('/{consultation}/export', 'export_to_pdf');
+        Route::put('/{consultation}', 'update');
+        Route::get('/for_patient/{patient_id}', 'get_all_for_patient');
+    }
+);
+
+Route::prefix('/v1/dashboard')
+    ->controller(DashboardController::class)
+    ->group(function () {
+        Route::get('/stats', 'stats');
+        Route::get('/latest_appointments', 'latest_appointments');
     }
 );

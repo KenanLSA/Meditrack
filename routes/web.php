@@ -10,7 +10,9 @@ use Inertia\Inertia;
 
 Route::get('/', function () {
     return Inertia::render('Dashboard');
-})->name('home');
+})
+->middleware(['auth', 'verified'])->name('dashboard')
+->name('home');
 
 Route::get('dashboard', function () {
     return redirect('/');
