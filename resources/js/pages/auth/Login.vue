@@ -17,17 +17,17 @@ defineProps<{
 
 <template>
     <div class="w-screen h-screen flex items-center justify-center 
-                bg-gradient-to-br from-[#0f2027] via-[#203a43] to-[#2c5364]">
+                bg-linear-to-br from-[#0f2027] via-[#203a43] to-[#2c5364]">
 
-        <div
-            class="aspect-5/3 w-[70%] 
+        <div class="lg:aspect-5/3 w-[70%] lg:min-h-[80%] lg:max-h-[80%] xl:min-h-[80%]
                    bg-white/90 backdrop-blur-md 
                    flex *:w-1/2 *:h-full 
                    shadow-2xl rounded-3xl overflow-hidden 
-                   border border-white/20 divide-x divide-black/10">
+                   border border-white/20 divide-x divide-black/10
+                   max-lg:*:w-full">
 
             <!-- LEFT IMAGE -->
-            <div class="flex flex-col">
+            <div class="flex flex-col max-lg:hidden">
                 <div class="h-[95%] 
                             bg-[url('@/assets/images/login_image.jpeg')] 
                             bg-cover bg-center relative">
@@ -46,18 +46,12 @@ defineProps<{
             </div>
 
             <!-- RIGHT FORM -->
-            <div class="px-14 flex items-center">
-                <Form v-bind="store.form()" 
-                      :reset-on-success="['password']" 
-                      v-slot="{ errors, processing }"
-                      class="w-full flex flex-col gap-6">
+            <div class="px-14 flex items-center py-6">
+                <Form v-bind="store.form()" :reset-on-success="['password']" v-slot="{ errors, processing }"
+                    class="w-full h-full flex flex-col gap-6">
 
                     <!-- LOGO (bigger as requested) -->
-                    <img 
-                        src="@/assets/images/logo-2.png" 
-                        alt="" 
-                        class="w-80 h-auto mx-auto mb-2 drop-shadow-md"
-                    >
+                    <img src="@/assets/images/logo-2.png" alt="" class="w-64 h-auto mx-auto drop-shadow-md">
 
                     <h1 class="font-semibold text-2xl text-center text-gray-800">
                         Welcome Back
@@ -71,15 +65,9 @@ defineProps<{
                         <!-- EMAIL -->
                         <div class="grid gap-2">
                             <Label for="email">Email address</Label>
-                            <Input id="email"
-                                   type="email"
-                                   name="email"
-                                   required
-                                   autofocus
-                                   :tabindex="1"
-                                   autocomplete="email"
-                                   placeholder="email@example.com"
-                                   class="h-11 rounded-lg border-gray-300 focus:ring-2 focus:ring-[#2c5364]" />
+                            <Input id="email" type="email" name="email" required autofocus :tabindex="1"
+                                autocomplete="email" placeholder="email@example.com"
+                                class="h-8 rounded-lg border-gray-300 focus:ring-2 focus:ring-[#2c5364]" />
                             <InputError :message="errors.email" />
                         </div>
 
@@ -88,14 +76,9 @@ defineProps<{
                             <div class="flex items-center justify-between">
                                 <Label for="password">Password</Label>
                             </div>
-                            <Input id="password"
-                                   type="password"
-                                   name="password"
-                                   required
-                                   :tabindex="2"
-                                   autocomplete="current-password"
-                                   placeholder="Password"
-                                   class="h-11 rounded-lg border-gray-300 focus:ring-2 focus:ring-[#2c5364]" />
+                            <Input id="password" type="password" name="password" required :tabindex="2"
+                                autocomplete="current-password" placeholder="Password"
+                                class="h-8 rounded-lg border-gray-300 focus:ring-2 focus:ring-[#2c5364]" />
                             <InputError :message="errors.password" />
                         </div>
 
@@ -108,12 +91,9 @@ defineProps<{
                         </div>
 
                         <!-- BUTTON -->
-                        <Button type="submit"
-                                class="mt-4 w-full h-11 rounded-lg 
+                        <Button type="submit" class="mt-4 w-full h-8 rounded-lg 
                                        bg-[#2c5364] hover:bg-[#203a43] 
-                                       transition-all duration-200 shadow-md"
-                                :tabindex="4"
-                                :disabled="processing">
+                                       transition-all duration-200 shadow-md" :tabindex="4" :disabled="processing">
 
                             <Spinner v-if="processing" />
                             <span v-else>Log in</span>
