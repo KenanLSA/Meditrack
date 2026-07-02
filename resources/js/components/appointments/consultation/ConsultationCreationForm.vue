@@ -293,7 +293,7 @@
                 </button>
                 <button type="submit"
                     class="inline-flex h-11 items-center justify-center rounded-xl bg-deep-sea px-6 text-sm font-medium text-white shadow-sm transition hover:opacity-95 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60">
-                    Save Consultation
+                    {{ edit ? 'Save' : 'Create' }}
                 </button>
             </footer>
         </form>

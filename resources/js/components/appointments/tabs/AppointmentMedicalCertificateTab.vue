@@ -15,7 +15,8 @@
                     </p>
                 </div>
 
-                <button v-if="medical_certificate && appointment.status !== 'Completed'" @click.prevent="openEditMode"
+                <button v-if="medical_certificate && isEditableWithin15Days() && !isSecretary()"
+                    @click.prevent="openEditMode"
                     class=" ml-auto inline-flex *:text-gray-600 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-95 hover:shadow-md">
                     <Pen :size="16" />
                     <span>Edit</span>
@@ -29,7 +30,12 @@
                 </a>
             </header>
 
-            <form v-if="!medical_certificate || edit" method="post" @submit.prevent="handleSubmit"
+            <p v-if="isSecretary() && !medical_certificate" class="text-red-600 flex items-center gap-2 px-4">
+                <ShieldXIcon />
+                You do not have the required permissions to do a medical certificate.
+            </p>
+
+            <form v-else-if="!medical_certificate || edit" method="post" @submit.prevent="handleSubmit"
                 class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div class="grid gap-6">
                     <div>
@@ -140,11 +146,14 @@
 
 <script setup lang="ts">
 import axios from 'axios';
-import { PrinterIcon, Pen } from 'lucide-vue-next';
+import { PrinterIcon, Pen, ShieldXIcon } from 'lucide-vue-next';
 import { onMounted, reactive, ref } from 'vue';
 
 import Button from '@/components/ui/button/Button.vue';
 import type { Appointment } from '@/types/appointments';
+import usePermission from '@/composables/usePermission';
+
+const { isSecretary } = usePermission();
 
 const props = defineProps<{
     appointment: Appointment;
@@ -182,6 +191,18 @@ const openEditMode = () => {
     form.diagnosis = medical_certificate.value.diagnosis
     form.recommendations = medical_certificate.value.recommendations
 }
+
+const isEditableWithin15Days = () => {
+    if (!props.appointment?.date) return false;
+
+    const appointmentDate = new Date(props.appointment.date);
+    const today = new Date();
+
+    const diffTime = today.getTime() - appointmentDate.getTime();
+    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+    return diffDays <= 15;
+};
 
 const handleSubmit = async () => {
     if (edit.value) {

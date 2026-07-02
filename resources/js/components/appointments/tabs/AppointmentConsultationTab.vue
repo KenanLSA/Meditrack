@@ -15,12 +15,13 @@
                     </p>
                 </div>
 
-                <button v-if="consultation && appointment.status !== 'Completed' && !edit"
+                <button v-if="consultation && isEditableWithin15Days() && !isSecretary()"
                     @click.prevent="handleOpenEdit"
                     class=" ml-auto inline-flex *:text-gray-600 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-95 hover:shadow-md">
                     <Pen :size="16" />
                     <span>Edit</span>
                 </button>
+
 
                 <a v-if="consultation && !edit" :href="`/api/v1/consultations/${consultation.id}/export`"
                     target="_blank"
@@ -30,7 +31,12 @@
                 </a>
             </header>
 
-            <div v-if="!consultation || edit" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p v-if="isSecretary() && !consultation" class="text-red-600 flex items-center gap-2 px-4">
+                <ShieldXIcon />
+                You do not have the required permissions to do a consultation.
+            </p>
+
+            <div v-else-if="!consultation || edit" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <ConsultationCreationForm :appointment_id="appointment.id" :edit="edit" @refresh="loadConsultation"
                     @cancel="edit = false" />
             </div>
@@ -316,7 +322,11 @@ import ConsultationCreationForm from '../consultation/ConsultationCreationForm.v
 import type { Consultation } from '@/types/consultation';
 import { computed, onMounted, provide, ref } from 'vue';
 import axios from 'axios';
-import { PrinterIcon, Pen } from 'lucide-vue-next';
+import { PrinterIcon, Pen, ShieldXIcon } from 'lucide-vue-next';
+
+import usePermission from '@/composables/usePermission';
+
+const { isSecretary } = usePermission()
 
 const props = defineProps<{
     appointment: Appointment;
@@ -336,6 +346,18 @@ const loadConsultation = async () => {
     consultation.value = (
         await axios.get(`/api/v1/consultations/${props.appointment.id}`)
     ).data;
+};
+
+const isEditableWithin15Days = () => {
+    if (!props.appointment?.date) return false;
+
+    const appointmentDate = new Date(props.appointment.date);
+    const today = new Date();
+
+    const diffTime = today.getTime() - appointmentDate.getTime();
+    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+    return diffDays <= 15;
 };
 
 const examinationFields = computed(() => {

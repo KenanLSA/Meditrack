@@ -22,7 +22,7 @@
 
         <div class="w-full flex flex-row! items-center justify-end gap-2">
             <Button size="sm" variant="outline" type="button" @click.prevent="$emit('cancel')">Cancel</Button>
-            <Button size="sm" type="submit">Create</Button>
+            <Button size="sm" type="submit">{{ edit ? 'Save' : 'Create' }}</Button>
         </div>
 
     </form>

@@ -17,6 +17,6 @@ class LoginResponse implements LoginResponseContract
             default  => '/dashboard',
         };
 
-        return redirect()->intended($redirect);
+        return redirect($redirect);
     }
 }

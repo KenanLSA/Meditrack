@@ -15,7 +15,7 @@
                     </p>
                 </div>
 
-                <button v-if="report && appointment.status !== 'Completed' && !edit" @click.prevent="handleOpenEdit"
+                <button v-if="report && isEditableWithin15Days() && !isSecretary()" @click.prevent="handleOpenEdit"
                     class=" ml-auto inline-flex *:text-gray-600 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-95 hover:shadow-md">
                     <Pen :size="16" />
                     <span>Edit</span>
@@ -28,7 +28,12 @@
                 </a>
             </header>
 
-            <form v-if="!report || edit" @submit.prevent="handleSubmit" method="post"
+            <p v-if="isSecretary() && !report" class="text-red-600 flex items-center gap-2 px-4">
+                <ShieldXIcon />
+                You do not have the required permissions to do a medical report.
+            </p>
+
+            <form v-else-if="!report || edit" @submit.prevent="handleSubmit" method="post"
                 class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div class="grid gap-6 md:grid-cols-2">
                     <div class="md:col-span-2">
@@ -272,7 +277,10 @@ import Button from '@/components/ui/button/Button.vue';
 import { Appointment } from '@/types/appointments';
 import axios from 'axios';
 import { onMounted, reactive, ref } from 'vue';
-import { PrinterIcon, Pen } from 'lucide-vue-next';
+import { PrinterIcon, Pen, ShieldXIcon } from 'lucide-vue-next';
+import usePermission from '@/composables/usePermission';
+
+const { isSecretary } = usePermission()
 
 interface MedicalReport {
     id: number;
@@ -316,6 +324,18 @@ const handleOpenEdit = () => {
     form.prescription = report.value.prescription
     form.plan = report.value.plan
 }
+
+const isEditableWithin15Days = () => {
+    if (!props.appointment?.date) return false;
+
+    const appointmentDate = new Date(props.appointment.date);
+    const today = new Date();
+
+    const diffTime = today.getTime() - appointmentDate.getTime();
+    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+    return diffDays <= 15;
+};
 
 const form = reactive<MedicalReportForm>({
     consultation_for: '',

@@ -40,7 +40,7 @@
 
         <footer class="flex justify-end gap-2">
             <Button @click.prevent="$emit('cancel')" variant="outline" type="button">Cancel</Button>
-            <Button type="submit">Save</Button>
+            <Button type="submit">{{ edit ? 'Save' : 'Create' }}</Button>
         </footer>
     </form>
 </template>

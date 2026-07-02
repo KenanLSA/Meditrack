@@ -15,7 +15,7 @@
                     </p>
                 </div>
 
-                <button v-if="prescription && appointment.status !== 'Completed' && !edit"
+                <button v-if="prescription && isEditableWithin15Days() && !isSecretary()"
                     @click.prevent="handleOpenEdit"
                     class=" ml-auto inline-flex *:text-gray-600 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition hover:opacity-95 hover:shadow-md">
                     <Pen :size="16" />
@@ -30,7 +30,12 @@
                 </a>
             </header>
 
-            <div v-if="!prescription || edit" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p v-if="isSecretary() && !prescription" class="text-red-600 flex items-center gap-2 px-4">
+                <ShieldXIcon />
+                You do not have the required permissions to do a prescription.
+            </p>
+
+            <div v-else-if="!prescription || edit" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <PrescriptionCreationForm :id="appointment.id" :consultation_type="appointment.consultation_type"
                     @saved="loadPrescription" :edit="edit" @cancel="edit = false" />
             </div>
@@ -140,11 +145,14 @@
 
 <script setup lang="ts">
 import axios from 'axios';
-import { PrinterIcon, Pen } from 'lucide-vue-next';
+import { PrinterIcon, Pen, ShieldXIcon } from 'lucide-vue-next';
 import { inject, onMounted, provide, ref } from 'vue';
 
 import type { Appointment } from '@/types/appointments';
 import PrescriptionCreationForm from '../prescription/PrescriptionCreationForm.vue';
+import usePermission from '@/composables/usePermission';
+
+const { isSecretary } = usePermission()
 
 const props = defineProps<{
     appointment: Appointment;
@@ -153,6 +161,18 @@ const props = defineProps<{
 const emits = defineEmits(['generated']);
 
 const refreshScheduler = inject<() => Promise<void>>('RefreshAppointmentTable');
+
+const isEditableWithin15Days = () => {
+    if (!props.appointment?.date) return false;
+
+    const appointmentDate = new Date(props.appointment.date);
+    const today = new Date();
+
+    const diffTime = today.getTime() - appointmentDate.getTime();
+    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+    return diffDays <= 15;
+};
 
 const prescription = ref();
 provide('CurrentPrescription', prescription)
